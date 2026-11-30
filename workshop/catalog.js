@@ -8,6 +8,27 @@ export const categories=[
     "icon": "paper",
     "color": "#DCE9D9",
     "recipes": [
+{
+  "id": "gusset-paper-boat",
+  "category": "origami",
+  "group": "boats",
+  "ko": "모서리 주름 종이배",
+  "en": "Gusset-fold paper boat",
+  "level": 2,
+  "status": "trial",
+  "engineOnly": true,
+  "featured": false,
+  "steps": 5,
+  "goalKo": "종이 한 장의 네 벽과 바닥을 연결해 열린 입체 선체를 만드는 연구 후보. 모서리 고정과 실제 부유 시험이 필요합니다.",
+  "goalEn": "A one-sheet open hull with connected bottom and four walls. Corner retention and real flotation remain untested.",
+  "materialsKo": "95×135mm 직사각형 종이 한 장",
+  "materialsEn": "One 95 × 135 mm rectangular sheet",
+  "quality": "geometry-tested",
+  "physical": "not-tested",
+  "rights": "pending",
+  "functionStatus": "not-tested",
+  "functionNote": "젖은 종이의 형태 유지, 부유 시간, 누수, 전복 시험 필요"
+},
       {
         "id": "parallel-dart",
         "category": "origami",
