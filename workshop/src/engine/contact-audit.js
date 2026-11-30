@@ -26,7 +26,7 @@ export function auditContacts(compiled,{samplesPerHalfTurn=72,maxExamples=16,eps
  const steps=[],examples=[];let frames=0,pairs=0,crossings=0,overlaps=0,boundaries=0;
  for(let k=0;k<compiled.records.length;k++){
   const degrees=Math.max(...compiled.records[k].step.actions.map(a=>angularTravel(a)));
-  const divisions=Math.max(8,Math.ceil(degrees/180*samplesPerHalfTurn));let counts={step:k+1,kind:compiled.records[k].step.kind,frames:divisions+1,crossings:0,crossingFrames:0,coplanarOverlaps:0,boundaryContacts:0};
+  const travel=Math.max(0,...compiled.records[k].step.actions.map(a=>a.translate?Math.hypot(...a.translate):0));const divisions=Math.max(8,Math.ceil(degrees/180*samplesPerHalfTurn),Math.ceil(travel*72));let counts={step:k+1,kind:compiled.records[k].step.kind,frames:divisions+1,crossings:0,crossingFrames:0,coplanarOverlaps:0,boundaryContacts:0};
   for(let i=0;i<=divisions;i++){const u=i/divisions,f=compiled.sample(k,u);frames++;let hit=false;for(let a=0;a<f.length;a++)for(let b=a+1;b<f.length;b++){pairs++;const type=classifyFaces(f[a],f[b],epsilon);if(type==="interior-crossing"){hit=true;counts.crossings++;if(examples.length<maxExamples)examples.push({step:k+1,phase:u,faces:[a,b],sheets:[f[a].sheet,f[b].sheet],tags:[f[a].tags,f[b].tags]})}else if(type==="coplanar-overlap")counts.coplanarOverlaps++;else if(type==="boundary-contact")counts.boundaryContacts++}if(hit)counts.crossingFrames++}
   crossings+=counts.crossings;overlaps+=counts.coplanarOverlaps;boundaries+=counts.boundaryContacts;steps.push(counts)
  }
