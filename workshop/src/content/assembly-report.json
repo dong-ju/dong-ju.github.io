@@ -1,0 +1,311 @@
+{
+  "version": "0.30",
+  "frames": 510,
+  "results": [
+    {
+      "id": "parallel-dart",
+      "steps": 9,
+      "contactFrames": 545,
+      "crossings": 0
+    },
+    {
+      "id": "tulip-basic",
+      "steps": 3,
+      "contactFrames": 219,
+      "crossings": 0
+    },
+    {
+      "id": "envelope-pocket",
+      "steps": 4,
+      "contactFrames": 292,
+      "crossings": 0
+    },
+    {
+      "id": "linked-pleat-test",
+      "steps": 2,
+      "contactFrames": 146,
+      "crossings": 0
+    },
+    {
+      "id": "inside-reverse-test",
+      "steps": 3,
+      "contactFrames": 183,
+      "crossings": 0
+    },
+    {
+      "id": "outside-reverse-test",
+      "steps": 3,
+      "contactFrames": 183,
+      "crossings": 0
+    },
+    {
+      "id": "waterbomb-pocket-test",
+      "steps": 3,
+      "contactFrames": 277,
+      "crossings": 0
+    },
+    {
+      "id": "paper-insert-test",
+      "steps": 3,
+      "contactFrames": 170,
+      "crossings": 0
+    }
+  ],
+  "variants": [
+    {
+      "name": "base",
+      "geometry": {
+        "frames": 387,
+        "maxAreaError": 8.881784197001252e-16,
+        "maxEdgeError": 6.661338147750939e-16,
+        "maxTransitionError": 0,
+        "maxSeamError": 0,
+        "sharedPoints": 3096,
+        "missing": 0,
+        "passed": true
+      },
+      "contactFrames": 170,
+      "crossings": 0,
+      "layerPassed": true,
+      "insertion": {
+        "samples": 129,
+        "engaged": 92,
+        "initialDepth": 0,
+        "finalDepth": 1.0000000000000004,
+        "maxDepth": 1.0000000000000004,
+        "minClearanceMm": 4.587347058524141,
+        "violations": [],
+        "violationCount": 0,
+        "passed": true,
+        "limitations": [
+          "Open prismatic channel with two planar walls and one planar insert.",
+          "No friction, retention or physical lock; thickness is nominal."
+        ]
+      }
+    },
+    {
+      "name": "variant",
+      "geometry": {
+        "frames": 387,
+        "maxAreaError": 8.881784197001252e-16,
+        "maxEdgeError": 6.661338147750939e-16,
+        "maxTransitionError": 0,
+        "maxSeamError": 0,
+        "sharedPoints": 3096,
+        "missing": 0,
+        "passed": true
+      },
+      "contactFrames": 181,
+      "crossings": 0,
+      "layerPassed": true,
+      "insertion": {
+        "samples": 129,
+        "engaged": 96,
+        "initialDepth": 0,
+        "finalDepth": 1.2000000000000006,
+        "maxDepth": 1.2000000000000006,
+        "minClearanceMm": 8.055215121764348,
+        "violations": [],
+        "violationCount": 0,
+        "passed": true,
+        "limitations": [
+          "Open prismatic channel with two planar walls and one planar insert.",
+          "No friction, retention or physical lock; thickness is nominal."
+        ]
+      }
+    },
+    {
+      "name": "blocked",
+      "geometry": {
+        "frames": 387,
+        "maxAreaError": 8.881784197001252e-16,
+        "maxEdgeError": 6.661338147750939e-16,
+        "maxTransitionError": 0,
+        "maxSeamError": 0,
+        "sharedPoints": 3096,
+        "missing": 0,
+        "passed": true
+      },
+      "contactFrames": 170,
+      "crossings": 73,
+      "layerPassed": true,
+      "insertion": {
+        "samples": 129,
+        "engaged": 92,
+        "initialDepth": 0,
+        "finalDepth": 1.0000000000000004,
+        "maxDepth": 1.0000000000000004,
+        "minClearanceMm": -5.101763809020504,
+        "violations": [
+          {
+            "phase": 0.2890625,
+            "kind": "insufficient-clearance"
+          },
+          {
+            "phase": 0.2890625,
+            "kind": "insufficient-clearance"
+          },
+          {
+            "phase": 0.296875,
+            "kind": "insufficient-clearance"
+          },
+          {
+            "phase": 0.296875,
+            "kind": "insufficient-clearance"
+          },
+          {
+            "phase": 0.3046875,
+            "kind": "insufficient-clearance"
+          },
+          {
+            "phase": 0.3046875,
+            "kind": "insufficient-clearance"
+          },
+          {
+            "phase": 0.3125,
+            "kind": "insufficient-clearance"
+          },
+          {
+            "phase": 0.3125,
+            "kind": "insufficient-clearance"
+          },
+          {
+            "phase": 0.3203125,
+            "kind": "insufficient-clearance"
+          },
+          {
+            "phase": 0.3203125,
+            "kind": "insufficient-clearance"
+          },
+          {
+            "phase": 0.328125,
+            "kind": "insufficient-clearance"
+          },
+          {
+            "phase": 0.328125,
+            "kind": "insufficient-clearance"
+          },
+          {
+            "phase": 0.3359375,
+            "kind": "insufficient-clearance"
+          },
+          {
+            "phase": 0.3359375,
+            "kind": "insufficient-clearance"
+          },
+          {
+            "phase": 0.34375,
+            "kind": "insufficient-clearance"
+          },
+          {
+            "phase": 0.34375,
+            "kind": "insufficient-clearance"
+          }
+        ],
+        "violationCount": 184,
+        "passed": false,
+        "limitations": [
+          "Open prismatic channel with two planar walls and one planar insert.",
+          "No friction, retention or physical lock; thickness is nominal."
+        ]
+      }
+    },
+    {
+      "name": "too-far",
+      "geometry": {
+        "frames": 387,
+        "maxAreaError": 8.881784197001252e-16,
+        "maxEdgeError": 4.440892098500626e-16,
+        "maxTransitionError": 0,
+        "maxSeamError": 0,
+        "sharedPoints": 3096,
+        "missing": 0,
+        "passed": true
+      },
+      "contactFrames": 285,
+      "crossings": 0,
+      "layerPassed": true,
+      "insertion": {
+        "samples": 129,
+        "engaged": 111,
+        "initialDepth": 0,
+        "finalDepth": 0.7999999999999998,
+        "maxDepth": 1.4000000000000004,
+        "minClearanceMm": 4.587347058524141,
+        "violations": [
+          {
+            "phase": 0.8046875,
+            "kind": "retraction"
+          },
+          {
+            "phase": 0.8046875,
+            "kind": "beyond-channel"
+          },
+          {
+            "phase": 0.8125,
+            "kind": "retraction"
+          },
+          {
+            "phase": 0.8125,
+            "kind": "beyond-channel"
+          },
+          {
+            "phase": 0.8203125,
+            "kind": "retraction"
+          },
+          {
+            "phase": 0.8203125,
+            "kind": "beyond-channel"
+          },
+          {
+            "phase": 0.828125,
+            "kind": "retraction"
+          },
+          {
+            "phase": 0.828125,
+            "kind": "beyond-channel"
+          },
+          {
+            "phase": 0.8359375,
+            "kind": "retraction"
+          },
+          {
+            "phase": 0.8359375,
+            "kind": "beyond-channel"
+          },
+          {
+            "phase": 0.84375,
+            "kind": "retraction"
+          },
+          {
+            "phase": 0.84375,
+            "kind": "beyond-channel"
+          },
+          {
+            "phase": 0.8515625,
+            "kind": "retraction"
+          },
+          {
+            "phase": 0.8515625,
+            "kind": "beyond-channel"
+          },
+          {
+            "phase": 0.859375,
+            "kind": "retraction"
+          },
+          {
+            "phase": 0.859375,
+            "kind": "beyond-channel"
+          }
+        ],
+        "violationCount": 52,
+        "passed": false,
+        "limitations": [
+          "Open prismatic channel with two planar walls and one planar insert.",
+          "No friction, retention or physical lock; thickness is nominal."
+        ]
+      }
+    }
+  ],
+  "partialMoveRejected": true
+}
