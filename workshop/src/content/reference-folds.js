@@ -163,4 +163,29 @@ function verifySquareBase(r,c,check){const f=c.sample(8,1),near=(a,b)=>Math.hypo
 
 referenceFoldModels.push(squareBase);
 referenceFoldCatalog.push({"id":"reference-square-base","category":"origami","group":"geometry","ko":"사각 기본형","en":"Preliminary square base","level":2,"status":"trial","engineOnly":true,"featured":false,"steps":9,"goalKo":"대각선 두 줄과 가운데 두 줄을 접었다 펼친 뒤 네 꼭짓점을 모아 작은 정사각형을 만듭니다.","goalEn":"Precrease both diagonals and both midlines, then bring the four corners together.","materialsKo":"15×15cm 양면 단색 색종이 한 장","materialsEn":"One 15 cm square sheet","quality":"geometry-tested","physical":"not-tested","rights":"traditional-technique","functionStatus":"engine-test"});
-export {referenceFolds,verifyReferenceFold,referenceFoldCatalog,referenceFoldModels,complexReferenceFolds,verifyComplexReference,reverseReferenceFolds,verifyReverseReference,squareBase,verifySquareBase};
+
+// Traditional triangular-flap squash (first half of alternate square-base method).
+const squashO=[0,0,0],squashA=[1,0,0],squashL=[-1,0,0];
+const squashRegion=(tags,vertices)=>({tags,vertices});
+const squashRegions=[1,-1].flatMap((q,i)=>{const D=[0,0,q],M=[.5,0,q*.5],f=v=>q===1?v:[...v].reverse();return [squashRegion({side:"fixed",q},f([squashO,squashL,D])),squashRegion({side:"moving",q,panel:i*2},f([squashO,M,squashA])),squashRegion({side:"moving",q,panel:i*2+1},f([squashO,D,M]))]});
+const squashAct=(select,axis,degrees,stack="top",extra={})=>({select,axis,degrees,stack,reverseOrder:true,...extra});
+const squashFold={id:"reference-squash-fold",sheets:[{material:{front:"#659985",back:"#F5E6CD",widthMm:150,heightMm:150,thicknessMm:.1,thicknessAssumed:true},regions:squashRegions}],steps:[
+{kind:"triangle",ko:"대각선으로 반 접어 삼각형 만들기",en:"Fold diagonally into a triangle",actions:[squashAct({q:-1},[[-1,0,0],[1,0,0]],180)]},
+{kind:"half",ko:"삼각형을 다시 반 접기",en:"Fold the triangle in half",actions:[squashAct({side:"moving"},[[0,0,-1],[0,0,1]],180)]},
+{kind:"lift",ko:"위쪽 두 겹을 세우기",en:"Lift the upper two layers",actions:[squashAct({side:"moving"},[[0,0,-1],[0,0,1]],-90,"top",{rotateStackNormal:true,reverseOrder:false})]},
+{kind:"squash",ko:"두 겹을 벌리고 꼭짓점을 아래에 맞춰 눌러 접기",en:"Spread the pocket and press the corner down",actions:[1,0,3,2].map(panel=>({select:{panel},mechanism:{kind:"squash",panel,size:1,from:0,to:1}}))}]};
+function verifySquashFold(r,c,check){
+ const near=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i]))<1e-7;
+ const start=c.sample(2,1),end=c.sample(3,1),moving=end.filter(f=>f.tags.side==="moving"),fixed=end.filter(f=>f.tags.side==="fixed");
+ check(moving.length===4&&fixed.length===2,"connected six sectors");
+ check(fixed.every(f=>start.some(g=>g.tags.side==="fixed"&&g.tags.q===f.tags.q&&f.v.every(v=>g.v.some(w=>near(v,w))))),"fixed triangle stays unchanged");
+ check(start.filter(f=>f.tags.side==="moving").every(f=>f.v.every(v=>Math.abs(v[0])<1e-7)),"lifted packet vertical");
+ check(moving.every(f=>f.v.every(v=>Math.abs(v[1])<1e-7)),"new square is flat");
+ for(const p of [[0,0,0],[0,0,1],[.5,0,.5],[-.5,0,.5]])check(moving.some(f=>f.v.some(v=>near(v,p))),"square corner");
+ check(moving.flatMap(f=>f.vertices).filter(v=>near(v.uv,[1,0,0])).every(v=>near(v.p,[0,0,1])),"free corner meets lower corner");
+ const mid=c.sample(3,.5).filter(f=>f.tags.side==="moving").flatMap(f=>f.v);check(Math.max(...mid.map(v=>v[0]))>.2&&Math.min(...mid.map(v=>v[0]))<-.2,"pocket opens to both sides");
+}
+
+referenceFoldModels.push(squashFold);
+referenceFoldCatalog.push({"id":"reference-squash-fold","category":"origami","group":"geometry","ko":"눌러 접기 (삼각형 → 사각형)","en":"Squash fold (triangle to square)","level":2,"status":"trial","engineOnly":true,"featured":false,"steps":4,"goalKo":"삼각형을 반 접고 위쪽 두 겹을 세운 뒤 벌려 새로운 사각형으로 눌러 접습니다.","goalEn":"Lift a two-layer triangular flap, open it and flatten into a square.","materialsKo":"15×15cm 양면 단색 색종이 한 장","materialsEn":"One 15 cm square sheet","quality":"geometry-tested","physical":"not-tested","rights":"traditional-technique","functionStatus":"engine-test"});
+export {referenceFolds,verifyReferenceFold,referenceFoldCatalog,referenceFoldModels,complexReferenceFolds,verifyComplexReference,reverseReferenceFolds,verifyReverseReference,squareBase,verifySquareBase,squashFold,verifySquashFold};
