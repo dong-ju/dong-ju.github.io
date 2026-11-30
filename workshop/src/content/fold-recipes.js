@@ -39,3 +39,155 @@ export const dartPresentation=[
 ];
 
 export const dartVisual={initialCrease:{axis:0,value:0,firstStep:0,unfoldStep:1},stackGroup:{tag:"side",fromStep:6,axis:0}};
+
+// Authoring shorthand for flat corner folds. Converts paper-local 2D crease data to world hinge commands.
+const flatRecipe=spec=>({id:spec.id,sheets:[{material:spec.material,regions:[{tags:{},vertices:[...spec.paper].reverse().map(([x,z])=>[x,0,z])}]}],steps:spec.steps.map(o=>{const [x,z]=o.a,[X,Z]=o.b,normal=[-o.side*(Z-z),0,o.side*(X-x)];return step("align-corner",o.ko,o.en,[action({},[[x,0,z],[X,0,Z]],-o.side*180,{plane:{normal,offset:normal[0]*x+normal[2]*z},reverseOrder:true})])})});
+export const flatRecipes=[
+  {
+    "id": "tulip-basic",
+    "material": {
+      "front": "#db8b9d",
+      "back": "#F5E6CD",
+      "size": "15×15cm"
+    },
+    "paper": [
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        -1,
+        0
+      ]
+    ],
+    "steps": [
+      {
+        "a": [
+          -1,
+          0
+        ],
+        "b": [
+          1,
+          0
+        ],
+        "side": 1,
+        "ko": "아래 꼭짓점을 위로 접기",
+        "en": "Fold the bottom point up"
+      },
+      {
+        "a": [
+          -0.74,
+          -0.43
+        ],
+        "b": [
+          -1.6,
+          -0.95
+        ],
+        "side": -1,
+        "ko": "왼쪽 꽃잎 접기",
+        "en": "Fold the left petal up"
+      },
+      {
+        "a": [
+          0.74,
+          -0.43
+        ],
+        "b": [
+          -0.12,
+          0.09000000000000002
+        ],
+        "side": -1,
+        "ko": "오른쪽 꽃잎 접기",
+        "en": "Fold the right petal up"
+      }
+    ]
+  },
+  {
+    "id": "envelope-pocket",
+    "material": {
+      "front": "#86aa9a",
+      "back": "#F5E6CD",
+      "size": "20×20cm"
+    },
+    "paper": [
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        -1,
+        0
+      ]
+    ],
+    "steps": [
+      {
+        "a": [
+          -0.43999999999999995,
+          0
+        ],
+        "b": [
+          -0.43999999999999995,
+          -1.12
+        ],
+        "side": -1,
+        "ko": "왼쪽 끝 접기",
+        "en": "Fold the left corner"
+      },
+      {
+        "a": [
+          0.43999999999999995,
+          0
+        ],
+        "b": [
+          0.43999999999999995,
+          1.12
+        ],
+        "side": -1,
+        "ko": "오른쪽 끝 접기",
+        "en": "Fold the right corner"
+      },
+      {
+        "a": [
+          0,
+          0.39
+        ],
+        "b": [
+          -1.22,
+          0.39
+        ],
+        "side": -1,
+        "ko": "아래쪽을 올려 접기",
+        "en": "Fold the bottom flap up"
+      },
+      {
+        "a": [
+          0,
+          -0.32000000000000006
+        ],
+        "b": [
+          1.3599999999999999,
+          -0.32000000000000006
+        ],
+        "side": -1,
+        "ko": "윗면을 내려 덮기",
+        "en": "Fold the top flap down"
+      }
+    ]
+  }
+].map(flatRecipe);
