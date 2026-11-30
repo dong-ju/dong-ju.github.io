@@ -323,6 +323,26 @@ export const categories=[
         "physical": "not-tested",
         "rights": "pending",
         "functionStatus": "engine-test"
+      },
+      {
+        "id": "waterbomb-pocket-test",
+        "category": "origami",
+        "group": "geometry",
+        "ko": "포켓 열기·눌러 접기 엔진 실험",
+        "en": "Pocket opening and collapse experiment",
+        "level": 2,
+        "status": "trial",
+        "engineOnly": true,
+        "featured": false,
+        "steps": 3,
+        "goalKo": "정사각형 종이의 여섯 면을 연동하여 삼각 기본형을 만들고 벌린 뒤 다시 눌러 접는 시험. 완성 작품이 아닙니다.",
+        "goalEn": "A symmetric six-panel waterbomb base motion test, not a finished craft.",
+        "materialsKo": "정사각형 종이 한 장",
+        "materialsEn": "One square sheet",
+        "quality": "unreviewed",
+        "physical": "not-tested",
+        "rights": "pending",
+        "functionStatus": "engine-test"
       }
     ]
   },
