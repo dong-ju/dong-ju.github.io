@@ -111,3 +111,8 @@ import {makeHullRecipe,hullRecipe,hullProfiles,hullVisual} from "../src/content/
 import {auditHull} from "../src/engine/hull-audit.js";
 for(const r of [hullRecipe,makeHullRecipe({bx:.8,bz:.8,h:.4})]){const c=compileRecipe(r);assert.ok(auditRecipe(c,Array.from({length:129},(_,i)=>i/128)).passed);assert.ok(auditContacts(c).passed);assert.ok(auditLayers(c).passed);assert.ok(auditHull(c).passed);assert.ok(!auditHull({...c,sample:(k,u)=>c.sample(k,u*.5)}).passed)}
 const hullModel=createRecipeModel(hullRecipe,hullProfiles,hullVisual);for(let k=0;k<hullModel.steps;k++)for(let j=0;j<=16;j++)assert.ok(!/NaN|Infinity|undefined/.test(hullModel.scene(k,j/16,hullModel.stepCameras[k])));
+
+// Research only: shared source prefix, actual compiler and sampled contacts.
+const {dragonStudies}=await import("../src/content/dragon-study.js");
+assert.deepEqual(dragonStudies[1].steps.slice(0,dragonStudies[0].steps.length),dragonStudies[0].steps);
+for(const r of dragonStudies){const c=compileRecipe(r);assert.ok(auditRecipe(c).passed);assert.ok(auditContacts(c).passed);assert.ok(auditLayers(c).passed);const m=createRecipeModel(r);for(let k=0;k<m.steps;k++)for(let j=0;j<=16;j++){const svg=m.scene(k,j/16,m.stepCameras[k]);assert.ok(svg.startsWith("<svg")&&!/NaN|Infinity|undefined/.test(svg));}}
