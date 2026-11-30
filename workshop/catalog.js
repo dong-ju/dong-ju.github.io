@@ -1,4 +1,4 @@
-// v0.17: all original recipes retained; decorative paper artwork hidden.
+// v0.25: linked hinge engine test stays in research lab.
 export const categories=[
   {
     "id": "origami",
@@ -263,6 +263,26 @@ export const categories=[
         "goalEn": "A gift bouquet with shaped petals and stems",
         "quality": "unreviewed",
         "artStatus": "draft"
+      },
+      {
+        "id": "linked-pleat-test",
+        "category": "origami",
+        "group": "geometry",
+        "ko": "연동 주름 엔진 실험",
+        "en": "Linked pleat engine experiment",
+        "level": 2,
+        "status": "trial",
+        "engineOnly": true,
+        "featured": false,
+        "steps": 2,
+        "goalKo": "종이 한 장의 두 접기 축이 연결된 상태에서 동시에 접고 펼치는 공통 엔진 시험. 완성 작품이 아닙니다.",
+        "goalEn": "A common-engine test of two linked hinges; not a finished craft.",
+        "materialsKo": "180×60mm 종이 한 장",
+        "materialsEn": "One 180×60 mm sheet",
+        "quality": "unreviewed",
+        "physical": "not-tested",
+        "rights": "pending",
+        "functionStatus": "engine-test"
       }
     ]
   },
