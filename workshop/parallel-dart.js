@@ -1,4 +1,5 @@
 // Data-only dart recipe; common kinematics and visual engines drive the app.
+import {auditContacts} from "./src/engine/contact-audit.js";
 import {compileRecipe,auditRecipe} from "./src/engine/rigid-fold.js";
 import {createRigidPresentation} from "./src/engine/rigid-view.js";
 import {dartRecipe,dartPresentation,dartVisual} from "./src/content/fold-recipes.js";
@@ -12,4 +13,5 @@ export const scene=view.scene;
 export const presentationAudit=view.presentationAudit;
 export const mesh=(stage,u)=>compiled.sample(stage,u);
 export const physicsAudit=()=>auditRecipe(compiled);
+export const contactAudit=()=>auditContacts(compiled);
 export function paperSVG(front){const m=dartRecipe.sheets[0].material;return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 297" width="210mm" height="297mm"><rect width="210" height="297" fill="'+(front?m.front:m.back)+'"/></svg>'}
