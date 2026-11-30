@@ -1,0 +1,2402 @@
+{
+  "version": "0.24",
+  "reports": [
+    {
+      "id": "parallel-dart",
+      "audit": {
+        "method": "coplanar-contact-approach-and-inherited-order",
+        "snapshots": [
+          {
+            "step": 1,
+            "faceCount": 2,
+            "overlapPairs": 1,
+            "approach": 1,
+            "inherited": 0,
+            "edges": [
+              {
+                "from": 0,
+                "to": 1,
+                "normal": [
+                  0,
+                  1,
+                  0
+                ],
+                "source": "approach"
+              }
+            ],
+            "unresolved": [],
+            "declaredConflicts": [],
+            "cycle": false,
+            "ranks": [
+              0,
+              1
+            ],
+            "depthBound": 2
+          },
+          {
+            "step": 2,
+            "faceCount": 2,
+            "overlapPairs": 0,
+            "approach": 0,
+            "inherited": 0,
+            "edges": [],
+            "unresolved": [],
+            "declaredConflicts": [],
+            "cycle": false,
+            "ranks": [
+              0,
+              0
+            ],
+            "depthBound": 1
+          },
+          {
+            "step": 3,
+            "faceCount": 3,
+            "overlapPairs": 1,
+            "approach": 1,
+            "inherited": 0,
+            "edges": [
+              {
+                "from": 0,
+                "to": 2,
+                "normal": [
+                  0,
+                  1,
+                  0
+                ],
+                "source": "approach"
+              }
+            ],
+            "unresolved": [],
+            "declaredConflicts": [],
+            "cycle": false,
+            "ranks": [
+              0,
+              0,
+              1
+            ],
+            "depthBound": 2
+          },
+          {
+            "step": 4,
+            "faceCount": 4,
+            "overlapPairs": 2,
+            "approach": 1,
+            "inherited": 1,
+            "edges": [
+              {
+                "from": 0,
+                "to": 2,
+                "normal": [
+                  0,
+                  1,
+                  0
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 1,
+                "to": 3,
+                "normal": [
+                  0,
+                  1,
+                  0
+                ],
+                "source": "approach"
+              }
+            ],
+            "unresolved": [],
+            "declaredConflicts": [],
+            "cycle": false,
+            "ranks": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "depthBound": 2
+          },
+          {
+            "step": 5,
+            "faceCount": 6,
+            "overlapPairs": 7,
+            "approach": 4,
+            "inherited": 3,
+            "edges": [
+              {
+                "from": 0,
+                "to": 2,
+                "normal": [
+                  0,
+                  1,
+                  0
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 0,
+                "to": 4,
+                "normal": [
+                  0,
+                  1,
+                  0
+                ],
+                "source": "approach"
+              },
+              {
+                "from": 0,
+                "to": 5,
+                "normal": [
+                  0,
+                  1,
+                  0
+                ],
+                "source": "approach"
+              },
+              {
+                "from": 1,
+                "to": 3,
+                "normal": [
+                  0,
+                  1,
+                  0
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 2,
+                "to": 4,
+                "normal": [
+                  -8.659560562354932e-17,
+                  1,
+                  -8.659560562354932e-17
+                ],
+                "source": "approach"
+              },
+              {
+                "from": 2,
+                "to": 5,
+                "normal": [
+                  -8.659560562354932e-17,
+                  1,
+                  -8.659560562354932e-17
+                ],
+                "source": "approach"
+              },
+              {
+                "from": 4,
+                "to": 5,
+                "normal": [
+                  -2.356072911435054e-16,
+                  1,
+                  -4.6865204053263017e-17
+                ],
+                "source": "inherited"
+              }
+            ],
+            "unresolved": [],
+            "declaredConflicts": [],
+            "cycle": false,
+            "ranks": [
+              0,
+              0,
+              1,
+              1,
+              2,
+              3
+            ],
+            "depthBound": 4
+          },
+          {
+            "step": 6,
+            "faceCount": 8,
+            "overlapPairs": 12,
+            "approach": 4,
+            "inherited": 8,
+            "edges": [
+              {
+                "from": 0,
+                "to": 2,
+                "normal": [
+                  0,
+                  1,
+                  0
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 0,
+                "to": 4,
+                "normal": [
+                  0,
+                  1,
+                  0
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 0,
+                "to": 5,
+                "normal": [
+                  0,
+                  1,
+                  0
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 1,
+                "to": 3,
+                "normal": [
+                  0,
+                  1,
+                  0
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 1,
+                "to": 6,
+                "normal": [
+                  0,
+                  1,
+                  0
+                ],
+                "source": "approach"
+              },
+              {
+                "from": 1,
+                "to": 7,
+                "normal": [
+                  0,
+                  1,
+                  0
+                ],
+                "source": "approach"
+              },
+              {
+                "from": 2,
+                "to": 4,
+                "normal": [
+                  -8.659560562354932e-17,
+                  1,
+                  -8.659560562354932e-17
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 2,
+                "to": 5,
+                "normal": [
+                  -8.659560562354932e-17,
+                  1,
+                  -8.659560562354932e-17
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 3,
+                "to": 6,
+                "normal": [
+                  8.659560562354933e-17,
+                  1,
+                  -8.659560562354933e-17
+                ],
+                "source": "approach"
+              },
+              {
+                "from": 3,
+                "to": 7,
+                "normal": [
+                  8.659560562354933e-17,
+                  1,
+                  -8.659560562354933e-17
+                ],
+                "source": "approach"
+              },
+              {
+                "from": 4,
+                "to": 5,
+                "normal": [
+                  -2.356072911435054e-16,
+                  1,
+                  -4.6865204053263017e-17
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 6,
+                "to": 7,
+                "normal": [
+                  2.356072911435053e-16,
+                  1,
+                  -4.686520405326302e-17
+                ],
+                "source": "inherited"
+              }
+            ],
+            "unresolved": [],
+            "declaredConflicts": [],
+            "cycle": false,
+            "ranks": [
+              0,
+              0,
+              1,
+              1,
+              2,
+              3,
+              2,
+              3
+            ],
+            "depthBound": 4
+          },
+          {
+            "step": 7,
+            "faceCount": 8,
+            "overlapPairs": 28,
+            "approach": 16,
+            "inherited": 12,
+            "edges": [
+              {
+                "from": 0,
+                "to": 1,
+                "normal": [
+                  1,
+                  6.123233995736766e-17,
+                  0
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 0,
+                "to": 2,
+                "normal": [
+                  1,
+                  6.123233995736766e-17,
+                  0
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 0,
+                "to": 3,
+                "normal": [
+                  1,
+                  6.123233995736766e-17,
+                  0
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 0,
+                "to": 4,
+                "normal": [
+                  1,
+                  6.123233995736766e-17,
+                  0
+                ],
+                "source": "approach"
+              },
+              {
+                "from": 0,
+                "to": 5,
+                "normal": [
+                  1,
+                  6.123233995736766e-17,
+                  0
+                ],
+                "source": "approach"
+              },
+              {
+                "from": 0,
+                "to": 6,
+                "normal": [
+                  1,
+                  6.123233995736766e-17,
+                  0
+                ],
+                "source": "approach"
+              },
+              {
+                "from": 0,
+                "to": 7,
+                "normal": [
+                  1,
+                  6.123233995736766e-17,
+                  0
+                ],
+                "source": "approach"
+              },
+              {
+                "from": 1,
+                "to": 2,
+                "normal": [
+                  1,
+                  1.47827945580917e-16,
+                  -8.659560562354935e-17
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 1,
+                "to": 3,
+                "normal": [
+                  1,
+                  1.47827945580917e-16,
+                  -8.659560562354935e-17
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 1,
+                "to": 4,
+                "normal": [
+                  1,
+                  1.47827945580917e-16,
+                  -8.659560562354935e-17
+                ],
+                "source": "approach"
+              },
+              {
+                "from": 1,
+                "to": 5,
+                "normal": [
+                  1,
+                  1.47827945580917e-16,
+                  -8.659560562354935e-17
+                ],
+                "source": "approach"
+              },
+              {
+                "from": 1,
+                "to": 6,
+                "normal": [
+                  1,
+                  1.47827945580917e-16,
+                  -8.659560562354935e-17
+                ],
+                "source": "approach"
+              },
+              {
+                "from": 1,
+                "to": 7,
+                "normal": [
+                  1,
+                  1.47827945580917e-16,
+                  -8.659560562354935e-17
+                ],
+                "source": "approach"
+              },
+              {
+                "from": 2,
+                "to": 3,
+                "normal": [
+                  1,
+                  2.9683963110087297e-16,
+                  -4.686520405326302e-17
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 2,
+                "to": 4,
+                "normal": [
+                  1,
+                  2.9683963110087297e-16,
+                  -4.686520405326302e-17
+                ],
+                "source": "approach"
+              },
+              {
+                "from": 2,
+                "to": 5,
+                "normal": [
+                  1,
+                  2.9683963110087297e-16,
+                  -4.686520405326302e-17
+                ],
+                "source": "approach"
+              },
+              {
+                "from": 2,
+                "to": 6,
+                "normal": [
+                  1,
+                  2.9683963110087297e-16,
+                  -4.686520405326302e-17
+                ],
+                "source": "approach"
+              },
+              {
+                "from": 2,
+                "to": 7,
+                "normal": [
+                  1,
+                  2.9683963110087297e-16,
+                  -4.686520405326302e-17
+                ],
+                "source": "approach"
+              },
+              {
+                "from": 3,
+                "to": 4,
+                "normal": [
+                  1,
+                  1.7437495118613772e-16,
+                  -4.6865204053263e-17
+                ],
+                "source": "approach"
+              },
+              {
+                "from": 3,
+                "to": 5,
+                "normal": [
+                  1,
+                  1.7437495118613772e-16,
+                  -4.6865204053263e-17
+                ],
+                "source": "approach"
+              },
+              {
+                "from": 3,
+                "to": 6,
+                "normal": [
+                  1,
+                  1.7437495118613772e-16,
+                  -4.6865204053263e-17
+                ],
+                "source": "approach"
+              },
+              {
+                "from": 3,
+                "to": 7,
+                "normal": [
+                  1,
+                  1.7437495118613772e-16,
+                  -4.6865204053263e-17
+                ],
+                "source": "approach"
+              },
+              {
+                "from": 5,
+                "to": 4,
+                "normal": [
+                  1,
+                  -6.123233995736766e-17,
+                  0
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 6,
+                "to": 4,
+                "normal": [
+                  1,
+                  -6.123233995736766e-17,
+                  0
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 7,
+                "to": 4,
+                "normal": [
+                  1,
+                  -6.123233995736766e-17,
+                  0
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 6,
+                "to": 5,
+                "normal": [
+                  1,
+                  -1.47827945580917e-16,
+                  8.659560562354935e-17
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 7,
+                "to": 5,
+                "normal": [
+                  1,
+                  -1.47827945580917e-16,
+                  8.659560562354935e-17
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 7,
+                "to": 6,
+                "normal": [
+                  1,
+                  -2.968396311008729e-16,
+                  4.686520405326302e-17
+                ],
+                "source": "inherited"
+              }
+            ],
+            "unresolved": [],
+            "declaredConflicts": [],
+            "cycle": false,
+            "ranks": [
+              0,
+              1,
+              2,
+              3,
+              7,
+              6,
+              5,
+              4
+            ],
+            "depthBound": 8
+          },
+          {
+            "step": 8,
+            "faceCount": 12,
+            "overlapPairs": 34,
+            "approach": 0,
+            "inherited": 34,
+            "edges": [
+              {
+                "from": 0,
+                "to": 1,
+                "normal": [
+                  1,
+                  6.123233995736767e-17,
+                  8.651289947297081e-34
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 0,
+                "to": 2,
+                "normal": [
+                  1,
+                  6.123233995736767e-17,
+                  8.651289947297081e-34
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 0,
+                "to": 3,
+                "normal": [
+                  1,
+                  6.123233995736767e-17,
+                  8.651289947297081e-34
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 0,
+                "to": 4,
+                "normal": [
+                  1,
+                  6.123233995736767e-17,
+                  8.651289947297081e-34
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 0,
+                "to": 5,
+                "normal": [
+                  1,
+                  6.123233995736767e-17,
+                  8.651289947297081e-34
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 0,
+                "to": 6,
+                "normal": [
+                  1,
+                  6.123233995736767e-17,
+                  8.651289947297081e-34
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 0,
+                "to": 7,
+                "normal": [
+                  1,
+                  6.123233995736767e-17,
+                  8.651289947297081e-34
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 1,
+                "to": 2,
+                "normal": [
+                  1,
+                  1.4782794558091693e-16,
+                  -8.659560562354935e-17
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 1,
+                "to": 3,
+                "normal": [
+                  1,
+                  1.4782794558091693e-16,
+                  -8.659560562354935e-17
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 1,
+                "to": 4,
+                "normal": [
+                  1,
+                  1.4782794558091693e-16,
+                  -8.659560562354935e-17
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 1,
+                "to": 5,
+                "normal": [
+                  1,
+                  1.4782794558091693e-16,
+                  -8.659560562354935e-17
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 1,
+                "to": 6,
+                "normal": [
+                  1,
+                  1.4782794558091693e-16,
+                  -8.659560562354935e-17
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 1,
+                "to": 7,
+                "normal": [
+                  1,
+                  1.4782794558091693e-16,
+                  -8.659560562354935e-17
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 2,
+                "to": 3,
+                "normal": [
+                  1,
+                  2.9683963110087297e-16,
+                  -4.6865204053263017e-17
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 2,
+                "to": 4,
+                "normal": [
+                  1,
+                  2.9683963110087297e-16,
+                  -4.6865204053263017e-17
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 2,
+                "to": 5,
+                "normal": [
+                  1,
+                  2.9683963110087297e-16,
+                  -4.6865204053263017e-17
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 2,
+                "to": 6,
+                "normal": [
+                  1,
+                  2.9683963110087297e-16,
+                  -4.6865204053263017e-17
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 2,
+                "to": 7,
+                "normal": [
+                  1,
+                  2.9683963110087297e-16,
+                  -4.6865204053263017e-17
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 3,
+                "to": 4,
+                "normal": [
+                  1,
+                  1.7437495118613772e-16,
+                  -4.686520405326299e-17
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 3,
+                "to": 5,
+                "normal": [
+                  1,
+                  1.7437495118613772e-16,
+                  -4.686520405326299e-17
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 3,
+                "to": 6,
+                "normal": [
+                  1,
+                  1.7437495118613772e-16,
+                  -4.686520405326299e-17
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 3,
+                "to": 7,
+                "normal": [
+                  1,
+                  1.7437495118613772e-16,
+                  -4.686520405326299e-17
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 5,
+                "to": 4,
+                "normal": [
+                  1,
+                  -6.123233995736766e-17,
+                  0
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 6,
+                "to": 4,
+                "normal": [
+                  1,
+                  -6.123233995736766e-17,
+                  0
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 7,
+                "to": 4,
+                "normal": [
+                  1,
+                  -6.123233995736766e-17,
+                  0
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 6,
+                "to": 5,
+                "normal": [
+                  1,
+                  -1.47827945580917e-16,
+                  8.659560562354935e-17
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 7,
+                "to": 5,
+                "normal": [
+                  1,
+                  -1.47827945580917e-16,
+                  8.659560562354935e-17
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 7,
+                "to": 6,
+                "normal": [
+                  1,
+                  -2.968396311008729e-16,
+                  4.686520405326302e-17
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 8,
+                "to": 9,
+                "normal": [
+                  0.08715574274765805,
+                  0.9961946980917457,
+                  0
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 8,
+                "to": 10,
+                "normal": [
+                  0.08715574274765805,
+                  0.9961946980917457,
+                  0
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 8,
+                "to": 11,
+                "normal": [
+                  0.08715574274765805,
+                  0.9961946980917457,
+                  0
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 9,
+                "to": 10,
+                "normal": [
+                  0.08715574274765793,
+                  0.9961946980917455,
+                  -4.284553606368435e-17
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 9,
+                "to": 11,
+                "normal": [
+                  0.08715574274765793,
+                  0.9961946980917455,
+                  -4.284553606368435e-17
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 10,
+                "to": 11,
+                "normal": [
+                  0.08715574274765782,
+                  0.9961946980917455,
+                  -3.400076748098248e-17
+                ],
+                "source": "inherited"
+              }
+            ],
+            "unresolved": [],
+            "declaredConflicts": [],
+            "cycle": false,
+            "ranks": [
+              0,
+              1,
+              2,
+              3,
+              7,
+              6,
+              5,
+              4,
+              0,
+              1,
+              2,
+              3
+            ],
+            "depthBound": 8
+          },
+          {
+            "step": 9,
+            "faceCount": 16,
+            "overlapPairs": 40,
+            "approach": 0,
+            "inherited": 40,
+            "edges": [
+              {
+                "from": 0,
+                "to": 1,
+                "normal": [
+                  1,
+                  6.123233995736767e-17,
+                  8.651289947297081e-34
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 0,
+                "to": 2,
+                "normal": [
+                  1,
+                  6.123233995736767e-17,
+                  8.651289947297081e-34
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 0,
+                "to": 3,
+                "normal": [
+                  1,
+                  6.123233995736767e-17,
+                  8.651289947297081e-34
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 0,
+                "to": 4,
+                "normal": [
+                  1,
+                  6.123233995736767e-17,
+                  8.651289947297081e-34
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 0,
+                "to": 5,
+                "normal": [
+                  1,
+                  6.123233995736767e-17,
+                  8.651289947297081e-34
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 0,
+                "to": 6,
+                "normal": [
+                  1,
+                  6.123233995736767e-17,
+                  8.651289947297081e-34
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 0,
+                "to": 7,
+                "normal": [
+                  1,
+                  6.123233995736767e-17,
+                  8.651289947297081e-34
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 1,
+                "to": 2,
+                "normal": [
+                  1,
+                  1.4782794558091693e-16,
+                  -8.659560562354935e-17
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 1,
+                "to": 3,
+                "normal": [
+                  1,
+                  1.4782794558091693e-16,
+                  -8.659560562354935e-17
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 1,
+                "to": 4,
+                "normal": [
+                  1,
+                  1.4782794558091693e-16,
+                  -8.659560562354935e-17
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 1,
+                "to": 5,
+                "normal": [
+                  1,
+                  1.4782794558091693e-16,
+                  -8.659560562354935e-17
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 1,
+                "to": 6,
+                "normal": [
+                  1,
+                  1.4782794558091693e-16,
+                  -8.659560562354935e-17
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 1,
+                "to": 7,
+                "normal": [
+                  1,
+                  1.4782794558091693e-16,
+                  -8.659560562354935e-17
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 2,
+                "to": 3,
+                "normal": [
+                  1,
+                  2.9683963110087297e-16,
+                  -4.6865204053263017e-17
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 2,
+                "to": 4,
+                "normal": [
+                  1,
+                  2.9683963110087297e-16,
+                  -4.6865204053263017e-17
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 2,
+                "to": 5,
+                "normal": [
+                  1,
+                  2.9683963110087297e-16,
+                  -4.6865204053263017e-17
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 2,
+                "to": 6,
+                "normal": [
+                  1,
+                  2.9683963110087297e-16,
+                  -4.6865204053263017e-17
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 2,
+                "to": 7,
+                "normal": [
+                  1,
+                  2.9683963110087297e-16,
+                  -4.6865204053263017e-17
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 3,
+                "to": 4,
+                "normal": [
+                  1,
+                  1.7437495118613772e-16,
+                  -4.686520405326299e-17
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 3,
+                "to": 5,
+                "normal": [
+                  1,
+                  1.7437495118613772e-16,
+                  -4.686520405326299e-17
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 3,
+                "to": 6,
+                "normal": [
+                  1,
+                  1.7437495118613772e-16,
+                  -4.686520405326299e-17
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 3,
+                "to": 7,
+                "normal": [
+                  1,
+                  1.7437495118613772e-16,
+                  -4.686520405326299e-17
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 5,
+                "to": 4,
+                "normal": [
+                  1,
+                  -6.123233995736767e-17,
+                  8.651289947297081e-34
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 6,
+                "to": 4,
+                "normal": [
+                  1,
+                  -6.123233995736767e-17,
+                  8.651289947297081e-34
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 7,
+                "to": 4,
+                "normal": [
+                  1,
+                  -6.123233995736767e-17,
+                  8.651289947297081e-34
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 6,
+                "to": 5,
+                "normal": [
+                  1,
+                  -1.4782794558091698e-16,
+                  8.659560562354934e-17
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 7,
+                "to": 5,
+                "normal": [
+                  1,
+                  -1.4782794558091698e-16,
+                  8.659560562354934e-17
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 7,
+                "to": 6,
+                "normal": [
+                  1,
+                  -2.9683963110087297e-16,
+                  4.686520405326303e-17
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 8,
+                "to": 9,
+                "normal": [
+                  0.08715574274765805,
+                  0.9961946980917457,
+                  0
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 8,
+                "to": 10,
+                "normal": [
+                  0.08715574274765805,
+                  0.9961946980917457,
+                  0
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 8,
+                "to": 11,
+                "normal": [
+                  0.08715574274765805,
+                  0.9961946980917457,
+                  0
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 9,
+                "to": 10,
+                "normal": [
+                  0.08715574274765793,
+                  0.9961946980917455,
+                  -4.284553606368435e-17
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 9,
+                "to": 11,
+                "normal": [
+                  0.08715574274765793,
+                  0.9961946980917455,
+                  -4.284553606368435e-17
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 10,
+                "to": 11,
+                "normal": [
+                  0.08715574274765782,
+                  0.9961946980917455,
+                  -3.400076748098248e-17
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 12,
+                "to": 13,
+                "normal": [
+                  -0.08715574274765804,
+                  0.9961946980917457,
+                  3.0705123207082725e-35
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 12,
+                "to": 14,
+                "normal": [
+                  -0.08715574274765804,
+                  0.9961946980917457,
+                  3.0705123207082725e-35
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 12,
+                "to": 15,
+                "normal": [
+                  -0.08715574274765804,
+                  0.9961946980917457,
+                  3.0705123207082725e-35
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 13,
+                "to": 14,
+                "normal": [
+                  -0.087155742747658,
+                  0.9961946980917455,
+                  -6.793722446373002e-17
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 13,
+                "to": 15,
+                "normal": [
+                  -0.087155742747658,
+                  0.9961946980917455,
+                  -6.793722446373002e-17
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 14,
+                "to": 15,
+                "normal": [
+                  -0.08715574274765804,
+                  0.9961946980917455,
+                  -3.1165543701982256e-17
+                ],
+                "source": "inherited"
+              }
+            ],
+            "unresolved": [],
+            "declaredConflicts": [],
+            "cycle": false,
+            "ranks": [
+              0,
+              1,
+              2,
+              3,
+              7,
+              6,
+              5,
+              4,
+              0,
+              1,
+              2,
+              3,
+              0,
+              1,
+              2,
+              3
+            ],
+            "depthBound": 8
+          }
+        ],
+        "overlapPairs": 125,
+        "unresolved": 0,
+        "declaredConflicts": 0,
+        "cycles": 0,
+        "passed": true
+      },
+      "thickness": {
+        "method": "rank-chain-nominal-thickness-bound",
+        "assumed": true,
+        "thicknessMm": [
+          0.1
+        ],
+        "steps": [
+          {
+            "step": 1,
+            "chainLayers": 2,
+            "nominalChainMm": 0.2,
+            "orderResolved": true
+          },
+          {
+            "step": 2,
+            "chainLayers": 1,
+            "nominalChainMm": 0.1,
+            "orderResolved": true
+          },
+          {
+            "step": 3,
+            "chainLayers": 2,
+            "nominalChainMm": 0.2,
+            "orderResolved": true
+          },
+          {
+            "step": 4,
+            "chainLayers": 2,
+            "nominalChainMm": 0.2,
+            "orderResolved": true
+          },
+          {
+            "step": 5,
+            "chainLayers": 4,
+            "nominalChainMm": 0.4,
+            "orderResolved": true
+          },
+          {
+            "step": 6,
+            "chainLayers": 4,
+            "nominalChainMm": 0.4,
+            "orderResolved": true
+          },
+          {
+            "step": 7,
+            "chainLayers": 8,
+            "nominalChainMm": 0.8,
+            "orderResolved": true
+          },
+          {
+            "step": 8,
+            "chainLayers": 8,
+            "nominalChainMm": 0.8,
+            "orderResolved": true
+          },
+          {
+            "step": 9,
+            "chainLayers": 8,
+            "nominalChainMm": 0.8,
+            "orderResolved": true
+          }
+        ],
+        "limitations": [
+          "Rank chains are not measured local stack thickness.",
+          "No finite thickness hinge deformation or collision response."
+        ]
+      }
+    },
+    {
+      "id": "engine-crease-test",
+      "audit": {
+        "method": "coplanar-contact-approach-and-inherited-order",
+        "snapshots": [
+          {
+            "step": 1,
+            "faceCount": 2,
+            "overlapPairs": 1,
+            "approach": 1,
+            "inherited": 0,
+            "edges": [
+              {
+                "from": 0,
+                "to": 1,
+                "normal": [
+                  0,
+                  1,
+                  0
+                ],
+                "source": "approach"
+              }
+            ],
+            "unresolved": [],
+            "declaredConflicts": [],
+            "cycle": false,
+            "ranks": [
+              0,
+              1
+            ],
+            "depthBound": 2
+          },
+          {
+            "step": 2,
+            "faceCount": 2,
+            "overlapPairs": 0,
+            "approach": 0,
+            "inherited": 0,
+            "edges": [],
+            "unresolved": [],
+            "declaredConflicts": [],
+            "cycle": false,
+            "ranks": [
+              0,
+              0
+            ],
+            "depthBound": 1
+          }
+        ],
+        "overlapPairs": 1,
+        "unresolved": 0,
+        "declaredConflicts": 0,
+        "cycles": 0,
+        "passed": true
+      },
+      "thickness": {
+        "method": "rank-chain-nominal-thickness-bound",
+        "assumed": true,
+        "thicknessMm": [
+          0.1
+        ],
+        "steps": [
+          {
+            "step": 1,
+            "chainLayers": 2,
+            "nominalChainMm": 0.2,
+            "orderResolved": true
+          },
+          {
+            "step": 2,
+            "chainLayers": 1,
+            "nominalChainMm": 0.1,
+            "orderResolved": true
+          }
+        ],
+        "limitations": [
+          "Rank chains are not measured local stack thickness.",
+          "No finite thickness hinge deformation or collision response."
+        ]
+      }
+    },
+    {
+      "id": "tulip-basic",
+      "audit": {
+        "method": "coplanar-contact-approach-and-inherited-order",
+        "snapshots": [
+          {
+            "step": 1,
+            "faceCount": 2,
+            "overlapPairs": 1,
+            "approach": 1,
+            "inherited": 0,
+            "edges": [
+              {
+                "from": 0,
+                "to": 1,
+                "normal": [
+                  0,
+                  1,
+                  0
+                ],
+                "source": "approach"
+              }
+            ],
+            "unresolved": [],
+            "declaredConflicts": [],
+            "cycle": false,
+            "ranks": [
+              0,
+              1
+            ],
+            "depthBound": 2
+          },
+          {
+            "step": 2,
+            "faceCount": 4,
+            "overlapPairs": 6,
+            "approach": 4,
+            "inherited": 2,
+            "edges": [
+              {
+                "from": 0,
+                "to": 1,
+                "normal": [
+                  0,
+                  1,
+                  0
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 0,
+                "to": 2,
+                "normal": [
+                  0,
+                  1,
+                  0
+                ],
+                "source": "approach"
+              },
+              {
+                "from": 0,
+                "to": 3,
+                "normal": [
+                  0,
+                  1,
+                  0
+                ],
+                "source": "approach"
+              },
+              {
+                "from": 1,
+                "to": 2,
+                "normal": [
+                  0,
+                  1,
+                  1.2246467991473532e-16
+                ],
+                "source": "approach"
+              },
+              {
+                "from": 1,
+                "to": 3,
+                "normal": [
+                  0,
+                  1,
+                  1.2246467991473532e-16
+                ],
+                "source": "approach"
+              },
+              {
+                "from": 2,
+                "to": 3,
+                "normal": [
+                  -1.7181352413283147e-16,
+                  1,
+                  1.6168845615110132e-16
+                ],
+                "source": "inherited"
+              }
+            ],
+            "unresolved": [],
+            "declaredConflicts": [],
+            "cycle": false,
+            "ranks": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "depthBound": 4
+          },
+          {
+            "step": 3,
+            "faceCount": 6,
+            "overlapPairs": 11,
+            "approach": 4,
+            "inherited": 7,
+            "edges": [
+              {
+                "from": 0,
+                "to": 1,
+                "normal": [
+                  0,
+                  1,
+                  0
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 0,
+                "to": 2,
+                "normal": [
+                  0,
+                  1,
+                  0
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 0,
+                "to": 3,
+                "normal": [
+                  0,
+                  1,
+                  0
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 0,
+                "to": 4,
+                "normal": [
+                  0,
+                  1,
+                  0
+                ],
+                "source": "approach"
+              },
+              {
+                "from": 0,
+                "to": 5,
+                "normal": [
+                  0,
+                  1,
+                  0
+                ],
+                "source": "approach"
+              },
+              {
+                "from": 1,
+                "to": 2,
+                "normal": [
+                  0,
+                  1,
+                  1.2246467991473532e-16
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 1,
+                "to": 3,
+                "normal": [
+                  0,
+                  1,
+                  1.2246467991473532e-16
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 1,
+                "to": 4,
+                "normal": [
+                  0,
+                  1,
+                  1.2246467991473532e-16
+                ],
+                "source": "approach"
+              },
+              {
+                "from": 1,
+                "to": 5,
+                "normal": [
+                  0,
+                  1,
+                  1.2246467991473532e-16
+                ],
+                "source": "approach"
+              },
+              {
+                "from": 2,
+                "to": 3,
+                "normal": [
+                  -1.7181352413283147e-16,
+                  1,
+                  1.6168845615110132e-16
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 4,
+                "to": 5,
+                "normal": [
+                  1.7181352413283152e-16,
+                  1,
+                  1.6168845615110132e-16
+                ],
+                "source": "inherited"
+              }
+            ],
+            "unresolved": [],
+            "declaredConflicts": [],
+            "cycle": false,
+            "ranks": [
+              0,
+              1,
+              2,
+              3,
+              2,
+              3
+            ],
+            "depthBound": 4
+          }
+        ],
+        "overlapPairs": 18,
+        "unresolved": 0,
+        "declaredConflicts": 0,
+        "cycles": 0,
+        "passed": true
+      },
+      "thickness": {
+        "method": "rank-chain-nominal-thickness-bound",
+        "assumed": true,
+        "thicknessMm": [
+          0.1
+        ],
+        "steps": [
+          {
+            "step": 1,
+            "chainLayers": 2,
+            "nominalChainMm": 0.2,
+            "orderResolved": true
+          },
+          {
+            "step": 2,
+            "chainLayers": 4,
+            "nominalChainMm": 0.4,
+            "orderResolved": true
+          },
+          {
+            "step": 3,
+            "chainLayers": 4,
+            "nominalChainMm": 0.4,
+            "orderResolved": true
+          }
+        ],
+        "limitations": [
+          "Rank chains are not measured local stack thickness.",
+          "No finite thickness hinge deformation or collision response."
+        ]
+      }
+    },
+    {
+      "id": "envelope-pocket",
+      "audit": {
+        "method": "coplanar-contact-approach-and-inherited-order",
+        "snapshots": [
+          {
+            "step": 1,
+            "faceCount": 2,
+            "overlapPairs": 1,
+            "approach": 1,
+            "inherited": 0,
+            "edges": [
+              {
+                "from": 0,
+                "to": 1,
+                "normal": [
+                  0,
+                  1,
+                  0
+                ],
+                "source": "approach"
+              }
+            ],
+            "unresolved": [],
+            "declaredConflicts": [],
+            "cycle": false,
+            "ranks": [
+              0,
+              1
+            ],
+            "depthBound": 2
+          },
+          {
+            "step": 2,
+            "faceCount": 3,
+            "overlapPairs": 3,
+            "approach": 2,
+            "inherited": 1,
+            "edges": [
+              {
+                "from": 0,
+                "to": 1,
+                "normal": [
+                  0,
+                  1,
+                  0
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 0,
+                "to": 2,
+                "normal": [
+                  0,
+                  1,
+                  0
+                ],
+                "source": "approach"
+              },
+              {
+                "from": 1,
+                "to": 2,
+                "normal": [
+                  -1.2246467991473532e-16,
+                  1,
+                  0
+                ],
+                "source": "approach"
+              }
+            ],
+            "unresolved": [],
+            "declaredConflicts": [],
+            "cycle": false,
+            "ranks": [
+              0,
+              1,
+              2
+            ],
+            "depthBound": 3
+          },
+          {
+            "step": 3,
+            "faceCount": 6,
+            "overlapPairs": 12,
+            "approach": 7,
+            "inherited": 5,
+            "edges": [
+              {
+                "from": 0,
+                "to": 1,
+                "normal": [
+                  0,
+                  1,
+                  0
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 0,
+                "to": 2,
+                "normal": [
+                  0,
+                  1,
+                  0
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 0,
+                "to": 3,
+                "normal": [
+                  0,
+                  1,
+                  0
+                ],
+                "source": "approach"
+              },
+              {
+                "from": 0,
+                "to": 4,
+                "normal": [
+                  0,
+                  1,
+                  0
+                ],
+                "source": "approach"
+              },
+              {
+                "from": 0,
+                "to": 5,
+                "normal": [
+                  0,
+                  1,
+                  0
+                ],
+                "source": "approach"
+              },
+              {
+                "from": 1,
+                "to": 2,
+                "normal": [
+                  -1.2246467991473532e-16,
+                  1,
+                  0
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 1,
+                "to": 4,
+                "normal": [
+                  -1.2246467991473532e-16,
+                  1,
+                  0
+                ],
+                "source": "approach"
+              },
+              {
+                "from": 1,
+                "to": 5,
+                "normal": [
+                  -1.2246467991473532e-16,
+                  1,
+                  0
+                ],
+                "source": "approach"
+              },
+              {
+                "from": 2,
+                "to": 3,
+                "normal": [
+                  1.2246467991473532e-16,
+                  1,
+                  0
+                ],
+                "source": "approach"
+              },
+              {
+                "from": 2,
+                "to": 5,
+                "normal": [
+                  1.2246467991473532e-16,
+                  1,
+                  0
+                ],
+                "source": "approach"
+              },
+              {
+                "from": 3,
+                "to": 5,
+                "normal": [
+                  -1.2246467991473525e-16,
+                  1,
+                  1.224646799147353e-16
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 4,
+                "to": 5,
+                "normal": [
+                  1.2246467991473527e-16,
+                  1,
+                  1.2246467991473535e-16
+                ],
+                "source": "inherited"
+              }
+            ],
+            "unresolved": [],
+            "declaredConflicts": [],
+            "cycle": false,
+            "ranks": [
+              0,
+              1,
+              2,
+              3,
+              2,
+              4
+            ],
+            "depthBound": 5
+          },
+          {
+            "step": 4,
+            "faceCount": 9,
+            "overlapPairs": 22,
+            "approach": 8,
+            "inherited": 14,
+            "edges": [
+              {
+                "from": 0,
+                "to": 1,
+                "normal": [
+                  0,
+                  1,
+                  0
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 0,
+                "to": 2,
+                "normal": [
+                  0,
+                  1,
+                  0
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 0,
+                "to": 3,
+                "normal": [
+                  0,
+                  1,
+                  0
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 0,
+                "to": 4,
+                "normal": [
+                  0,
+                  1,
+                  0
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 0,
+                "to": 5,
+                "normal": [
+                  0,
+                  1,
+                  0
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 0,
+                "to": 6,
+                "normal": [
+                  0,
+                  1,
+                  0
+                ],
+                "source": "approach"
+              },
+              {
+                "from": 0,
+                "to": 7,
+                "normal": [
+                  0,
+                  1,
+                  0
+                ],
+                "source": "approach"
+              },
+              {
+                "from": 0,
+                "to": 8,
+                "normal": [
+                  0,
+                  1,
+                  0
+                ],
+                "source": "approach"
+              },
+              {
+                "from": 1,
+                "to": 2,
+                "normal": [
+                  -1.2246467991473532e-16,
+                  1,
+                  5.6990714093204664e-33
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 1,
+                "to": 4,
+                "normal": [
+                  -1.2246467991473532e-16,
+                  1,
+                  5.6990714093204664e-33
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 1,
+                "to": 5,
+                "normal": [
+                  -1.2246467991473532e-16,
+                  1,
+                  5.6990714093204664e-33
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 1,
+                "to": 7,
+                "normal": [
+                  -1.2246467991473532e-16,
+                  1,
+                  5.6990714093204664e-33
+                ],
+                "source": "approach"
+              },
+              {
+                "from": 1,
+                "to": 8,
+                "normal": [
+                  -1.2246467991473532e-16,
+                  1,
+                  5.6990714093204664e-33
+                ],
+                "source": "approach"
+              },
+              {
+                "from": 2,
+                "to": 3,
+                "normal": [
+                  1.224646799147353e-16,
+                  1,
+                  -5.699071409320468e-33
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 2,
+                "to": 5,
+                "normal": [
+                  1.224646799147353e-16,
+                  1,
+                  -5.699071409320468e-33
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 2,
+                "to": 6,
+                "normal": [
+                  1.224646799147353e-16,
+                  1,
+                  -5.699071409320468e-33
+                ],
+                "source": "approach"
+              },
+              {
+                "from": 2,
+                "to": 8,
+                "normal": [
+                  1.224646799147353e-16,
+                  1,
+                  -5.699071409320468e-33
+                ],
+                "source": "approach"
+              },
+              {
+                "from": 3,
+                "to": 5,
+                "normal": [
+                  -1.2246467991473525e-16,
+                  1,
+                  1.224646799147353e-16
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 4,
+                "to": 5,
+                "normal": [
+                  1.2246467991473527e-16,
+                  1,
+                  1.2246467991473535e-16
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 5,
+                "to": 8,
+                "normal": [
+                  2.2446735948569184e-33,
+                  1,
+                  1.2246467991473527e-16
+                ],
+                "source": "approach"
+              },
+              {
+                "from": 6,
+                "to": 8,
+                "normal": [
+                  -1.224646799147353e-16,
+                  1,
+                  -1.224646799147353e-16
+                ],
+                "source": "inherited"
+              },
+              {
+                "from": 7,
+                "to": 8,
+                "normal": [
+                  1.2246467991473527e-16,
+                  1,
+                  -1.2246467991473527e-16
+                ],
+                "source": "inherited"
+              }
+            ],
+            "unresolved": [],
+            "declaredConflicts": [],
+            "cycle": false,
+            "ranks": [
+              0,
+              1,
+              2,
+              3,
+              2,
+              4,
+              3,
+              2,
+              5
+            ],
+            "depthBound": 6
+          }
+        ],
+        "overlapPairs": 38,
+        "unresolved": 0,
+        "declaredConflicts": 0,
+        "cycles": 0,
+        "passed": true
+      },
+      "thickness": {
+        "method": "rank-chain-nominal-thickness-bound",
+        "assumed": true,
+        "thicknessMm": [
+          0.1
+        ],
+        "steps": [
+          {
+            "step": 1,
+            "chainLayers": 2,
+            "nominalChainMm": 0.2,
+            "orderResolved": true
+          },
+          {
+            "step": 2,
+            "chainLayers": 3,
+            "nominalChainMm": 0.30000000000000004,
+            "orderResolved": true
+          },
+          {
+            "step": 3,
+            "chainLayers": 5,
+            "nominalChainMm": 0.5,
+            "orderResolved": true
+          },
+          {
+            "step": 4,
+            "chainLayers": 6,
+            "nominalChainMm": 0.6000000000000001,
+            "orderResolved": true
+          }
+        ],
+        "limitations": [
+          "Rank chains are not measured local stack thickness.",
+          "No finite thickness hinge deformation or collision response."
+        ]
+      }
+    }
+  ]
+}
