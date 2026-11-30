@@ -1,12 +1,13 @@
 {
   "name": "workshop",
-  "version": "0.21.0",
+  "version": "0.22.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "node scripts/build.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "node scripts/test-fold-engine.mjs"
   },
   "dependencies": {
     "react": "18.3.1",
