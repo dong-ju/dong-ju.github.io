@@ -51,8 +51,67 @@ function visibleMesh(stage,u){
   return {f:q,i,v,normal,top};
  });
 }
+
+// Presentation is driven by the physical action, not by the completed silhouette.
+// Camera stays fixed during a fold; all phases share one framing rectangle.
+export const presentation=[
+ {kind:"crease-fold",focus:"right-half",view:"overhead-oblique",fixed:"left-half",target:"left edge"},
+ {kind:"unfold",focus:"right-half",view:"overhead-oblique",fixed:"left-half",target:"original sheet"},
+ {kind:"align-corner",focus:"left-corner",view:"overhead-oblique",fixed:"sheet",target:"center crease"},
+ {kind:"align-corner",focus:"right-corner",view:"overhead-oblique",fixed:"sheet",target:"center crease"},
+ {kind:"fold-layer-stack",focus:"left-nose",view:"overhead-oblique",fixed:"body",target:"center crease"},
+ {kind:"fold-layer-stack",focus:"right-nose",view:"overhead-oblique",fixed:"body",target:"center crease"},
+ {kind:"close-body",focus:"both-halves",view:"side-oblique",fixed:"center hinge",target:"matching halves"},
+ {kind:"open-wing",focus:"left-wing",view:"side-oblique",fixed:"fuselage",target:"left wing hinge"},
+ {kind:"open-wing",focus:"right-wing",view:"side-oblique",fixed:"fuselage",target:"right wing hinge"}
+];
+const samplePhases=[0,.125,.25,.375,.5,.625,.75,.875,1];
+const movingFace=(q,k)=>k<2?q.f.s===1:k<6?q.f.ops.includes(k-2):k===6?true:!!q.f.wing&&q.f.s===(k===7?-1:1);
+function cameraBasis(az,el){const r=[Math.cos(az),0,-Math.sin(az)],eye=[Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el)];return {r,eye,up:cross(eye,r)}}
+const samples=presentation.map((_,k)=>samplePhases.map(u=>visibleMesh(k,u)));
+function viewQuality(k,cam){
+ const {r,up,eye}=cameraBasis(cam.az,cam.el);
+ let worst=1,mean=0,travel=0,areaSeen=0;
+ const areaView=(qs)=>qs.reduce((a,q)=>a+area(q.v)*Math.abs(dot(q.normal,eye)),0)/Math.max(E,qs.reduce((a,q)=>a+area(q.v),0));
+ for(let i=0;i<samples[k].length;i++){
+  const qs=samples[k][i],moving=qs.filter(q=>movingFace(q,k)),fixed=qs.filter(q=>!movingFace(q,k));
+  let m=areaView(moving.length?moving:qs),f=areaView(fixed.length?fixed:qs);
+  // A fold naturally passes through an edge-on phase; evaluate its reference surface as well.
+  const v=.6*m+.4*f;worst=Math.min(worst,v);mean+=v/samples[k].length;
+ }
+ // Distinguish physical motion from camera motion by testing projected material displacement.
+ 
+ for(const f of visibleParts(k,1).filter(q=>movingFace({f:q},k))){
+  for(const p of f.v){
+   const at=u=>k<2?(f.s===1?rotate(p,[0,0,0],[0,0,1],PI*(k===0?u:1-u)):p):transform(p,f,k,u);
+   const a=at(0),b=at(.5),c=at(1);
+   for(const v of [sub(b,a),sub(c,b)]){travel+=Math.hypot(dot(v,r),dot(v,up));areaSeen+=Math.hypot(...v)}
+  }
+ }
+ const motion=areaSeen>1e-9?travel/areaSeen:0;
+ return {worst,mean,motion,score:.42*worst+.33*mean+.25*motion}
+}
+export const stepCameras=presentation.map((p,k)=>{
+ const a=p.view==="overhead-oblique"?[-.16,0,.16]:k===8?[.35,.5,.7,.9]:[.75,.95,1.1,1.3];
+ const b=p.view==="overhead-oblique"?[1.06,1.16,1.26]:[.48,.64,.8,.96];
+ const list=a.flatMap(az=>b.map(el=>({az,el}))).map(c=>({...c,...viewQuality(k,c)})).sort((a,b)=>b.score-a.score);
+ const {az,el}=list[0];return {az,el};
+});
+export function presentationAudit(k){const camera=stepCameras[k];return {kind:presentation[k].kind,camera,...viewQuality(k,camera)}}
+const frameCache=new Map();
+function frameBounds(stage,az,el){
+ const key=stage+":"+az.toFixed(5)+":"+el.toFixed(5);
+ if(frameCache.has(key))return frameCache.get(key);
+ const {r,up}=cameraBasis(az,el);
+ const raw=samples[stage].flatMap(q=>q.flatMap(f=>f.v.map(v=>[dot(v,r),dot(v,up)])));
+ const lo=[0,1].map(i=>Math.min(...raw.map(v=>v[i]))),hi=[0,1].map(i=>Math.max(...raw.map(v=>v[i])));
+ const center=lo.map((n,i)=>(n+hi[i])/2),scale=Math.min(110,420/Math.max(.01,hi[0]-lo[0]),260/Math.max(.01,hi[1]-lo[1]));
+ const frame={center,scale};
+ if(frameCache.size>128)frameCache.clear();
+ frameCache.set(key,frame);return frame
+}
 export function scene(stage,u,{az=0,el=1.15}={}){
- let m=visibleMesh(stage,u),r=[Math.cos(az),0,-Math.sin(az)],eye=[Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el)],up=cross(eye,r),all=m.flatMap(q=>q.v),raw=all.map(v=>[dot(v,r),dot(v,up)]),lo=[0,1].map(i=>Math.min(...raw.map(v=>v[i]))),hi=[0,1].map(i=>Math.max(...raw.map(v=>v[i]))),scale=110,pr=v=>[240+(dot(v,r)-(lo[0]+hi[0])/2)*scale,155-(dot(v,up)-(lo[1]+hi[1])/2)*scale];
+ let m=visibleMesh(stage,u),{r,eye,up}=cameraBasis(az,el),{center,scale}=frameBounds(stage,az,el),pr=v=>[240+(dot(v,r)-center[0])*scale,155-(dot(v,up)-center[1])*scale];
  const depth=q=>q.v.reduce((s,v)=>s+dot(v,eye),0)/q.v.length;
  const samePlane=(a,b)=>Math.abs(dot(a.normal,b.normal))>1-1e-7&&Math.abs(dot(a.normal,sub(b.v[0],a.v[0])))<1e-7;
  const order=(a,b)=>{
