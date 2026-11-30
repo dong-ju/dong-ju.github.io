@@ -43,6 +43,88 @@ export const dartVisual={initialCrease:{axis:0,value:0,firstStep:0,unfoldStep:1}
 // Authoring shorthand for flat corner folds. Converts paper-local 2D crease data to world hinge commands.
 const flatRecipe=spec=>({id:spec.id,sheets:[{material:{...spec.material,thicknessMm:.1,thicknessAssumed:true},regions:[{tags:{},vertices:[...spec.paper].reverse().map(([x,z])=>[x,0,z])}]}],steps:spec.steps.map(o=>{const [x,z]=o.a,[X,Z]=o.b,normal=[-o.side*(Z-z),0,o.side*(X-x)];return step("align-corner",o.ko,o.en,[action({},[[x,0,z],[X,0,Z]],-o.side*180,{plane:{normal,offset:normal[0]*x+normal[2]*z},reverseOrder:true})])})});
 export const flatRecipes=[
+{
+  "id": "dog-face",
+  "material": {
+    "front": "#D4A06A",
+    "back": "#F5E5CF",
+    "size": "15×15cm",
+    "widthMm": 150,
+    "heightMm": 150
+  },
+  "paper": [
+    [
+      -1,
+      -1
+    ],
+    [
+      1,
+      -1
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      -1,
+      1
+    ]
+  ],
+  "steps": [
+    {
+      "a": [
+        -1,
+        -1
+      ],
+      "b": [
+        1,
+        1
+      ],
+      "side": 1,
+      "ko": "대각선으로 반 접기",
+      "en": "Fold diagonally in half"
+    },
+    {
+      "a": [
+        -0.4,
+        -1
+      ],
+      "b": [
+        -0.2,
+        1
+      ],
+      "side": 1,
+      "ko": "왼쪽 귀 접기",
+      "en": "Fold the left ear"
+    },
+    {
+      "a": [
+        1,
+        0.4
+      ],
+      "b": [
+        3,
+        0.6
+      ],
+      "side": 1,
+      "ko": "오른쪽 귀 접기",
+      "en": "Fold the right ear"
+    },
+    {
+      "a": [
+        0.6,
+        -1
+      ],
+      "b": [
+        2.6,
+        1
+      ],
+      "side": -1,
+      "ko": "아래 꼭짓점 접기",
+      "en": "Fold the bottom point"
+    }
+  ]
+},
   {
     "id": "tulip-basic",
     "material": {
