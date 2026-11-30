@@ -10,7 +10,7 @@ export const models={
 ...Object.fromEntries(basic.designs.map(d=>[d.id,basicModel(d)])),
 ...Object.fromEntries(flatRecipes.map(r=>[r.id,createRecipeModel(r)])),
 "wave-screen":{steps:wave.design.steps,camera:{az:.58,el:.42},scene:wave.scene,labels:wave.stepNames.map((s,i)=>[s,i===7?"Open the pleats":"Pleat "+(i+1)])},
-"parallel-dart":{steps:dart.design.steps,camera:dart.stepCameras[8],stepCameras:dart.stepCameras,presentation:dart.presentation,scene:dart.scene,labels:dart.labels,audit:dart.physicsAudit,contactAudit:dart.contactAudit},
+"parallel-dart":{steps:dart.design.steps,camera:dart.stepCameras[8],stepCameras:dart.stepCameras,presentation:dart.presentation,scene:dart.scene,labels:dart.labels,audit:dart.physicsAudit,contactAudit:dart.contactAudit,layerAudit:dart.layerAudit,thicknessEstimate:dart.thicknessEstimate},
 "plane":{steps:plane.steps,camera:{az:.68,el:.94},scene:plane.scene,labels:plane.labels},
 "moonlit-forest":{steps:moon.stages.length,camera:{az:.2,el:.12},scene:moon.scene,labels:moon.stages.map(s=>[s.ko,s.en])}
 };
