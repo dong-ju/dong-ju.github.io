@@ -116,3 +116,7 @@ const hullModel=createRecipeModel(hullRecipe,hullProfiles,hullVisual);for(let k=
 const {dragonStudies}=await import("../src/content/dragon-study.js");
 assert.deepEqual(dragonStudies[1].steps.slice(0,dragonStudies[0].steps.length),dragonStudies[0].steps);
 for(const r of dragonStudies){const c=compileRecipe(r);assert.ok(auditRecipe(c).passed);assert.ok(auditContacts(c).passed);assert.ok(auditLayers(c).passed);const m=createRecipeModel(r);for(let k=0;k<m.steps;k++)for(let j=0;j<=16;j++){const svg=m.scene(k,j/16,m.stepCameras[k]);assert.ok(svg.startsWith("<svg")&&!/NaN|Infinity|undefined/.test(svg));}}
+
+// Reference folding: assert target coordinates, not just valid SVG.
+const {referenceFolds,verifyReferenceFold}=await import("../src/content/reference-folds.js");
+for(const r of referenceFolds){const c=compileRecipe(r);assert.ok(auditRecipe(c).passed,r.id);assert.ok(auditContacts(c).passed,r.id);assert.ok(auditLayers(c).passed,r.id);verifyReferenceFold(r,c,(ok,msg)=>assert.ok(ok,r.id+" "+msg));const m=createRecipeModel(r);for(let k=0;k<m.steps;k++)for(let j=0;j<=16;j++){const s=m.scene(k,j/16,m.stepCameras[k]);assert.ok(s.startsWith("<svg")&&!/NaN|Infinity|undefined/.test(s));}}
