@@ -168,3 +168,32 @@
   "renderFrames": 68
 }
 ```
+
+## 6차 — 꽃잎 접기와 새 기본형
+- 참고 https://origamidiagrams.com/learn/petal-fold/ 및 https://origamidiagrams.com/learn/bird-base/
+- 사각 기본형에서 24개 섹터를 유지하며 6개 섹터씩 연동. 한쪽과 반대쪽 꽃잎 접기, 준비 접기 선 및 목표 끝점 및 폭 검사.
+- 실제 종이의 탄성/두께, 손으로 돌려 보는 동작, 브라우저/실물/전체 npm 미검증.
+```json
+[
+  {
+    "id": "reference-petal-fold",
+    "steps": 16,
+    "geometryFrames": 2064,
+    "contactFrames": 1312,
+    "crossings": 0,
+    "layers": true,
+    "targetChecks": 7,
+    "renderFrames": 272
+  },
+  {
+    "id": "reference-bird-base",
+    "steps": 21,
+    "geometryFrames": 2709,
+    "contactFrames": 1749,
+    "crossings": 0,
+    "layers": true,
+    "targetChecks": 8,
+    "renderFrames": 357
+  }
+]
+```
