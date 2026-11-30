@@ -1,0 +1,249 @@
+{
+  "version": "0.23",
+  "method": "sampled-zero-thickness-convex-faces",
+  "recipes": [
+    {
+      "id": "parallel-dart",
+      "method": "sampled-zero-thickness-convex-faces",
+      "frames": 545,
+      "pairs": 11369,
+      "crossings": 0,
+      "coplanarOverlaps": 3924,
+      "boundaryContacts": 7445,
+      "steps": [
+        {
+          "step": 1,
+          "kind": "crease-fold",
+          "frames": 73,
+          "crossings": 0,
+          "crossingFrames": 0,
+          "coplanarOverlaps": 1,
+          "boundaryContacts": 72
+        },
+        {
+          "step": 2,
+          "kind": "unfold",
+          "frames": 73,
+          "crossings": 0,
+          "crossingFrames": 0,
+          "coplanarOverlaps": 1,
+          "boundaryContacts": 72
+        },
+        {
+          "step": 3,
+          "kind": "align-corner",
+          "frames": 73,
+          "crossings": 0,
+          "crossingFrames": 0,
+          "coplanarOverlaps": 1,
+          "boundaryContacts": 216
+        },
+        {
+          "step": 4,
+          "kind": "align-corner",
+          "frames": 73,
+          "crossings": 0,
+          "crossingFrames": 0,
+          "coplanarOverlaps": 74,
+          "boundaryContacts": 361
+        },
+        {
+          "step": 5,
+          "kind": "fold-layer-stack",
+          "frames": 73,
+          "crossings": 0,
+          "crossingFrames": 0,
+          "coplanarOverlaps": 222,
+          "boundaryContacts": 864
+        },
+        {
+          "step": 6,
+          "kind": "fold-layer-stack",
+          "frames": 73,
+          "crossings": 0,
+          "crossingFrames": 0,
+          "coplanarOverlaps": 587,
+          "boundaryContacts": 1444
+        },
+        {
+          "step": 7,
+          "kind": "close-body",
+          "frames": 37,
+          "crossings": 0,
+          "crossingFrames": 0,
+          "coplanarOverlaps": 460,
+          "boundaryContacts": 576
+        },
+        {
+          "step": 8,
+          "kind": "open-wing",
+          "frames": 35,
+          "crossings": 0,
+          "crossingFrames": 0,
+          "coplanarOverlaps": 1184,
+          "boundaryContacts": 1088
+        },
+        {
+          "step": 9,
+          "kind": "open-wing",
+          "frames": 35,
+          "crossings": 0,
+          "crossingFrames": 0,
+          "coplanarOverlaps": 1394,
+          "boundaryContacts": 2752
+        }
+      ],
+      "examples": [],
+      "passed": true,
+      "limitations": [
+        "Discrete sampling; crossings between samples may be missed.",
+        "Coplanar overlaps are reported, not validated for stack order or finite thickness.",
+        "Boundary contacts are not collision response or friction.",
+        "Convex planar faces only."
+      ]
+    },
+    {
+      "id": "engine-crease-test",
+      "method": "sampled-zero-thickness-convex-faces",
+      "frames": 146,
+      "pairs": 145,
+      "crossings": 0,
+      "coplanarOverlaps": 2,
+      "boundaryContacts": 143,
+      "steps": [
+        {
+          "step": 1,
+          "kind": "align-corner",
+          "frames": 73,
+          "crossings": 0,
+          "crossingFrames": 0,
+          "coplanarOverlaps": 1,
+          "boundaryContacts": 71
+        },
+        {
+          "step": 2,
+          "kind": "unfold",
+          "frames": 73,
+          "crossings": 0,
+          "crossingFrames": 0,
+          "coplanarOverlaps": 1,
+          "boundaryContacts": 72
+        }
+      ],
+      "examples": [],
+      "passed": true,
+      "limitations": [
+        "Discrete sampling; crossings between samples may be missed.",
+        "Coplanar overlaps are reported, not validated for stack order or finite thickness.",
+        "Boundary contacts are not collision response or friction.",
+        "Convex planar faces only."
+      ]
+    },
+    {
+      "id": "tulip-basic",
+      "method": "sampled-zero-thickness-convex-faces",
+      "frames": 219,
+      "pairs": 1591,
+      "crossings": 0,
+      "coplanarOverlaps": 664,
+      "boundaryContacts": 639,
+      "steps": [
+        {
+          "step": 1,
+          "kind": "align-corner",
+          "frames": 73,
+          "crossings": 0,
+          "crossingFrames": 0,
+          "coplanarOverlaps": 1,
+          "boundaryContacts": 71
+        },
+        {
+          "step": 2,
+          "kind": "align-corner",
+          "frames": 73,
+          "crossings": 0,
+          "crossingFrames": 0,
+          "coplanarOverlaps": 149,
+          "boundaryContacts": 284
+        },
+        {
+          "step": 3,
+          "kind": "align-corner",
+          "frames": 73,
+          "crossings": 0,
+          "crossingFrames": 0,
+          "coplanarOverlaps": 514,
+          "boundaryContacts": 284
+        }
+      ],
+      "examples": [],
+      "passed": true,
+      "limitations": [
+        "Discrete sampling; crossings between samples may be missed.",
+        "Coplanar overlaps are reported, not validated for stack order or finite thickness.",
+        "Boundary contacts are not collision response or friction.",
+        "Convex planar faces only."
+      ]
+    },
+    {
+      "id": "envelope-pocket",
+      "method": "sampled-zero-thickness-convex-faces",
+      "frames": 292,
+      "pairs": 3979,
+      "crossings": 0,
+      "coplanarOverlaps": 1474,
+      "boundaryContacts": 1136,
+      "steps": [
+        {
+          "step": 1,
+          "kind": "align-corner",
+          "frames": 73,
+          "crossings": 0,
+          "crossingFrames": 0,
+          "coplanarOverlaps": 1,
+          "boundaryContacts": 71
+        },
+        {
+          "step": 2,
+          "kind": "align-corner",
+          "frames": 73,
+          "crossings": 0,
+          "crossingFrames": 0,
+          "coplanarOverlaps": 75,
+          "boundaryContacts": 71
+        },
+        {
+          "step": 3,
+          "kind": "align-corner",
+          "frames": 73,
+          "crossings": 0,
+          "crossingFrames": 0,
+          "coplanarOverlaps": 370,
+          "boundaryContacts": 497
+        },
+        {
+          "step": 4,
+          "kind": "align-corner",
+          "frames": 73,
+          "crossings": 0,
+          "crossingFrames": 0,
+          "coplanarOverlaps": 1028,
+          "boundaryContacts": 497
+        }
+      ],
+      "examples": [],
+      "passed": true,
+      "limitations": [
+        "Discrete sampling; crossings between samples may be missed.",
+        "Coplanar overlaps are reported, not validated for stack order or finite thickness.",
+        "Boundary contacts are not collision response or friction.",
+        "Convex planar faces only."
+      ]
+    }
+  ],
+  "negativeFixture": {
+    "id": "deliberate-crossing",
+    "crossings": 16,
+    "passed": true
+  }
+}
