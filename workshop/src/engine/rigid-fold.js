@@ -1,3 +1,4 @@
+import {validateHullMechanism,hullPoint} from "./hull-mechanism.js";
 import {validatePocketMechanism,pocketPoint} from "./pocket-mechanism.js";
 // Deterministic rigid-sheet kinematics. Units are chosen by the recipe.
 // No rendering, UI, craft-specific names or external dependencies.
@@ -29,7 +30,7 @@ function validateJoint(a){
 }
 function validateAction(a){
  if(a.translate!==undefined){if(a.axis||a.joints||a.plane||a.mechanism||a.degrees!==undefined||!Array.isArray(a.translate)||a.translate.length!==3||!a.translate.every(Number.isFinite)||Math.hypot(...a.translate)<E)throw Error("invalid translation");return a}
- if(a.mechanism){if(a.axis||a.joints||a.plane||a.degrees!==undefined)throw Error("mixed mechanism action");return {...a,mechanism:validatePocketMechanism(a.mechanism)}}
+ if(a.mechanism){if(a.axis||a.joints||a.plane||a.degrees!==undefined)throw Error("mixed mechanism action");return {...a,mechanism:a.mechanism.kind==="gusset-hull"?validateHullMechanism(a.mechanism):validatePocketMechanism(a.mechanism)}}
  const chain=a.joints!==undefined;
  if(chain&&(!Array.isArray(a.joints)||!a.joints.length||a.joints.length>16||a.plane||a.axis!==undefined||a.degrees!==undefined))throw Error("invalid linked hinge command");
  const joints=chain?a.joints.map(validateJoint):[validateJoint(a)];
@@ -45,7 +46,7 @@ export function jointAngle(j,t){if(j.law){const {cos,side}=j.law;return t>=1?j.d
 function pose(face,a,t){
  if(!a)return face;
  if(a.translate)return {...face,vertices:face.vertices.map(v=>({uv:v.uv,p:v.p.map((x,i)=>x+a.translate[i]*t)}))};
- if(a.mechanism){const m=a.mechanism,vertices=face.vertices.map(v=>({uv:v.uv,p:pocketPoint(v.uv,m,t)}));const n=normal(vertices.map(v=>v.p));return {...face,vertices,top:n,stackNormal:[0,0,1]}}
+ if(a.mechanism){const m=a.mechanism,vertices=face.vertices.map(v=>({uv:v.uv,p:m.kind==="gusset-hull"?hullPoint(v.uv,m,t):pocketPoint(v.uv,m,t)}));const n=normal(vertices.map(v=>v.p));return {...face,vertices,top:n,stackNormal:[0,0,1]}}
  const transform=(p,vector=false)=>{let v=p;for(let i=a.joints.length-1;i>=0;i--){const j=a.joints[i];v=rotate(v,vector?[0,0,0]:j.o,j.d,jointAngle(j,t)*PI/180)}return v};
  return {...face,vertices:face.vertices.map(v=>({uv:v.uv,p:transform(v.p)})),top:transform(face.top,true),stackNormal:a.rotateStackNormal?transform(a.stackReference?unit(a.stackReference):face.stackNormal,true):face.stackNormal}
 }
