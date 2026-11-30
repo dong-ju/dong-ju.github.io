@@ -1,0 +1,257 @@
+{
+  "version": 1,
+  "policy": "Benchmark functional outcomes and learning experience; no superiority claim without evidence.",
+  "groups": [
+    {
+      "id": "boats",
+      "sources": [
+        {
+          "url": "https://origami.guide/origami-vehicles/origami-boats/traditional-origami-boat/",
+          "observed": "Traditional rectangular sheet floating boat"
+        },
+        {
+          "url": "https://www.towerbridge.org.uk/learning-resources/make-origami-boats",
+          "observed": "Classic boat learning resource"
+        }
+      ],
+      "baseline": "전통 종이배",
+      "targets": [
+        {
+          "name": "부유 시간",
+          "unit": "s",
+          "direction": "higher"
+        },
+        {
+          "name": "최대 적재량",
+          "unit": "g",
+          "direction": "higher"
+        },
+        {
+          "name": "전복 횟수",
+          "unit": "count",
+          "direction": "lower"
+        }
+      ],
+      "protocol": "같은 크기·종류의 종이, 같은 물 깊이에서 작품별 독립 제작 5개. 얕은 대야에서 최대 120초 동안 확인. 동일한 작은 추를 단계적으로 올려 침수·전복 직전 질량 기록.",
+      "improvement": "입체 선체의 안정성과 접기 수를 함께 최적화",
+      "queue": [
+        "전통 종이배",
+        "넓은 바닥의 보트",
+        "쌍동선",
+        "적재용 바지선"
+      ]
+    },
+    {
+      "id": "planes",
+      "sources": [
+        {
+          "url": "https://www.foldnfly.com/1.html",
+          "observed": "Basic Dart, easy distance/speed model"
+        },
+        {
+          "url": "https://www.foldnfly.com/",
+          "observed": "Distance/time aloft, flight adjustment advice"
+        },
+        {
+          "url": "https://falthangar.com/en/",
+          "observed": "3D instructions and median of at least five throws with A4 80 gsm"
+        }
+      ],
+      "baseline": "전통 다트형 비행기",
+      "targets": [
+        {
+          "name": "비행거리 중앙값",
+          "unit": "m",
+          "direction": "higher"
+        },
+        {
+          "name": "체공시간 중앙값",
+          "unit": "s",
+          "direction": "higher"
+        },
+        {
+          "name": "옆으로 벗어난 거리",
+          "unit": "m",
+          "direction": "lower"
+        }
+      ],
+      "protocol": "A4 80g/㎡, 같은 실내 공간, 같은 출발선. 각 설계 독립 제작 3개, 각 5회 비행. 목표가 거리인지 체공인지 사전 기록. 사람을 향해 던지지 않기.",
+      "improvement": "종이 한 장·무접착, 안정적인 몸체와 조절 가능한 날개 각도",
+      "queue": [
+        "평행 힌지 다트",
+        "잠금형 비행기",
+        "체공형 글라이더",
+        "곡예 비행기"
+      ]
+    },
+    {
+      "id": "tops",
+      "sources": [
+        {
+          "url": "https://www.yes24.com/product/goods/67137921",
+          "observed": "25 three-sheet spinning top models, competition play"
+        },
+        {
+          "url": "https://www.kobic.net/book/bookInfo/view.do?isbn=9791167641052",
+          "observed": "Multi-level spinning-top collection"
+        }
+      ],
+      "baseline": "시판 도서의 일반적인 조립 팽이 유형 (특정 작가 모델은 사용 허가 후 시험)",
+      "targets": [
+        {
+          "name": "회전 시간 중앙값",
+          "unit": "s",
+          "direction": "higher"
+        },
+        {
+          "name": "중심 이동 거리",
+          "unit": "cm",
+          "direction": "lower"
+        },
+        {
+          "name": "조립 풀림 횟수",
+          "unit": "count",
+          "direction": "lower"
+        }
+      ],
+      "protocol": "동일한 종이·탁자·발사 조건으로 작품별 5개, 각 5회. 첫 회전부터 완전 정지까지 측정. 별도 대결 시험은 보호된 공간에서 시행.",
+      "improvement": "대칭 무게 배분과 축 중심 정렬, 분리되지 않는 결합 구조",
+      "queue": [
+        "한 장 균형 팽이",
+        "두 장 잠금 팽이",
+        "세 장 대결 팽이"
+      ]
+    },
+    {
+      "id": "minicars",
+      "sources": [
+        {
+          "url": "https://www.yes24.com/product/goods/105249350",
+          "observed": "Racing kart themed models, detailed process photos"
+        },
+        {
+          "url": "https://www.yes24.com/product/goods/8758269",
+          "observed": "Finger-flick racing and three-stage combination"
+        },
+        {
+          "url": "https://www.ypbooks.co.kr/books/202308232421514108",
+          "observed": "Two-sided patterned sheets"
+        }
+      ],
+      "baseline": "일반 손가락 튕김 방식 종이 경주차",
+      "targets": [
+        {
+          "name": "주행거리 중앙값",
+          "unit": "cm",
+          "direction": "higher"
+        },
+        {
+          "name": "직진 편차",
+          "unit": "cm",
+          "direction": "lower"
+        },
+        {
+          "name": "반복 사용 후 구조 풀림",
+          "unit": "count",
+          "direction": "lower"
+        }
+      ],
+      "protocol": "동일 표면 및 종이 조건, 같은 시작 위치. 일정한 발사 장치 또는 동일한 사람이 각 작품 5개씩 5회 시험. 20회 사용 후 결합 점검.",
+      "improvement": "평평한 바닥과 강한 앞부분·차체 잠금, 독립적인 합체 인터페이스",
+      "queue": [
+        "기본 슬라이딩 미니카",
+        "잠금형 경주 미니카",
+        "모듈 합체 미니카"
+      ]
+    },
+    {
+      "id": "flowers",
+      "sources": [
+        {
+          "url": "https://school.gilbut.co.kr/book/view?bookcode=BN002637",
+          "observed": "Flower and fruit chapter with tulip, rose, carnation etc."
+        },
+        {
+          "url": "https://origami.guide/howto/origami/2/",
+          "observed": "Traditional tulip, lily, camellia and flower stem categories"
+        }
+      ],
+      "baseline": "전통 입체 튤립 및 백합",
+      "targets": [
+        {
+          "name": "형태 인지",
+          "unit": "blind rating",
+          "direction": "higher"
+        },
+        {
+          "name": "꽃잎·줄기 결합 유지",
+          "unit": "pass/fail",
+          "direction": "pass"
+        },
+        {
+          "name": "조형 평가",
+          "unit": "blind rating",
+          "direction": "higher"
+        }
+      ],
+      "protocol": "같은 종이 크기 및 단색 조건에서 5명 이상 블라인드 평가; 꽃 종류 인지, 형태 및 장식 선호도 평가. 줄기 결합 10회 취급 후 확인.",
+      "improvement": "종이 자체의 꽃잎 곡면과 견고한 줄기·잎 결합",
+      "queue": [
+        "입체 튤립",
+        "백합",
+        "장미",
+        "꽃다발"
+      ]
+    },
+    {
+      "id": "toys",
+      "sources": [
+        {
+          "url": "https://school.gilbut.co.kr/book/view?bookcode=BN002637",
+          "observed": "Jumping frog, flapping bird, traditional toys"
+        },
+        {
+          "url": "https://origami.guide/howto/origami/2/",
+          "observed": "Traditional jumping frog and paper balloon"
+        }
+      ],
+      "baseline": "전통 딱지·뛰는 개구리",
+      "targets": [
+        {
+          "name": "목표 동작 성공률",
+          "unit": "%",
+          "direction": "higher"
+        },
+        {
+          "name": "반복 작동 수명",
+          "unit": "cycles",
+          "direction": "higher"
+        }
+      ],
+      "protocol": "작품별 5개 독립 제작 후 20회 동일 조건 작동. 딱지는 뒤집기 성공, 개구리는 점프 거리 및 착지 안정성 측정.",
+      "improvement": "잠금·탄성·조작 편의성 개선",
+      "queue": [
+        "딱지",
+        "뛰는 개구리",
+        "종이 풍선",
+        "움직이는 새"
+      ]
+    }
+  ],
+  "learning": {
+    "baseline": "동일 모델의 기존 그림 설명 또는 동영상, 사용 허가 범위 내 비교",
+    "metrics": [
+      "완성 성공률",
+      "제작 시간 중앙값",
+      "잘못 접어 되돌린 횟수",
+      "설명 재확인 횟수",
+      "완성 모델 일치도"
+    ],
+    "protocol": "참가자 최소 10명, 동일 종이 및 난이도, 순서 효과를 줄여 교차 배정. 실제 결과 기록 전에는 우수성 미확정."
+  },
+  "release": {
+    "minimum": "기능·실물·권리·안전 필수, 같은 목적의 기존 작품보다 기능과 완성도 및 교육 편의성을 종합 비교",
+    "noClaims": "실측 전에는 개선 목표 또는 개발 체험으로만 표기",
+    "results": []
+  }
+}
