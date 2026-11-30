@@ -1,4 +1,4 @@
-// v0.12: familiar origami works; trials are not verified publications.
+// v0.14: shape-only experiments excluded from developed works.
 export const categories=[
   {
     "id": "origami",
@@ -15,7 +15,7 @@ export const categories=[
         "en": "One-sheet sailboat",
         "level": 1,
         "status": "trial",
-        "featured": true,
+        "featured": false,
         "goalKo": "색종이 한 장으로 돛과 선체의 윤곽을 만드는 납작한 돛단배. 물에 띄우는 배는 아니에요.",
         "goalEn": "A flat sailboat with a sail and hull silhouette; not a floating boat.",
         "quality": "unreviewed",
@@ -26,7 +26,10 @@ export const categories=[
         "player": "fold-make.html?id=sailboat-basic",
         "steps": 4,
         "materialsKo": "종이 한 장 (15×15cm)",
-        "materialsEn": "One sheet (15×15cm)"
+        "materialsEn": "One sheet (15×15cm)",
+        "engineOnly": true,
+        "functionStatus": "not-implemented",
+        "functionNote": "물에 띄울 수 있는 선체 없음"
       },
       {
         "id": "tulip-basic",
@@ -47,7 +50,9 @@ export const categories=[
         "player": "fold-make.html?id=tulip-basic",
         "steps": 3,
         "materialsKo": "종이 한 장 (15×15cm)",
-        "materialsEn": "One sheet (15×15cm)"
+        "materialsEn": "One sheet (15×15cm)",
+        "functionStatus": "not-tested",
+        "functionNote": "꽃송이 형태 및 꽃다발·장식 활용 확인"
       },
       {
         "id": "paper-hat",
@@ -68,7 +73,9 @@ export const categories=[
         "player": "fold-make.html?id=paper-hat",
         "steps": 7,
         "materialsKo": "종이 한 장 (20×28cm)",
-        "materialsEn": "One sheet (20×28cm)"
+        "materialsEn": "One sheet (20×28cm)",
+        "functionStatus": "not-tested",
+        "functionNote": "챙을 벌려 실제 착용 확인"
       },
       {
         "id": "envelope-pocket",
@@ -89,7 +96,9 @@ export const categories=[
         "player": "fold-make.html?id=envelope-pocket",
         "steps": 4,
         "materialsKo": "종이 한 장 (20×20cm)",
-        "materialsEn": "One sheet (20×20cm)"
+        "materialsEn": "One sheet (20×20cm)",
+        "functionStatus": "not-tested",
+        "functionNote": "편지를 넣고 꺼낼 수 있는 주머니 확인"
       },
       {
         "id": "mini-car-flat",
@@ -99,7 +108,7 @@ export const categories=[
         "en": "Folded mini car model",
         "level": 2,
         "status": "trial",
-        "featured": true,
+        "featured": false,
         "goalKo": "종이 모서리를 접어 지붕과 두 바퀴의 윤곽을 만드는 납작한 자동차. 바퀴가 실제로 굴러가는 모형은 아니에요.",
         "goalEn": "A flat car with a roof and two folded wheel shapes; it does not roll.",
         "quality": "unreviewed",
@@ -110,7 +119,10 @@ export const categories=[
         "player": "fold-make.html?id=mini-car-flat",
         "steps": 6,
         "materialsKo": "종이 한 장 (15×15cm)",
-        "materialsEn": "One sheet (15×15cm)"
+        "materialsEn": "One sheet (15×15cm)",
+        "engineOnly": true,
+        "functionStatus": "not-implemented",
+        "functionNote": "실제 놀이·주행 구조 없음"
       },
       {
         "id": "delta-wing",
@@ -120,7 +132,7 @@ export const categories=[
         "en": "Delta-wing paper model",
         "level": 2,
         "status": "trial",
-        "featured": true,
+        "featured": false,
         "goalKo": "삼각 날개와 가운데 접힘이 있는 종이 비행체 모형. 실제 비행 성능은 검증 전이에요.",
         "goalEn": "A delta-wing paper model with a central ridge; flight untested.",
         "quality": "unreviewed",
@@ -131,7 +143,10 @@ export const categories=[
         "player": "fold-make.html?id=delta-wing",
         "steps": 5,
         "materialsKo": "종이 한 장 (A4)",
-        "materialsEn": "One sheet (A4)"
+        "materialsEn": "One sheet (A4)",
+        "engineOnly": true,
+        "functionStatus": "not-implemented",
+        "functionNote": "날개와 몸체의 비행 기능 미구현"
       },
       {
         "id": "wave-screen",
@@ -153,7 +168,9 @@ export const categories=[
         "materialsKo": "240×120mm 종이 한 장",
         "materialsEn": "One 240×120 mm sheet",
         "paperFront": "assets/wave-front.svg",
-        "paperBack": "assets/wave-back.svg"
+        "paperBack": "assets/wave-back.svg",
+        "functionStatus": "not-tested",
+        "functionNote": "자립 및 전시 가능성 확인"
       },
       {
         "id": "plane",
@@ -165,7 +182,9 @@ export const categories=[
         "rights": "pending",
         "physical": "not-tested",
         "quality": "unreviewed",
-        "artStatus": "model-derived"
+        "artStatus": "model-derived",
+        "functionStatus": "not-tested",
+        "functionNote": "직접 날려 안정적인 활공 확인"
       },
       {
         "id": "origami-005",
