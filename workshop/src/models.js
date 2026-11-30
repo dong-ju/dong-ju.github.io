@@ -1,3 +1,5 @@
+import {flatRecipes} from "./content/fold-recipes.js";
+import {createRecipeModel} from "./engine/recipe-model.js";
 import * as basic from "../fold-basic.js";
 import * as wave from "../wave.js";
 import * as dart from "../parallel-dart.js";
@@ -6,6 +8,7 @@ import * as moon from "./moon-engine.js";
 const basicModel=d=>({steps:d.ops.length,camera:d.view,scene:(i,u,o)=>basic.scene(d,i,u,o),labels:d.ops.map(x=>[x.ko,x.en])});
 export const models={
 ...Object.fromEntries(basic.designs.map(d=>[d.id,basicModel(d)])),
+...Object.fromEntries(flatRecipes.map(r=>[r.id,createRecipeModel(r)])),
 "wave-screen":{steps:wave.design.steps,camera:{az:.58,el:.42},scene:wave.scene,labels:wave.stepNames.map((s,i)=>[s,i===7?"Open the pleats":"Pleat "+(i+1)])},
 "parallel-dart":{steps:dart.design.steps,camera:dart.stepCameras[8],stepCameras:dart.stepCameras,presentation:dart.presentation,scene:dart.scene,labels:dart.labels},
 "plane":{steps:plane.steps,camera:{az:.68,el:.94},scene:plane.scene,labels:plane.labels},
