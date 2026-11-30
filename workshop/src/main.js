@@ -1,8 +1,1648 @@
 import React,{useState,useEffect,useMemo,useRef} from "react";
 import {createRoot} from "react-dom/client";
-import {categories,recipes} from "../catalog.js?v=17";
-import {foldCategories,foldResearch,groupOf} from "../origami-categories.js";
-import {models,thumbnail} from "./models.js?v=17";
+// Generated standalone runtime. Canonical UI source: main.tsx. Local modules embedded to prevent mixed cached versions.
+const {categories,recipes}=(()=>{
+// v0.17: all original recipes retained; decorative paper artwork hidden.
+const categories=[
+  {
+    "id": "origami",
+    "ko": "종이접기",
+    "en": "Origami",
+    "icon": "paper",
+    "color": "#DCE9D9",
+    "recipes": [
+      {
+        "id": "parallel-dart",
+        "category": "origami",
+        "group": "planes",
+        "ko": "평행 날개 다트 비행기",
+        "en": "Parallel-wing dart",
+        "level": 2,
+        "status": "trial",
+        "featured": true,
+        "goalKo": "두꺼운 앞부분과 평행 날개 접기선, 약 5° 상반각을 적용한 비행 후보. 기본 다트와 실측 비교 예정.",
+        "goalEn": "A flight candidate with a reinforced nose, parallel wing hinges and about 5° dihedral; comparison against a basic dart is pending.",
+        "functionStatus": "not-tested",
+        "functionNote": "기본 다트와 비행거리·체공시간·직진성을 비교",
+        "functionNoteEn": "Compare flight distance, time aloft and straightness against the basic dart.",
+        "quality": "unreviewed",
+        "rights": "pending",
+        "physical": "not-tested",
+        "artStatus": "model-derived",
+        "image": "assets/parallel-dart.svg",
+        "player": "parallel-dart-make.html",
+        "steps": 9,
+        "materialsKo": "A4 80g/㎡ 종이 한 장",
+        "materialsEn": "One A4 80 gsm sheet"
+      },
+      {
+        "id": "sailboat-basic",
+        "category": "origami",
+        "group": "boats",
+        "ko": "한 장 돛단배",
+        "en": "One-sheet sailboat",
+        "level": 1,
+        "status": "trial",
+        "featured": false,
+        "goalKo": "색종이 한 장으로 돛과 선체의 윤곽을 만드는 납작한 돛단배. 물에 띄우는 배는 아니에요.",
+        "goalEn": "A flat sailboat with a sail and hull silhouette; not a floating boat.",
+        "quality": "unreviewed",
+        "rights": "pending",
+        "physical": "not-tested",
+        "artStatus": "model-derived",
+        "foldAsset": "sailboat-basic",
+        "player": "fold-make.html?id=sailboat-basic",
+        "steps": 4,
+        "materialsKo": "종이 한 장 (15×15cm)",
+        "materialsEn": "One sheet (15×15cm)",
+        "engineOnly": true,
+        "functionStatus": "not-implemented",
+        "functionNote": "물에 띄울 수 있는 선체 없음"
+      },
+      {
+        "id": "tulip-basic",
+        "category": "origami",
+        "group": "flowers",
+        "ko": "튤립 꽃송이",
+        "en": "Tulip blossom",
+        "level": 1,
+        "status": "trial",
+        "featured": true,
+        "goalKo": "종이 한 장으로 세 꽃잎이 드러나는 튤립 꽃송이를 접어요.",
+        "goalEn": "A one-sheet tulip blossom with three petals.",
+        "quality": "unreviewed",
+        "rights": "pending",
+        "physical": "not-tested",
+        "artStatus": "model-derived",
+        "foldAsset": "tulip-basic",
+        "player": "fold-make.html?id=tulip-basic",
+        "steps": 3,
+        "materialsKo": "종이 한 장 (15×15cm)",
+        "materialsEn": "One sheet (15×15cm)",
+        "functionStatus": "not-tested",
+        "functionNote": "꽃송이 형태 및 꽃다발·장식 활용 확인"
+      },
+      {
+        "id": "paper-hat",
+        "category": "origami",
+        "group": "decor",
+        "ko": "종이 모자",
+        "en": "Paper hat",
+        "level": 1,
+        "status": "trial",
+        "featured": true,
+        "goalKo": "직사각형 종이로 삼각 모자와 양쪽 챙을 접어요. 착용할 때에는 머리 크기에 맞는 큰 종이가 필요해요.",
+        "goalEn": "Fold a triangular hat with two brim flaps; use larger paper to wear it.",
+        "quality": "unreviewed",
+        "rights": "pending",
+        "physical": "not-tested",
+        "artStatus": "model-derived",
+        "foldAsset": "paper-hat",
+        "player": "fold-make.html?id=paper-hat",
+        "steps": 7,
+        "materialsKo": "종이 한 장 (20×28cm)",
+        "materialsEn": "One sheet (20×28cm)",
+        "functionStatus": "not-tested",
+        "functionNote": "챙을 벌려 실제 착용 확인"
+      },
+      {
+        "id": "envelope-pocket",
+        "category": "origami",
+        "group": "gifts",
+        "ko": "종이 편지 봉투",
+        "en": "Paper letter envelope",
+        "level": 1,
+        "status": "trial",
+        "featured": true,
+        "goalKo": "한 장으로 작은 편지를 담는 봉투 모양. 접착이나 잠금 없이 접는 형태이며 보관 강도는 미검증이에요.",
+        "goalEn": "A one-sheet envelope shape for a note; no glue or locking closure.",
+        "quality": "unreviewed",
+        "rights": "pending",
+        "physical": "not-tested",
+        "artStatus": "model-derived",
+        "foldAsset": "envelope-pocket",
+        "player": "fold-make.html?id=envelope-pocket",
+        "steps": 4,
+        "materialsKo": "종이 한 장 (20×20cm)",
+        "materialsEn": "One sheet (20×20cm)",
+        "functionStatus": "not-tested",
+        "functionNote": "편지를 넣고 꺼낼 수 있는 주머니 확인"
+      },
+      {
+        "id": "mini-car-flat",
+        "category": "origami",
+        "group": "minicars",
+        "ko": "종이 미니카 모형",
+        "en": "Folded mini car model",
+        "level": 2,
+        "status": "trial",
+        "featured": false,
+        "goalKo": "종이 모서리를 접어 지붕과 두 바퀴의 윤곽을 만드는 납작한 자동차. 바퀴가 실제로 굴러가는 모형은 아니에요.",
+        "goalEn": "A flat car with a roof and two folded wheel shapes; it does not roll.",
+        "quality": "unreviewed",
+        "rights": "pending",
+        "physical": "not-tested",
+        "artStatus": "model-derived",
+        "foldAsset": "mini-car-flat",
+        "player": "fold-make.html?id=mini-car-flat",
+        "steps": 6,
+        "materialsKo": "종이 한 장 (15×15cm)",
+        "materialsEn": "One sheet (15×15cm)",
+        "engineOnly": true,
+        "functionStatus": "not-implemented",
+        "functionNote": "실제 놀이·주행 구조 없음"
+      },
+      {
+        "id": "delta-wing",
+        "category": "origami",
+        "group": "planes",
+        "ko": "삼각 날개 비행체",
+        "en": "Delta-wing paper model",
+        "level": 2,
+        "status": "trial",
+        "featured": false,
+        "goalKo": "삼각 날개와 가운데 접힘이 있는 종이 비행체 모형. 실제 비행 성능은 검증 전이에요.",
+        "goalEn": "A delta-wing paper model with a central ridge; flight untested.",
+        "quality": "unreviewed",
+        "rights": "pending",
+        "physical": "not-tested",
+        "artStatus": "model-derived",
+        "foldAsset": "delta-wing",
+        "player": "fold-make.html?id=delta-wing",
+        "steps": 5,
+        "materialsKo": "종이 한 장 (A4)",
+        "materialsEn": "One sheet (A4)",
+        "engineOnly": true,
+        "functionStatus": "not-implemented",
+        "functionNote": "날개와 몸체의 비행 기능 미구현"
+      },
+      {
+        "id": "wave-screen",
+        "category": "origami",
+        "ko": "파동 — 접이식 종이 조형",
+        "en": "Wave — folded paper sculpture",
+        "level": 2,
+        "status": "trial",
+        "featured": true,
+        "goalKo": "종이 한 장의 반복 주름만으로 빛과 그림자가 생기는 자립형 조형을 연구합니다.",
+        "goalEn": "A single-sheet pleated sculpture exploring light, shadow and self-support.",
+        "quality": "unreviewed",
+        "rights": "pending",
+        "physical": "not-tested",
+        "artStatus": "model-derived",
+        "image": "assets/wave-complete.svg",
+        "player": "wave-make.html",
+        "steps": 8,
+        "materialsKo": "240×120mm 종이 한 장",
+        "materialsEn": "One 240×120 mm sheet",
+        "functionStatus": "not-tested",
+        "functionNote": "자립 및 전시 가능성 확인"
+      },
+      {
+        "id": "plane",
+        "category": "origami",
+        "ko": "종이비행기",
+        "en": "Paper airplane",
+        "level": 1,
+        "status": "trial",
+        "rights": "pending",
+        "physical": "not-tested",
+        "quality": "unreviewed",
+        "artStatus": "model-derived",
+        "functionStatus": "not-tested",
+        "functionNote": "직접 날려 안정적인 활공 확인"
+      },
+      {
+        "id": "origami-005",
+        "category": "origami",
+        "ko": "바람을 담은 돛단배",
+        "en": "Wind sailboat",
+        "level": 2,
+        "status": "research",
+        "rights": "pending",
+        "physical": "not-tested",
+        "goalKo": "단색 종이만으로 선체와 돛의 구조가 읽히는 입체 모형",
+        "goalEn": "A sculptural hull and sails readable in plain paper",
+        "quality": "unreviewed",
+        "artStatus": "draft"
+      },
+      {
+        "id": "origami-007",
+        "category": "origami",
+        "ko": "기하학적 수납 상자",
+        "en": "Geometric keepsake box",
+        "level": 3,
+        "status": "research",
+        "rights": "pending",
+        "physical": "not-tested",
+        "goalKo": "뚜껑과 내부 공간을 갖춘 정교한 종이 수납함",
+        "goalEn": "A precise folded box with a lid and interior",
+        "quality": "unreviewed",
+        "artStatus": "draft"
+      },
+      {
+        "id": "origami-009",
+        "category": "origami",
+        "ko": "날개를 펼친 학",
+        "en": "Crane with outstretched wings",
+        "level": 4,
+        "status": "research",
+        "rights": "pending",
+        "physical": "not-tested",
+        "goalKo": "목·몸통·날개의 비례가 살아 있는 전시용 입체 작품",
+        "goalEn": "A display sculpture with balanced neck, body and wings",
+        "quality": "unreviewed",
+        "artStatus": "draft"
+      },
+      {
+        "id": "origami-010",
+        "category": "origami",
+        "ko": "백합 꽃다발",
+        "en": "Folded lily bouquet",
+        "level": 4,
+        "status": "research",
+        "rights": "pending",
+        "physical": "not-tested",
+        "goalKo": "꽃잎 곡면과 줄기가 어우러진 선물용 꽃다발",
+        "goalEn": "A gift bouquet with shaped petals and stems",
+        "quality": "unreviewed",
+        "artStatus": "draft"
+      }
+    ]
+  },
+  {
+    "id": "papercraft",
+    "ko": "종이 모형",
+    "en": "Paper models",
+    "icon": "cube",
+    "color": "#DDE9EF",
+    "recipes": [
+      {
+        "id": "papercraft-008",
+        "category": "papercraft",
+        "ko": "해안의 등대",
+        "en": "Coastal lighthouse",
+        "level": 3,
+        "status": "research",
+        "rights": "pending",
+        "physical": "not-tested",
+        "goalKo": "창과 난간, 등대 몸체의 입체 전개 구조",
+        "goalEn": "A paper tower with windows and gallery details",
+        "quality": "unreviewed",
+        "artStatus": "draft"
+      },
+      {
+        "id": "papercraft-009",
+        "category": "papercraft",
+        "ko": "궤도 관측 기지",
+        "en": "Orbital observatory",
+        "level": 5,
+        "status": "research",
+        "rights": "pending",
+        "physical": "not-tested",
+        "goalKo": "모듈 연결과 태양전지 날개를 갖춘 우주 모형",
+        "goalEn": "Modular space model with solar wings",
+        "quality": "unreviewed",
+        "artStatus": "draft"
+      },
+      {
+        "id": "papercraft-010",
+        "category": "papercraft",
+        "ko": "초식 공룡 입체 조형",
+        "en": "Sculptural herbivore dinosaur",
+        "level": 4,
+        "status": "research",
+        "rights": "pending",
+        "physical": "not-tested",
+        "goalKo": "다리·꼬리·목의 입체 구조와 균형",
+        "goalEn": "Balanced volume in legs, tail and neck",
+        "quality": "unreviewed",
+        "artStatus": "draft"
+      }
+    ]
+  },
+  {
+    "id": "cutting",
+    "ko": "종이 오리기",
+    "en": "Paper cutting",
+    "icon": "cut",
+    "color": "#F4E3D6",
+    "recipes": [
+      {
+        "id": "moonlit-forest",
+        "category": "cutting",
+        "ko": "달빛 숲 — 입체 종이 조형",
+        "en": "Moonlit Forest — paper relief",
+        "level": 4,
+        "status": "trial",
+        "featured": false,
+        "goalKo": "달과 나무의 실루엣을 겹쳐 깊이를 만드는 5층 종이 조형. 인테리어·선물용 독립 작품.",
+        "goalEn": "Five-layer paper relief with moon and forest silhouettes, designed for display and gifting.",
+        "quality": "unreviewed",
+        "rights": "pending",
+        "physical": "not-tested",
+        "artStatus": "model-derived",
+        "image": "assets/moonlit-forest.svg",
+        "player": "moonlit-make.html",
+        "print": "moonlit-print.html",
+        "steps": 28,
+        "materialsKo": "160×160mm 색지 5장(200–300g/㎡), 지름 32mm 달 색지 1개, 10mm 두께 간격재 16개, 풀, 자, 절단 도구 및 매트",
+        "materialsEn": "Five 160×160 mm cardstock sheets (200–300 gsm), one 32 mm paper moon, sixteen 10 mm thick spacers, glue, ruler, cutting tool and mat"
+      },
+      {
+        "id": "cutting-007",
+        "category": "cutting",
+        "ko": "육각 눈꽃 모빌",
+        "en": "Hexagonal snowflake mobile",
+        "level": 2,
+        "status": "research",
+        "rights": "pending",
+        "physical": "not-tested",
+        "goalKo": "회전 대칭의 섬세한 절단과 공간 장식",
+        "goalEn": "Fine rotational symmetry in a hanging ornament",
+        "quality": "unreviewed",
+        "artStatus": "draft"
+      },
+      {
+        "id": "cutting-009",
+        "category": "cutting",
+        "ko": "겹겹이 깊어지는 숲",
+        "en": "Layered forest shadow box",
+        "level": 4,
+        "status": "research",
+        "rights": "pending",
+        "physical": "not-tested",
+        "goalKo": "여러 겹 종이 실루엣으로 깊이와 빛을 설계",
+        "goalEn": "Layered silhouettes with light and depth",
+        "quality": "unreviewed",
+        "artStatus": "draft"
+      },
+      {
+        "id": "cutting-010",
+        "category": "cutting",
+        "ko": "기하학 창살 장식",
+        "en": "Geometric lattice window",
+        "level": 4,
+        "status": "research",
+        "rights": "pending",
+        "physical": "not-tested",
+        "goalKo": "반복·대칭과 음각 공간을 활용한 장식 패널",
+        "goalEn": "Decorative negative space and repeating symmetry",
+        "quality": "unreviewed",
+        "artStatus": "draft"
+      }
+    ]
+  },
+  {
+    "id": "paperdecor",
+    "ko": "종이 꾸미기",
+    "en": "Paper art",
+    "icon": "flower",
+    "color": "#EEDDE7",
+    "recipes": [
+      {
+        "id": "paperdecor-006",
+        "category": "paperdecor",
+        "ko": "꽃이 피어나는 팝업 카드",
+        "en": "Blooming pop-up card",
+        "level": 3,
+        "status": "research",
+        "rights": "pending",
+        "physical": "not-tested",
+        "goalKo": "카드를 열면 꽃잎이 입체적으로 펼쳐지는 구조",
+        "goalEn": "Petals unfold into volume as the card opens",
+        "quality": "unreviewed",
+        "artStatus": "draft"
+      },
+      {
+        "id": "paperdecor-009",
+        "category": "paperdecor",
+        "ko": "접히는 비밀 정원",
+        "en": "Folding secret garden",
+        "level": 5,
+        "status": "research",
+        "rights": "pending",
+        "physical": "not-tested",
+        "goalKo": "여러 팝업 구조가 한 장면으로 연결되는 정원",
+        "goalEn": "Multiple pop-up mechanisms form a garden scene",
+        "quality": "unreviewed",
+        "artStatus": "draft"
+      },
+      {
+        "id": "paperdecor-010",
+        "category": "paperdecor",
+        "ko": "종이 띠의 부조 풍경",
+        "en": "Paper-strip relief landscape",
+        "level": 4,
+        "status": "research",
+        "rights": "pending",
+        "physical": "not-tested",
+        "goalKo": "띠의 곡률과 층을 조합한 입체 부조",
+        "goalEn": "Curved paper strips form a sculptural relief",
+        "quality": "unreviewed",
+        "artStatus": "draft"
+      }
+    ]
+  },
+  {
+    "id": "clay",
+    "ko": "점토 공작",
+    "en": "Clay",
+    "icon": "clay",
+    "color": "#F0DDC6",
+    "recipes": [
+      {
+        "id": "clay-006",
+        "category": "clay",
+        "ko": "물가의 거북이",
+        "en": "Pond turtle sculpture",
+        "level": 3,
+        "status": "research",
+        "rights": "pending",
+        "physical": "not-tested",
+        "goalKo": "등껍질과 다리의 비례 및 입체 질감",
+        "goalEn": "Proportioned shell and limbs with sculptural texture",
+        "quality": "unreviewed",
+        "artStatus": "draft"
+      },
+      {
+        "id": "clay-009",
+        "category": "clay",
+        "ko": "작은 이끼 정원",
+        "en": "Miniature moss garden",
+        "level": 4,
+        "status": "research",
+        "rights": "pending",
+        "physical": "not-tested",
+        "goalKo": "다양한 식생 조형과 공간 구성이 어우러진 작품",
+        "goalEn": "Plant forms composed into a miniature garden",
+        "quality": "unreviewed",
+        "artStatus": "draft"
+      },
+      {
+        "id": "clay-010",
+        "category": "clay",
+        "ko": "공룡 전시 조형",
+        "en": "Dinosaur display sculpture",
+        "level": 5,
+        "status": "research",
+        "rights": "pending",
+        "physical": "not-tested",
+        "goalKo": "골격과 무게 중심을 고려한 독자적인 공룡 조형",
+        "goalEn": "An original dinosaur form with balanced anatomy",
+        "quality": "unreviewed",
+        "artStatus": "draft"
+      }
+    ]
+  },
+  {
+    "id": "blocks",
+    "ko": "블록 조립",
+    "en": "Building blocks",
+    "icon": "blocks",
+    "color": "#E1E7F4",
+    "recipes": [
+      {
+        "id": "blocks-004",
+        "category": "blocks",
+        "ko": "아치형 보행교",
+        "en": "Arched footbridge",
+        "level": 3,
+        "status": "research",
+        "rights": "pending",
+        "physical": "not-tested",
+        "goalKo": "하중을 지지하는 아치 구조와 반복 조립",
+        "goalEn": "Repeatable assembly of a load-bearing arch",
+        "quality": "unreviewed",
+        "artStatus": "draft"
+      },
+      {
+        "id": "blocks-007",
+        "category": "blocks",
+        "ko": "관절형 탐사 로봇",
+        "en": "Articulated explorer robot",
+        "level": 4,
+        "status": "research",
+        "rights": "pending",
+        "physical": "not-tested",
+        "goalKo": "관절 구조로 자세를 바꿀 수 있는 로봇",
+        "goalEn": "Poseable robot with articulated joints",
+        "quality": "unreviewed",
+        "artStatus": "draft"
+      },
+      {
+        "id": "blocks-010",
+        "category": "blocks",
+        "ko": "개폐식 도개교",
+        "en": "Opening drawbridge",
+        "level": 5,
+        "status": "research",
+        "rights": "pending",
+        "physical": "not-tested",
+        "goalKo": "실제로 움직이는 연결 구조와 교량 디자인",
+        "goalEn": "A bridge with working opening linkage",
+        "quality": "unreviewed",
+        "artStatus": "draft"
+      }
+    ]
+  },
+  {
+    "id": "wood",
+    "ko": "나무 공작",
+    "en": "Woodcraft",
+    "icon": "wood",
+    "color": "#E9DFC9",
+    "recipes": [
+      {
+        "id": "wood-007",
+        "category": "wood",
+        "ko": "끼워 맞추는 작은 건축물",
+        "en": "Slot-fit timber pavilion",
+        "level": 3,
+        "status": "research",
+        "rights": "pending",
+        "physical": "not-tested",
+        "goalKo": "접착 없이 조립 가능한 구조와 건축 조형",
+        "goalEn": "Glue-free interlocking architectural form",
+        "quality": "unreviewed",
+        "artStatus": "draft"
+      },
+      {
+        "id": "wood-008",
+        "category": "wood",
+        "ko": "원목 소품 수납함",
+        "en": "Wooden keepsake organizer",
+        "level": 3,
+        "status": "research",
+        "rights": "pending",
+        "physical": "not-tested",
+        "goalKo": "뚜껑·맞춤 결합과 생활 속 활용",
+        "goalEn": "Joinery, lid and useful storage",
+        "quality": "unreviewed",
+        "artStatus": "draft"
+      },
+      {
+        "id": "wood-009",
+        "category": "wood",
+        "ko": "회전하는 목제 풍차",
+        "en": "Rotating wooden windmill",
+        "level": 4,
+        "status": "research",
+        "rights": "pending",
+        "physical": "not-tested",
+        "goalKo": "회전축과 날개 비례를 갖춘 장식 모형",
+        "goalEn": "Decorative model with working rotor",
+        "quality": "unreviewed",
+        "artStatus": "draft"
+      },
+      {
+        "id": "wood-010",
+        "category": "wood",
+        "ko": "미니 원목 가구 세트",
+        "en": "Miniature timber furniture set",
+        "level": 5,
+        "status": "research",
+        "rights": "pending",
+        "physical": "not-tested",
+        "goalKo": "서로 어울리는 가구 비례와 결합 기법",
+        "goalEn": "Coordinated furniture proportions and joints",
+        "quality": "unreviewed",
+        "artStatus": "draft"
+      }
+    ]
+  },
+  {
+    "id": "beads",
+    "ko": "비즈 공작",
+    "en": "Beads",
+    "icon": "beads",
+    "color": "#E5DEF4",
+    "recipes": [
+      {
+        "id": "beads-006",
+        "category": "beads",
+        "ko": "두 줄 비즈 팔찌",
+        "en": "Double-strand beaded bracelet",
+        "level": 2,
+        "status": "research",
+        "rights": "pending",
+        "physical": "not-tested",
+        "goalKo": "색상과 반복 구조를 이용한 착용 가능한 장신구",
+        "goalEn": "Wearable jewelry with repeat patterns",
+        "quality": "unreviewed",
+        "artStatus": "draft"
+      },
+      {
+        "id": "beads-007",
+        "category": "beads",
+        "ko": "입체 비즈 꽃 장식",
+        "en": "Sculptural beaded blossom",
+        "level": 4,
+        "status": "research",
+        "rights": "pending",
+        "physical": "not-tested",
+        "goalKo": "꽃잎의 입체 곡률과 연결 구조",
+        "goalEn": "Curved petals with three-dimensional connections",
+        "quality": "unreviewed",
+        "artStatus": "draft"
+      },
+      {
+        "id": "beads-010",
+        "category": "beads",
+        "ko": "기하학 비즈 조각",
+        "en": "Geometric bead sculpture",
+        "level": 5,
+        "status": "research",
+        "rights": "pending",
+        "physical": "not-tested",
+        "goalKo": "대칭과 연결 장력을 활용한 입체 조형",
+        "goalEn": "Symmetry and connection tension in sculpture",
+        "quality": "unreviewed",
+        "artStatus": "draft"
+      }
+    ]
+  },
+  {
+    "id": "knots",
+    "ko": "실과 매듭",
+    "en": "Thread & knots",
+    "icon": "thread",
+    "color": "#DFE9E5",
+    "recipes": [
+      {
+        "id": "knots-007",
+        "category": "knots",
+        "ko": "기하학 마크라메 벽 장식",
+        "en": "Geometric macrame wall hanging",
+        "level": 3,
+        "status": "research",
+        "rights": "pending",
+        "physical": "not-tested",
+        "goalKo": "매듭 반복과 길이 변화로 만드는 실내 장식",
+        "goalEn": "Repeating knots and lengths form wall decor",
+        "quality": "unreviewed",
+        "artStatus": "draft"
+      },
+      {
+        "id": "knots-009",
+        "category": "knots",
+        "ko": "매듭 미니 토트백",
+        "en": "Knotted mini tote",
+        "level": 4,
+        "status": "research",
+        "rights": "pending",
+        "physical": "not-tested",
+        "goalKo": "하중 분산과 손잡이를 고려한 실용 가방",
+        "goalEn": "A useful bag designed for load distribution",
+        "quality": "unreviewed",
+        "artStatus": "draft"
+      },
+      {
+        "id": "knots-010",
+        "category": "knots",
+        "ko": "직조 태피스트리",
+        "en": "Woven tapestry",
+        "level": 5,
+        "status": "research",
+        "rights": "pending",
+        "physical": "not-tested",
+        "goalKo": "색상과 질감의 반복을 이용한 자체 직조 작품",
+        "goalEn": "An original woven artwork with color and texture",
+        "quality": "unreviewed",
+        "artStatus": "draft"
+      }
+    ]
+  },
+  {
+    "id": "knitting",
+    "ko": "뜨개질",
+    "en": "Knitting & crochet",
+    "icon": "thread",
+    "color": "#F0E0DC",
+    "recipes": [
+      {
+        "id": "knitting-006",
+        "category": "knitting",
+        "ko": "뜨개 꽃 브로치",
+        "en": "Crochet blossom brooch",
+        "level": 2,
+        "status": "research",
+        "rights": "pending",
+        "physical": "not-tested",
+        "goalKo": "꽃잎 입체 구조를 활용한 착용 장식",
+        "goalEn": "Wearable shaped crochet blossom",
+        "quality": "unreviewed",
+        "artStatus": "draft"
+      },
+      {
+        "id": "knitting-008",
+        "category": "knitting",
+        "ko": "원형 수납 바구니",
+        "en": "Crochet storage basket",
+        "level": 3,
+        "status": "research",
+        "rights": "pending",
+        "physical": "not-tested",
+        "goalKo": "코 늘리기·줄이기와 형태 유지",
+        "goalEn": "Shaping and structural stability through stitches",
+        "quality": "unreviewed",
+        "artStatus": "draft"
+      },
+      {
+        "id": "knitting-010",
+        "category": "knitting",
+        "ko": "입체 동물 인형",
+        "en": "Sculptural animal doll",
+        "level": 5,
+        "status": "research",
+        "rights": "pending",
+        "physical": "not-tested",
+        "goalKo": "표정·몸통·관절 비례를 고려한 자체 인형",
+        "goalEn": "Original doll with balanced body and features",
+        "quality": "unreviewed",
+        "artStatus": "draft"
+      }
+    ]
+  },
+  {
+    "id": "fabric",
+    "ko": "천 공작",
+    "en": "Fabric crafts",
+    "icon": "fabric",
+    "color": "#E6E0EF",
+    "recipes": [
+      {
+        "id": "fabric-006",
+        "category": "fabric",
+        "ko": "기하 패턴 쿠션",
+        "en": "Geometric patchwork cushion",
+        "level": 2,
+        "status": "research",
+        "rights": "pending",
+        "physical": "not-tested",
+        "goalKo": "봉제 구조와 패턴 배치의 조화",
+        "goalEn": "Coordinated sewing structure and patterns",
+        "quality": "unreviewed",
+        "artStatus": "draft"
+      },
+      {
+        "id": "fabric-007",
+        "category": "fabric",
+        "ko": "여행용 패브릭 파우치",
+        "en": "Travel fabric pouch",
+        "level": 3,
+        "status": "research",
+        "rights": "pending",
+        "physical": "not-tested",
+        "goalKo": "입체 바닥과 여밈을 갖춘 실용 소품",
+        "goalEn": "Useful pouch with volume and closure",
+        "quality": "unreviewed",
+        "artStatus": "draft"
+      },
+      {
+        "id": "fabric-009",
+        "category": "fabric",
+        "ko": "입체 봉제 동물",
+        "en": "Three-dimensional sewn animal",
+        "level": 4,
+        "status": "research",
+        "rights": "pending",
+        "physical": "not-tested",
+        "goalKo": "평면 재단을 입체 곡면으로 연결하는 조형",
+        "goalEn": "Flat patterns join into a sculpted volume",
+        "quality": "unreviewed",
+        "artStatus": "draft"
+      },
+      {
+        "id": "fabric-010",
+        "category": "fabric",
+        "ko": "패브릭 토트백",
+        "en": "Fabric tote bag",
+        "level": 4,
+        "status": "research",
+        "rights": "pending",
+        "physical": "not-tested",
+        "goalKo": "하중을 견디는 손잡이와 내부 구조",
+        "goalEn": "Durable handles and interior structure",
+        "quality": "unreviewed",
+        "artStatus": "draft"
+      }
+    ]
+  },
+  {
+    "id": "recycle",
+    "ko": "재활용 공작",
+    "en": "Recycled crafts",
+    "icon": "cube",
+    "color": "#DEE8D8",
+    "recipes": [
+      {
+        "id": "recycle-006",
+        "category": "recycle",
+        "ko": "모듈형 책상 정리함",
+        "en": "Modular desk organizer",
+        "level": 2,
+        "status": "research",
+        "rights": "pending",
+        "physical": "not-tested",
+        "goalKo": "재사용 재료로 조립 가능한 생활용품",
+        "goalEn": "Useful modular storage from reclaimed material",
+        "quality": "unreviewed",
+        "artStatus": "draft"
+      },
+      {
+        "id": "recycle-008",
+        "category": "recycle",
+        "ko": "골판지 인형 극장",
+        "en": "Cardboard puppet theater",
+        "level": 3,
+        "status": "research",
+        "rights": "pending",
+        "physical": "not-tested",
+        "goalKo": "무대와 교체형 배경을 갖춘 놀이 공간",
+        "goalEn": "Playable stage with interchangeable scenery",
+        "quality": "unreviewed",
+        "artStatus": "draft"
+      },
+      {
+        "id": "recycle-010",
+        "category": "recycle",
+        "ko": "움직이는 골판지 무대",
+        "en": "Moving cardboard stage",
+        "level": 5,
+        "status": "research",
+        "rights": "pending",
+        "physical": "not-tested",
+        "goalKo": "가동 장치가 결합된 독자적인 입체 무대",
+        "goalEn": "Original stage with moving components",
+        "quality": "unreviewed",
+        "artStatus": "draft"
+      }
+    ]
+  },
+  {
+    "id": "science",
+    "ko": "과학 공작",
+    "en": "Science crafts",
+    "icon": "science",
+    "color": "#E1E8F3",
+    "recipes": [
+      {
+        "id": "science-001",
+        "category": "science",
+        "ko": "균형을 잡는 새 조각",
+        "en": "Balancing bird sculpture",
+        "level": 2,
+        "status": "research",
+        "rights": "pending",
+        "physical": "not-tested",
+        "goalKo": "무게 중심과 균형을 활용한 움직이는 조형",
+        "goalEn": "A kinetic sculpture using center of mass",
+        "quality": "unreviewed",
+        "artStatus": "draft"
+      },
+      {
+        "id": "science-005",
+        "category": "science",
+        "ko": "고무줄 구동 자동차",
+        "en": "Rubber-band powered racer",
+        "level": 3,
+        "status": "research",
+        "rights": "pending",
+        "physical": "not-tested",
+        "goalKo": "에너지 전달과 실제 주행 성능을 고려한 차",
+        "goalEn": "A functional racer designed around energy transfer",
+        "quality": "unreviewed",
+        "artStatus": "draft"
+      },
+      {
+        "id": "science-007",
+        "category": "science",
+        "ko": "회전하면 피어나는 꽃",
+        "en": "Cam-driven blooming flower",
+        "level": 4,
+        "status": "research",
+        "rights": "pending",
+        "physical": "not-tested",
+        "goalKo": "회전 운동을 꽃잎의 움직임으로 변환",
+        "goalEn": "A cam converts rotation to flower motion",
+        "quality": "unreviewed",
+        "artStatus": "draft"
+      },
+      {
+        "id": "science-010",
+        "category": "science",
+        "ko": "연동 오토마타",
+        "en": "Linked automaton",
+        "level": 5,
+        "status": "research",
+        "rights": "pending",
+        "physical": "not-tested",
+        "goalKo": "여러 가동 부품의 움직임이 연결되는 기계 작품",
+        "goalEn": "A mechanical artwork with coordinated movement",
+        "quality": "unreviewed",
+        "artStatus": "draft"
+      }
+    ]
+  },
+  {
+    "id": "electronics",
+    "ko": "전자 공작",
+    "en": "Electronics",
+    "icon": "science",
+    "color": "#E0EAE4",
+    "recipes": [
+      {
+        "id": "electronics-006",
+        "category": "electronics",
+        "ko": "불이 켜지는 미니 하우스",
+        "en": "Illuminated miniature house",
+        "level": 3,
+        "status": "research",
+        "rights": "pending",
+        "physical": "not-tested",
+        "goalKo": "모형의 공간 설계와 저전압 조명 통합",
+        "goalEn": "Miniature architecture with low-voltage lighting",
+        "quality": "unreviewed",
+        "artStatus": "draft"
+      },
+      {
+        "id": "electronics-008",
+        "category": "electronics",
+        "ko": "반응형 무드 조명",
+        "en": "Responsive mood light",
+        "level": 4,
+        "status": "research",
+        "rights": "pending",
+        "physical": "not-tested",
+        "goalKo": "센서와 조명 외형의 조화",
+        "goalEn": "A sensor-driven light with a crafted enclosure",
+        "quality": "unreviewed",
+        "artStatus": "draft"
+      },
+      {
+        "id": "electronics-009",
+        "category": "electronics",
+        "ko": "빛나는 미니 도시",
+        "en": "Illuminated miniature city",
+        "level": 5,
+        "status": "research",
+        "rights": "pending",
+        "physical": "not-tested",
+        "goalKo": "건축물과 조명 배치를 연결한 풍경",
+        "goalEn": "A composed cityscape with integrated lighting",
+        "quality": "unreviewed",
+        "artStatus": "draft"
+      }
+    ]
+  },
+  {
+    "id": "miniature",
+    "ko": "미니어처",
+    "en": "Miniatures",
+    "icon": "house",
+    "color": "#EEE2D4",
+    "recipes": [
+      {
+        "id": "miniature-006",
+        "category": "miniature",
+        "ko": "작은 서재 책장",
+        "en": "Miniature library shelf",
+        "level": 3,
+        "status": "research",
+        "rights": "pending",
+        "physical": "not-tested",
+        "goalKo": "책의 축척·수납 구조와 디테일",
+        "goalEn": "Scaled books and a detailed shelving structure",
+        "quality": "unreviewed",
+        "artStatus": "draft"
+      },
+      {
+        "id": "miniature-007",
+        "category": "miniature",
+        "ko": "빛이 드는 작은 방",
+        "en": "Sunlit miniature room",
+        "level": 4,
+        "status": "research",
+        "rights": "pending",
+        "physical": "not-tested",
+        "goalKo": "가구와 벽면, 공간의 비례 구성",
+        "goalEn": "Furniture, walls and spatial proportions",
+        "quality": "unreviewed",
+        "artStatus": "draft"
+      },
+      {
+        "id": "miniature-009",
+        "category": "miniature",
+        "ko": "골목의 작은 가게",
+        "en": "Little street shop",
+        "level": 4,
+        "status": "research",
+        "rights": "pending",
+        "physical": "not-tested",
+        "goalKo": "외관·간판·창문이 어우러진 미니 건축물",
+        "goalEn": "A miniature building with facade and shop details",
+        "quality": "unreviewed",
+        "artStatus": "draft"
+      },
+      {
+        "id": "miniature-010",
+        "category": "miniature",
+        "ko": "골목 디오라마",
+        "en": "Street diorama",
+        "level": 5,
+        "status": "research",
+        "rights": "pending",
+        "physical": "not-tested",
+        "goalKo": "축척과 원근을 맞춘 완성도 높은 공간 조형",
+        "goalEn": "A cohesive scene with consistent scale and perspective",
+        "quality": "unreviewed",
+        "artStatus": "draft"
+      }
+    ]
+  },
+  {
+    "id": "nature",
+    "ko": "자연물 공작",
+    "en": "Nature crafts",
+    "icon": "leaf",
+    "color": "#DDE9D2",
+    "recipes": [
+      {
+        "id": "nature-005",
+        "category": "nature",
+        "ko": "나뭇가지 식물 액자",
+        "en": "Botanical twig frame",
+        "level": 2,
+        "status": "research",
+        "rights": "pending",
+        "physical": "not-tested",
+        "goalKo": "자연 재료를 활용한 조형적 액자",
+        "goalEn": "A sculptural frame of natural materials",
+        "quality": "unreviewed",
+        "artStatus": "draft"
+      },
+      {
+        "id": "nature-006",
+        "category": "nature",
+        "ko": "압화 정원 카드",
+        "en": "Pressed-flower garden card",
+        "level": 2,
+        "status": "research",
+        "rights": "pending",
+        "physical": "not-tested",
+        "goalKo": "식물의 자연 색과 구성을 활용한 작품",
+        "goalEn": "An arrangement of natural color and plant form",
+        "quality": "unreviewed",
+        "artStatus": "draft"
+      },
+      {
+        "id": "nature-009",
+        "category": "nature",
+        "ko": "작은 자연 정원",
+        "en": "Miniature natural garden",
+        "level": 4,
+        "status": "research",
+        "rights": "pending",
+        "physical": "not-tested",
+        "goalKo": "자연물의 형태에 맞춘 공간 구성",
+        "goalEn": "A landscape composed around natural materials",
+        "quality": "unreviewed",
+        "artStatus": "draft"
+      }
+    ]
+  },
+  {
+    "id": "balloon",
+    "ko": "풍선 공작",
+    "en": "Balloon crafts",
+    "icon": "balloon",
+    "color": "#F4DFE1",
+    "recipes": [
+      {
+        "id": "balloon-006",
+        "category": "balloon",
+        "ko": "입체 나비 장식",
+        "en": "Sculptural balloon butterfly",
+        "level": 3,
+        "status": "research",
+        "rights": "pending",
+        "physical": "not-tested",
+        "goalKo": "풍선 부피와 대칭을 활용한 입체 장식",
+        "goalEn": "Three-dimensional decor shaped by balloon volume",
+        "quality": "unreviewed",
+        "artStatus": "draft"
+      },
+      {
+        "id": "balloon-009",
+        "category": "balloon",
+        "ko": "풍선 꽃다발",
+        "en": "Balloon flower bouquet",
+        "level": 4,
+        "status": "research",
+        "rights": "pending",
+        "physical": "not-tested",
+        "goalKo": "여러 형태의 꽃을 조합한 선물용 작품",
+        "goalEn": "Gift arrangement combining several flower forms",
+        "quality": "unreviewed",
+        "artStatus": "draft"
+      },
+      {
+        "id": "balloon-010",
+        "category": "balloon",
+        "ko": "공간 풍선 조형",
+        "en": "Spatial balloon sculpture",
+        "level": 5,
+        "status": "research",
+        "rights": "pending",
+        "physical": "not-tested",
+        "goalKo": "여러 풍선의 장력·비례·결합을 이용한 조형",
+        "goalEn": "Sculpture using tension, scale and connection",
+        "quality": "unreviewed",
+        "artStatus": "draft"
+      }
+    ]
+  },
+  {
+    "id": "drawing",
+    "ko": "그림 그리기",
+    "en": "Drawing",
+    "icon": "draw",
+    "color": "#F1E8D1",
+    "recipes": [
+      {
+        "id": "drawing-007",
+        "category": "drawing",
+        "ko": "숲속 동물 일러스트",
+        "en": "Woodland animal illustration",
+        "level": 3,
+        "status": "research",
+        "rights": "pending",
+        "physical": "not-tested",
+        "goalKo": "자체 구도와 형태·명암을 갖춘 완성 그림",
+        "goalEn": "A complete original composition with form and shading",
+        "quality": "unreviewed",
+        "artStatus": "draft"
+      },
+      {
+        "id": "drawing-009",
+        "category": "drawing",
+        "ko": "원근감 있는 골목 풍경",
+        "en": "Perspective street illustration",
+        "level": 4,
+        "status": "research",
+        "rights": "pending",
+        "physical": "not-tested",
+        "goalKo": "소실점과 광원, 공간 깊이를 표현",
+        "goalEn": "Perspective, light and spatial depth",
+        "quality": "unreviewed",
+        "artStatus": "draft"
+      },
+      {
+        "id": "drawing-010",
+        "category": "drawing",
+        "ko": "자체 캐릭터가 있는 장면",
+        "en": "Original character scene",
+        "level": 5,
+        "status": "research",
+        "rights": "pending",
+        "physical": "not-tested",
+        "goalKo": "캐릭터와 배경의 구도 및 이야기 표현",
+        "goalEn": "Original character, setting and visual storytelling",
+        "quality": "unreviewed",
+        "artStatus": "draft"
+      }
+    ]
+  }
+];
+const recipes=categories.flatMap(c=>c.recipes);
+const findRecipe=id=>recipes.find(r=>r.id===id);
+const findCategory=id=>categories.find(c=>c.id===id);
+
+return {categories,recipes};
+})();
+const {origamiResearch}=(()=>{
+// Origami-first R&D queue. Names are design subjects, NOT approved designs or ready-to-fold recipes.
+// Individual geometry, rights, physical feasibility, and visual match must be verified before publication.
+const groups=[
+  [
+    "mammals",
+    "야생 포유류",
+    "Wild mammals",
+    "몸통·머리·네 다리·꼬리의 균형",
+    "기본 분기, 안쪽 뒤집기, 입체 성형",
+    "사자,호랑이,표범,치타,재규어,퓨마,스라소니,늑대,붉은여우,북극여우,코요테,승냥이,불곰,북극곰,판다,말레이곰,하이에나,아프리카코끼리,아시아코끼리,기린,얼룩말,검은코뿔소,하마,물소,들소,누,임팔라,오릭스,쿠두,스프링복,무스,순록,붉은사슴,노루,산양,아이벡스,멧돼지,혹멧돼지,낙타,라마"
+  ],
+  [
+    "small-mammals",
+    "소형·수목 포유류",
+    "Small and arboreal mammals",
+    "실제 귀·발·꼬리 형태와 자세",
+    "세부 분기, 바깥 뒤집기, 주름",
+    "유럽토끼,산토끼,고슴도치,두더지,땃쥐,청설모,날다람쥐,다람쥐,프레리도그,마멋,비버,수달,밍크,담비,족제비,오소리,스컹크,라쿤,코아티,레서판다,미어캣,몽구스,천산갑,아르마딜로,개미핥기,나무늘보,코알라,캥거루,웜뱃,쿼카,주머니하늘다람쥐,오리너구리,가시두더지,여우원숭이,안경원숭이,긴팔원숭이,오랑우탄,고릴라,침팬지,박쥐"
+  ],
+  [
+    "birds",
+    "조류",
+    "Birds",
+    "부리·날개·꼬리·발의 비례와 자세",
+    "새 기본형, 역접기, 깃 주름",
+    "흰머리수리,검독수리,송골매,참매,황조롱이,물수리,콘도르,수리부엉이,흰올빼미,가면올빼미,두루미,황새,왜가리,백로,홍학,펠리컨,따오기,저어새,공작,꿩,칠면조,뿔닭,닭,메추라기,타조,에뮤,화식조,키위,백조,기러기,청둥오리,원앙,황제펭귄,바다오리,알바트로스,갈매기,물총새,딱따구리,큰부리새,벌새"
+  ],
+  [
+    "bird-detail",
+    "작은 새와 열대 조류",
+    "Songbirds and tropical birds",
+    "몸통의 입체감과 종별 깃털·볏",
+    "비대칭 분기, 주름, 겹 성형",
+    "제비,칼새,참새,박새,곤줄박이,직박구리,동박새,오목눈이,뱁새,꾀꼬리,찌르레기,까치,까마귀,어치,호반새,팔색조,후투티,파랑새,뻐꾸기,검은딱새,흰눈썹황금새,울새,멋쟁이새,홍방울새,십자매,카나리아,금화조,잉꼬,왕관앵무,회색앵무,유황앵무,금강앵무,무지개로리,극락조,코뿔새,벌잡이새,군함조,가마우지,쏙독새,도요새"
+  ],
+  [
+    "marine",
+    "해양 포유류·어류",
+    "Marine vertebrates",
+    "유선형 몸통·지느러미·꼬리의 비례",
+    "물고기 기본형, 비대칭 플랩, 곡면",
+    "흰긴수염고래,혹등고래,향유고래,범고래,벨루가,일각고래,큰돌고래,참돌고래,바다사자,물개,바다코끼리,듀공,매너티,백상아리,망치상어,고래상어,톱상어,가오리,만타가오리,전기가오리,참치,황새치,청새치,돛새치,연어,송어,잉어,금붕어,아로와나,엔젤피시,나비고기,흰동가리,복어,개복치,쏠배감펭,해마,장어,곰치,실러캔스,날치"
+  ],
+  [
+    "marine-invert",
+    "바다 무척추동물",
+    "Marine invertebrates",
+    "촉수·껍데기·방사형 구조",
+    "방사 분기, 다중 역접기, 모듈",
+    "문어,대왕오징어,갑오징어,꼴뚜기,앵무조개,보름달물해파리,사자갈기해파리,관해파리,말미잘,산호 가지,뇌산호,부채산호,불가사리,거미불가사리,성게,해삼,바다나리,전복,소라,고둥,가리비,굴,홍합,대합,키조개,삿갓조개,갯민숭달팽이,군소,바다토끼,꽃게,대게,킹크랩,소라게,도둑게,바닷가재,닭새우,보리새우,갯가재,따개비,투구게"
+  ],
+  [
+    "reptiles",
+    "파충류·양서류",
+    "Reptiles and amphibians",
+    "팔다리·턱·등갑·몸통의 입체 해부 구조",
+    "세부 분기, 역접기, 비늘 주름",
+    "나일악어,앨리게이터,가비알,코모도왕도마뱀,이구아나,카멜레온,도마뱀붙이,장지뱀,왕도마뱀,뿔도마뱀,아가마,목도리도마뱀,날도마뱀,유리도마뱀,코브라,방울뱀,비단뱀,아나콘다,산호뱀,살무사,왕뱀,바다거북,장수거북,붉은귀거북,자라,육지거북,늑대거북,악어거북,청개구리,황소개구리,독화살개구리,유리개구리,나무개구리,두꺼비,뿔개구리,도롱뇽,우파루파,영원,사이렌도롱뇽,무족영원"
+  ],
+  [
+    "insects",
+    "곤충",
+    "Insects",
+    "6개 다리와 더듬이·날개·몸통의 분기",
+    "박스 플리팅, 다중 분기, 싱크",
+    "장수풍뎅이,사슴벌레,헤라클레스장수풍뎅이,코끼리장수풍뎅이,하늘소,길앞잡이,비단벌레,무당벌레,반딧불이,물방개,소금쟁이,장구애비,물자라,노린재,사마귀,난초사마귀,대벌레,잎벌레,메뚜기,귀뚜라미,여치,땅강아지,매미,잠자리,실잠자리,하루살이,강도래,풀잠자리,개미귀신,왕개미,불개미,꿀벌,뒤영벌,장수말벌,호랑나비,제비나비,모르포나비,왕나비,누에나방,유리날개나방"
+  ],
+  [
+    "arthropods",
+    "절지동물·육상 무척추동물",
+    "Arthropods and land invertebrates",
+    "다리와 체절의 정확한 분리",
+    "다중 분기, 가는 플랩, 반복 주름",
+    "타란툴라,늑대거미,깡충거미,왕거미,무당거미,게거미,물거미,공작거미,검은과부거미,전갈,채찍전갈,낙타거미,의갈,장님거미,진드기,응애,왕지네,그리마,노래기,쥐며느리,공벌레,땅거머리,지렁이,편형동물,민달팽이,정원달팽이,아프리카왕달팽이,귀뚜라미붙이,집게벌레,좀벌레,톡토기,흰개미,바퀴,벼룩,등에,파리,모기,각다귀,깔따구,애벌레"
+  ],
+  [
+    "prehistoric",
+    "고생물",
+    "Prehistoric creatures",
+    "골격의 특징과 실제 자세",
+    "비대칭 분기, 긴 꼬리·뿔·돛 구조",
+    "티라노사우루스,트리케라톱스,스테고사우루스,브라키오사우루스,디플로도쿠스,아파토사우루스,벨로키랍토르,데이노니쿠스,스피노사우루스,알로사우루스,카르노타우루스,파키케팔로사우루스,안킬로사우루스,파라사우롤로푸스,이구아노돈,테리지노사우루스,오비랍토르,콤프소그나투스,미크로랍토르,아르카이옵테릭스,케찰코아틀루스,프테라노돈,람포린쿠스,디모르포돈,플레시오사우루스,엘라스모사우루스,이크티오사우루스,모사사우루스,플리오사우루스,디메트로돈,리스트로사우루스,에리옵스,매머드,검치호,메가테리움,글립토돈,도도,모아,삼엽충,암모나이트"
+  ],
+  [
+    "fantasy",
+    "신화와 상상 생물",
+    "Mythical creatures",
+    "상징적 실루엣·날개·뿔·복합 신체",
+    "복합 기본형, 다중 분기, 곡면",
+    "동양용,서양용,와이번,해룡,불사조,그리핀,히포그리프,페가수스,유니콘,키린,해태,백택,봉황,삼족오,구미호,미노타우로스,켄타우로스,만티코어,키메라,스핑크스,바실리스크,코카트리스,히드라,케르베로스,크라켄,레비아탄,요르문간드,네시,인어,셀키,물의 정령,바람의 정령,나무 정령,바위 골렘,달 토끼,천마,서리 늑대,별빛 사슴,산호 용,구름 고래"
+  ],
+  [
+    "flowers",
+    "꽃",
+    "Flowers",
+    "꽃받침·꽃잎 배열·입체 개화 구조",
+    "방사 기본형, 꽃잎 접기, 곡면",
+    "장미,튤립,백합,연꽃,수련,모란,작약,동백,매화,벚꽃,목련,수선화,아이리스,붓꽃,프리지어,히아신스,라넌큘러스,아네모네,양귀비,코스모스,해바라기,데이지,거베라,국화,달리아,백일홍,카네이션,금잔화,나팔꽃,도라지꽃,무궁화,히비스커스,수국,라벤더,등나무꽃,아카시아꽃,은방울꽃,호접란,극락조화,칼라"
+  ],
+  [
+    "botanical",
+    "식물·정원",
+    "Botanical forms",
+    "잎맥·분지·성장 구조의 조형",
+    "주름, 가지 분기, 모듈 연결",
+    "단풍잎,은행잎,참나무잎,버드나무잎,포플러잎,유칼립투스,몬스테라,고사리,공작고사리,야자수,코코넛나무,대나무,소나무,전나무,삼나무,자작나무,수양버들,바오밥나무,선인장 기둥,부채선인장,알로에,에케베리아,하월시아,용설란,산세베리아,틸란드시아,아이비,클로버,물옥잠,식충식물 파리지옥,네펜데스,솔방울,도토리,밤송이,연밥,보리 이삭,벼 이삭,밀 이삭,억새,산호수"
+  ],
+  [
+    "food",
+    "과일·채소·식물 조형",
+    "Fruit and harvest sculptures",
+    "실제 볼륨과 줄기·잎의 구조",
+    "입체 상자형, 방사 주름, 곡면",
+    "사과 열매,배 열매,복숭아,자두,살구,체리 한 쌍,딸기,산딸기,블랙베리,블루베리 송이,포도 송이,귤,오렌지,레몬,라임,유자,석류,감,무화과,키위 열매,망고,파인애플,바나나 송이,수박,참외,멜론,아보카도,용과,두리안,망고스틴,호박,단호박,가지,파프리카,고추,토마토,당근,옥수수,브로콜리,양배추"
+  ],
+  [
+    "aircraft",
+    "비행체",
+    "Aircraft",
+    "날개·꼬리날개·동체 및 실제 접기 구조",
+    "중앙 접기, 날개 잠금, 다중 주름",
+    "삼각 델타 글라이더,장거리 활공기,곡면 날개 글라이더,쌍꼬리 글라이더,후퇴익 글라이더,카나드 글라이더,저속 체공기,스턴트 비행기,원환 비행체,부메랑형 비행체,무동력 날개형,단엽 프로펠러기,복엽기,삼엽기,수상 비행기,비행정,여객기,화물 수송기,초음속 여객기,장거리 정찰기,전방 후퇴익 기체,삼각익 제트기,가변익 기체,전익기,쌍동체 기체,수직이착륙기,틸트로터,헬리콥터,쌍로터 헬리콥터,자동회전 헬리콥터,종이 낙하산형,비행선,열기구,기상 관측기,무인 탐사기,날갯짓 비행체,회전 날개 씨앗 모형,날개 접이식 기체,곡예 복엽기,원형 날개 기체"
+  ],
+  [
+    "watercraft",
+    "선박·해양 구조물",
+    "Watercraft",
+    "선체·돛·갑판의 실제 입체 구조",
+    "보트 기본형, 포켓 잠금, 비대칭 접기",
+    "단일 돛단배,쌍돛 요트,삼각돛 라틴선,쌍동선,삼동선,카누,카약,곤돌라,베네치아 수상택시,용선,뗏목,바이킹 장선,범선,클리퍼 범선,정크선,카라벨,갤리온,갤리선,증기 외륜선,유람선,여객 페리,고속선,예인선,어선,트롤선,연안 낚싯배,화물선,컨테이너선,탱커,쇄빙선,연구선,구조정,구명정,순찰선,잠수정,잠수함,수중 탐사 로봇,해상 플랫폼,부유 등대,접이식 보트"
+  ],
+  [
+    "vehicles",
+    "육상 이동체",
+    "Land vehicles",
+    "차체·바퀴의 입체 형태·기계 비례",
+    "박스 플리팅, 포켓, 모듈",
+    "클래식 세단,쿠페,해치백,스테이션왜건,컨버터블,스포츠카,로드스터,오프로드 자동차,캠핑카,밴,픽업트럭,택시,이층버스,저상버스,스쿨버스,트램,증기기관차,디젤기관차,전기기관차,고속철도,모노레일,산악철도,화물 열차 객차,전차,자전거,산악자전거,오토바이,사이드카,스쿠터,세발자전거,인력거,마차,썰매,스노모빌,트랙터,굴착기,불도저,크레인 차량,덤프트럭,청소차"
+  ],
+  [
+    "space",
+    "우주 탐사",
+    "Space exploration",
+    "모듈·안테나·패널·입체 대칭",
+    "모듈 연결, 박스 접기, 방사 구조",
+    "다단 발사체,재사용 발사체,우주왕복선,유인 캡슐,달 착륙선,달 탐사차,화성 탐사차,소행성 탐사선,혜성 탐사선,목성 탐사선,토성 탐사선,태양 탐사선,심우주 탐사선,큐브 위성,통신 위성,기상 위성,항법 위성,광학 관측 위성,전파 관측 위성,우주 망원경,접이식 거울 망원경,태양돛 탐사선,전기 추진 탐사선,궤도 정거장,회전형 우주 거주지,달 기지,화성 기지,우주 온실,궤도 정비 로봇,도킹 모듈,우주 화물선,외부 작업 로봇팔,우주 안테나 배열,행성 고리 모형,달 표면 분화구 조형,토성 조형,지구 구형 조형,화성 지형 조형,소행성 다면체,우주 비행사"
+  ],
+  [
+    "architecture",
+    "건축·공간 조형",
+    "Architecture",
+    "자립·공간·지붕·하중 경로",
+    "직각 접기, 모듈 잠금, 주름",
+    "박공지붕 오두막,경사지붕 별장,한옥 기와집,초가집,일본식 목조가옥,스위스 산장,지중해 안뜰집,수상 가옥,고상 가옥,통나무집,풍차 건축물,물레방앗간,해안 등대,종탑,시계탑,전망대,성문,성곽 탑,석조 아치교,현수교,사장교,도개교,목조 지붕교,기둥 회랑,돔 파빌리온,다각형 정자,원형 극장,계단식 극장,피라미드 건축,지구라트,계단식 정원,유리 온실,아치형 온실,기하학 대성당,고딕 첨탑,쌍탑 건축,나선형 타워,테라스 빌딩,텐트 파빌리온,접이식 쉘터"
+  ],
+  [
+    "containers",
+    "수납·실용 용기",
+    "Functional containers",
+    "뚜껑·내부 공간·잠금·사용성",
+    "상자 기본형, 탭 잠금, 모듈",
+    "사각 뚜껑 상자,직사각 보석 상자,삼각 선물 상자,오각 선물 상자,육각 선물 상자,팔각 선물 상자,별형 선물 상자,하트형 선물 상자,마름모 용기,타원형 종이 바구니,원형 주름 용기,뚜껑 일체형 상자,미닫이 상자,서랍형 상자,이중 수납 상자,칸막이 정리함,네 칸 약통,팔각 꽃잎 그릇,연꽃 그릇,접이식 과자 그릇,긴 연필 트레이,명함 케이스,카드 지갑,동전 지갑,봉투형 편지함,잠금 편지 봉투,서류 포켓,여권 커버,책 커버,모서리 책갈피 세트,안경 케이스,작은 도구 케이스,종이 펜꽂이,책상 휴대폰 받침,접이식 사진 스탠드,접이식 액자,벽걸이 포켓,접이식 바구니,손잡이 선물 가방,접이식 도시락 모형"
+  ],
+  [
+    "decor",
+    "장식·패션 조형",
+    "Decor and wearable forms",
+    "착용·전시·공간 장식의 완성도",
+    "포켓 잠금, 방사 주름, 모듈",
+    "나비넥타이,보타이 브로치,꽃잎 브로치,기하학 목걸이 펜던트,다면체 펜던트,종이 귀걸이,접이식 반지,팔찌 모듈,티아라,왕관,베레모,삼각 챙 모자,넓은 챙 모자,종이 부채 장식,방사형 부채,깃털 부채,종이 우산 모형,손잡이 파라솔,장식 랜턴,육각 랜턴,다면체 전등갓,원통 주름 전등갓,층형 전등갓,구형 모빌,별 모빌,새 모빌,물고기 모빌,나뭇잎 모빌,꽃 모빌,종이 화환,잎 화환,별 화환,입체 리본,선물용 겹 리본,냅킨 꽃 접기,냅킨 왕관 접기,테이블 자리표 스탠드,테이블 꽃병,벽걸이 기하 조형,접이식 장식 병풍"
+  ],
+  [
+    "kinetic",
+    "가동·놀이 종이 구조",
+    "Kinetic paper structures",
+    "실제 가동 범위·반복 작동·잠금",
+    "연동 힌지, 주름, 회전 잠금",
+    "날갯짓 새,부리 움직이는 새,뛰어오르는 개구리,뛰는 토끼,딸깍 접이식 장난감,입 여는 악어,고개 움직이는 말,꼬리 흔드는 물고기,날개 퍼덕이는 나비,접이식 꽃봉오리,연꽃 개폐 구조,접이식 연꽃등,회전 종이 팽이,회전 링,나선 회전 장식,바람개비 접기,종이 프로펠러,회전 원통 구조,접이식 망원경 구조,신축 아코디언,종이 벨로즈,팝업 스프링,신축 육각 튜브,신축 사각 튜브,접이식 다리,가동 집게 구조,가동 로봇 팔,가동 손가락,접이식 발톱,가동 다각 링,뒤집히는 큐브,연속 전환 육면체,면 전환 삼각 링,접이식 공,축소형 구체,펼쳐지는 원판,펼쳐지는 정원 조형,접이식 미니 의자,접이식 미니 테이블,변형 다면체"
+  ],
+  [
+    "polyhedra",
+    "다면체·수학 조형",
+    "Polyhedra",
+    "다면체의 실제 모서리 연결과 닫힘",
+    "모듈 접기, 포켓 연결, 각도 검증",
+    "정사면체 모듈 조형,정육면체 모듈 조형,정팔면체 모듈 조형,정십이면체 모듈 조형,정이십면체 모듈 조형,절두 사면체,절두 육면체,절두 팔면체,절두 십이면체,절두 이십면체,육팔면체,십이이십면체,마름모 육면체,마름모 십이면체,마름모 삼십면체,삼각 쌍뿔,오각 쌍뿔,육각 쌍뿔,팔각 쌍뿔,삼각 반각기둥,사각 반각기둥,오각 반각기둥,육각 반각기둥,팔각 반각기둥,별 사면체,작은 별 십이면체,큰 별 십이면체,큰 십이면체,큰 이십면체,삼각 지오데식 돔,오각 지오데식 돔,육각 지오데식 돔,다면체 격자 구,기하학 토러스,팔면체 사슬,사면체 나선,다면체 꽃 구,결정형 모듈 조형,다면체 속 다면체,개방형 다면체 프레임"
+  ],
+  [
+    "tessellation",
+    "주름·테셀레이션",
+    "Pleats and tessellations",
+    "반복 단위의 호환성과 실제 종이 변형",
+    "격자 주름, 트위스트, 싱크, 비평탄 성형",
+    "사각 트위스트 패널,삼각 트위스트 패널,육각 트위스트 패널,팔각 트위스트 연구,마름모 격자 패널,삼각 격자 파동,사각 격자 파동,육각 격자 파동,마름모 격자 파동,마름모 계단 주름,직선 아코디언 벽 조형,교차 아코디언 벽 조형,지그재그 물결 패널,사선 능선 패널,교차 능선 패널,다층 격자 부조,별 격자 부조,꽃잎 격자 부조,잎맥 격자 부조,산맥 격자 부조,벌집 격자 패널,다이아몬드 주름관,육각 주름관,삼각 주름관,사각 주름관,나선 주름관,원형 방사 주름판,타원 방사 주름판,방사 주름 돔,방사 주름 분화구,비대칭 부채 주름,곡선 주름 물결,곡선 주름 안장,곡선 주름 꽃잎,곡선 주름 껍질,곡선 주름 원뿔,곡선 주름 나선,이중 곡률 패널,가변 두께 주름 패널,팽창형 격자 조형"
+  ],
+  [
+    "human",
+    "인물·생활 장면",
+    "Figures and human scenes",
+    "몸통·팔다리·자세·의상의 조형",
+    "다중 분기, 비대칭 접기, 겹 성형",
+    "앉아 읽는 사람,서서 읽는 사람,걷는 사람,달리는 사람,점프하는 사람,발레 아라베스크,발레 피루엣,현대무용 자세,체조 물구나무,체조 균형 자세,요가 나무 자세,요가 전사 자세,등산객,스키 선수,스케이트 선수,서핑 선수,수영 선수,조정 선수,사이클 선수,축구 선수,농구 선수,야구 투수,야구 타자,테니스 선수,양궁 선수,펜싱 선수,골프 선수,피아노 연주자,바이올린 연주자,첼로 연주자,기타 연주자,플루트 연주자,지휘자,도예가,화가,정원사,목수,재봉사,요리사,천체 관측가"
+  ]
+];
+const origamiFamilies=groups.map(([id,ko,en,form,techniques,names])=>({id,ko,en,form,techniques,count:names.split(",").length}));
+const origamiResearch=groups.flatMap(([family,ko,en,form,techniques,names])=>names.split(",").map((subject,i)=>({id:"ori-"+family+"-"+String(i+1).padStart(3,"0"),family,subject,ko:subject,category:"origami",status:"research",geometry:"pending",art:"pending",rights:"pending",physical:"pending",level:null,formGoal:form,techniqueHypotheses:techniques})));
+
+return {origamiResearch};
+})();
+const {foldCategories,foldResearch,groupOf}=(()=>{
+// User-facing categories ordered by familiarity and play value, separate from technique/research families.
+const foldCategories=[
+["boats","배","Boats","boat",["watercraft"],"종이배,쌍둥이배,보물선,요술배,돛단배,노 젓는 보트,종이 범선"],
+["planes","비행기","Airplanes","paper",["aircraft"],"기본 종이비행기,제비 비행기,배꼽 비행기,오징어 비행기,종이 부메랑 비행기,곡예 비행기"],
+["tops","팽이","Spinning tops","top",[],"한 장 종이 팽이,두 장 결합 팽이,세 장 조립 팽이,별날개 팽이,육각 팽이,바람 팽이,회전 원반,손잡이 팽이"],
+["minicars","미니카","Mini cars","car",["vehicles"],"한 장 미니카,기본 경주 미니카,넓은 차체 미니카,쐐기형 미니카,날개형 미니카,합체 미니카,접이식 미니카,슬라이딩 미니카"],
+["toys","장난감","Toys","toy",["kinetic"],"딱지,동서남북,종이 풍선,종이 부메랑,손가락 인형,입이 움직이는 인형,종이 카메라,종이 공,변신 링,움직이는 종이 로봇"],
+["flowers","꽃","Flowers","flower",["flowers"],"꽃줄기와 잎,한 송이 꽃다발,꽃 바구니,입체 꽃 화환"],
+["animals","동물","Animals","animal",["mammals","small-mammals","reptiles"],"풍선 토끼,폴짝 개구리,입체 강아지,입체 고양이"],
+["birds","새","Birds","bird",["birds","bird-detail"],"종이학,날갯짓 학,날개 펼친 학,입체 비둘기"],
+["dinosaurs","공룡·상상 동물","Dinosaurs & fantasy","dino",["prehistoric","fantasy"],"알에서 나온 공룡,날개 펼친 용"],
+["sea","바다 동물","Sea animals","fish",["marine","marine-invert"],"풍선 금붕어,입체 열대어"],
+["bugs","곤충","Insects","butterfly",["insects","arthropods"],"날갯짓 나비"],
+["space","로켓·우주","Rockets & space","rocket",["space"],"종이 로켓,우주 왕복선 모형"],
+["gifts","상자·선물","Boxes & gifts","cube",["containers"],"꽃잎 선물 상자,학 장식 상자,종이 선물 봉투"],
+["plants","나무·과일","Plants & fruit","leaf",["botanical","food"],"입체 크리스마스트리,과일 바구니"],
+["decor","장식·패션","Decor & fashion","star",["decor"],"입체 별 장식,종이 팔찌 장식"],
+["buildings","집·가구","Houses & furniture","house",["architecture"],"종이 의자,종이 테이블,접이식 피아노"],
+["geometry","입체·기하학","Geometric forms","cube",["polyhedra","tessellation"],""],
+["figures","인물","Figures","figure",["human"],""]
+].map(([id,ko,en,icon,families,starter])=>({id,ko,en,icon,families,starter:starter?starter.split(","):[]}));
+const familyToCategory=new Map(foldCategories.flatMap(c=>c.families.map(f=>[f,c.id])));
+function classify(r){if(r.family==="kinetic"&&/팽이|회전 링|회전 원통|나선 회전/.test(r.subject))return "tops";return familyToCategory.get(r.family)||"geometry"}
+const originalNames=new Set(origamiResearch.map(r=>r.subject));
+const starters=foldCategories.flatMap(c=>c.starter.filter(s=>!originalNames.has(s)).map((subject,i)=>({id:"ori-priority-"+c.id+"-"+String(i+1).padStart(3,"0"),subject,ko:subject,category:"origami",group:c.id,status:"research",geometry:"pending",art:"pending",rights:"pending",physical:"pending",priority:1})));
+const foldResearch=[...starters,...origamiResearch.map(r=>({...r,group:classify(r),priority:foldCategories.find(c=>c.id===classify(r)).starter.includes(r.subject)?1:2}))];
+const recipeGroups={"plane":"planes","wave-screen":"geometry","origami-005":"boats","origami-007":"gifts","origami-009":"birds","origami-010":"flowers"};
+const groupOf=r=>r.group||recipeGroups[r.id]||"geometry";
+
+return {foldCategories,foldResearch,groupOf};
+})();
+const basic=(()=>{
+// Shared polygon folding engine. Coordinates: x right, y down, z toward viewer.
+// Each vertex carries its original sheet UV. All folds are rigid hinge rotations.
+const E=1e-8,P=Math.PI, norm=a=>Math.hypot(...a), dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),sub=(a,b)=>a.map((v,i)=>v-b[i]),lerp=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+const diamond=[[0,-1],[1,0],[0,1],[-1,0]],square=[[-1,-1],[1,-1],[1,1],[-1,1]];
+const F=(a,b,side,ko,en,extra={})=>({a,b,side,ko,en,...extra});
+const B=(p,q,ko,en,extra={})=>{let m=lerp(p,q,.5),d=[q[1]-p[1],p[0]-q[0]],b=[m[0]+d[0],m[1]+d[1]],s=Math.sign(d[0]*(p[1]-m[1])-d[1]*(p[0]-m[0]));return F(m,b,s,ko,en,extra)};
+const rect=(x,y)=>[[-x,-y],[x,-y],[x,y],[-x,y]];
+const designs=[
+{id:"sailboat-basic",group:"boats",ko:"한 장 돛단배",en:"One-sheet sailboat",level:1,paper:diamond,size:"15×15cm",colors:["#628da5","#e7d7b6"],goalKo:"색종이 한 장으로 돛과 선체의 윤곽을 만드는 납작한 돛단배. 물에 띄우는 배는 아니에요.",goalEn:"A flat sailboat with a sail and hull silhouette; not a floating boat.",ops:[F([-1,0],[1,0],1,"아래 꼭짓점을 위로 접기","Fold the bottom point up"),F([-1,0],[1,0],-1,"다시 펼치기","Unfold",{undo:true}),F([-1,.36],[1,.36],1,"아래 꼭짓점을 뒤로 접기","Fold the bottom point behind",{under:true}),F([-1,0],[1,0],1,"선체를 살짝 앞으로 세우기","Angle the hull forward",{angle:32*P/180})]},
+{id:"tulip-basic",group:"flowers",ko:"튤립 꽃송이",en:"Tulip blossom",level:1,paper:diamond,size:"15×15cm",colors:["#db8b9d","#c06a81"],goalKo:"종이 한 장으로 세 꽃잎이 드러나는 튤립 꽃송이를 접어요.",goalEn:"A one-sheet tulip blossom with three petals.",ops:[F([-1,0],[1,0],1,"아래 꼭짓점을 위로 접기","Fold the bottom point up"),B([-1,0],[-.48,-.86],"왼쪽 꽃잎 접기","Fold the left petal up"),B([1,0],[.48,-.86],"오른쪽 꽃잎 접기","Fold the right petal up")]},
+{id:"paper-hat",group:"decor",ko:"종이 모자",en:"Paper hat",level:1,paper:rect(1,1.4),size:"20×28cm",colors:["#759eaf","#e8d9b9"],goalKo:"직사각형 종이로 삼각 모자와 양쪽 챙을 접어요. 착용할 때에는 머리 크기에 맞는 큰 종이가 필요해요.",goalEn:"Fold a triangular hat with two brim flaps; use larger paper to wear it.",ops:[F([-1,0],[1,0],-1,"윗면을 아래로 반 접기","Fold the top half down"),F([0,0],[0,1],1,"가운데를 반 접기","Make the center crease"),F([0,0],[0,1],-1,"다시 펼치기","Unfold",{undo:true}),B([-1,0],[0,1],"왼쪽 모서리를 가운데로","Fold the left corner to center"),B([1,0],[0,1],"오른쪽 모서리를 가운데로","Fold the right corner to center"),F([-1,1],[1,1],1,"앞쪽 챙을 위로 접기","Fold the front brim up",{select:"original-top"}),F([-1,1],[1,1],1,"뒤쪽 챙을 뒤로 접기","Fold the back brim up",{select:"original-bottom",under:true})]},
+{id:"envelope-pocket",group:"gifts",ko:"종이 편지 봉투",en:"Paper letter envelope",level:1,paper:diamond,size:"20×20cm",colors:["#86aa9a","#f1e4c7"],goalKo:"한 장으로 작은 편지를 담는 봉투 모양. 접착이나 잠금 없이 접는 형태이며 보관 강도는 미검증이에요.",goalEn:"A one-sheet envelope shape for a note; no glue or locking closure.",ops:[B([-1,0],[.12,0],"왼쪽 끝 접기","Fold the left corner"),B([1,0],[-.12,0],"오른쪽 끝 접기","Fold the right corner"),B([0,1],[0,-.22],"아래쪽을 올려 접기","Fold the bottom flap up"),B([0,-1],[0,.36],"윗면을 내려 덮기","Fold the top flap down")]},
+{id:"mini-car-flat",group:"minicars",ko:"종이 미니카 모형",en:"Folded mini car model",level:2,paper:square,size:"15×15cm",colors:["#bf766d","#e9d3ad"],goalKo:"종이 모서리를 접어 지붕과 두 바퀴의 윤곽을 만드는 납작한 자동차. 바퀴가 실제로 굴러가는 모형은 아니에요.",goalEn:"A flat car with a roof and two folded wheel shapes; it does not roll.",ops:[F([-1,.35],[1,.35],1,"아래 띠를 위로 접기","Fold the lower strip up"),B([-1,-.3],[-.64,.76],"왼쪽 바퀴 부분을 아래로 접기","Fold the left wheel flap down",{select:"bottom-strip"}),B([1,-.3],[.64,.76],"오른쪽 바퀴 부분을 아래로 접기","Fold the right wheel flap down",{select:"bottom-strip"}),B([-1,-1],[-.45,-.35],"앞쪽 지붕 모서리 접기","Shape the front roof",{under:true}),B([1,-1],[.45,-.35],"뒤쪽 지붕 모서리 접기","Shape the rear roof",{under:true}),F([-1,.64],[1,.64],1,"바퀴의 뾰족한 끝을 뒤로 접기","Blunt the wheel tips",{under:true})]},
+{id:"delta-wing",group:"planes",ko:"삼각 날개 비행체",en:"Delta-wing paper model",level:2,paper:rect(.72,1),size:"A4",colors:["#668db7","#e7cc96"],goalKo:"삼각 날개와 가운데 접힘이 있는 종이 비행체 모형. 실제 비행 성능은 검증 전이에요.",goalEn:"A delta-wing paper model with a central ridge; flight untested.",ops:[F([0,-1],[0,1],-1,"가운데를 반 접기","Fold in half"),F([0,-1],[0,1],1,"가운데를 펼치기","Unfold",{undo:true}),B([-.72,-1],[0,-.28],"왼쪽 위 모서리 접기","Fold the upper left corner"),B([.72,-1],[0,-.28],"오른쪽 위 모서리 접기","Fold the upper right corner"),F([0,-1],[0,1],-1,"가운데를 살짝 접어 날개 각도 만들기","Angle the wings",{angle:40*P/180})]}
+];
+for(let i=designs.length-1;i>=0;i--)if(!["sailboat-basic","tulip-basic","paper-hat","envelope-pocket","mini-car-flat","delta-wing"].includes(designs[i].id))designs.splice(i,1);
+for(const d of designs)d.view={az:0,el:d.id==="delta-wing"?1.07:1.35};
+const clone=v=>({p:[...v.p],uv:[...v.uv]});
+const area=(vs,key="p")=>Math.abs(vs.reduce((s,v,i)=>{let a=v[key],b=vs[(i+1)%vs.length][key];return s+a[0]*b[1]-a[1]*b[0]},0))/2;
+function dist(p,o){let d=sub(o.b,o.a),v=sub(p,o.a);return o.side*(d[0]*v[1]-d[1]*v[0])/norm(d)}
+function clip(vs,o,sign){let out=[];for(let i=0;i<vs.length;i++){let a=vs[i],b=vs[(i+1)%vs.length],x=dist(a.p,o)*sign,y=dist(b.p,o)*sign;if(x>=-E)out.push(clone(a));if(x*y< -E*E){let t=x/(x-y);out.push({p:lerp(a.p,b.p,t),uv:lerp(a.uv,b.uv,t)})}}return out.filter((v,i)=>i===0||norm(sub(v.p,out[i-1].p))>E)}
+function rotate(p,o,u){let d=sub(o.b,o.a),t=d.map(x=>x/norm(d)),v=sub(p,o.a),k=dot(v,t),q=v.map((x,i)=>x-k*t[i]),a=(o.angle??P)*u;return [o.a[0]+k*t[0]+q[0]*Math.cos(a),o.a[1]+k*t[1]+q[1]*Math.cos(a),(o.under?-1:1)*norm(q)*Math.sin(a)]}
+function prepare(faces,o){let moving=[],stay=[];for(let f of faces){let avg=f.v.reduce((s,v)=>s+v.uv[1],0)/f.v.length;let yes=!o.select||o.select==="original-top"&&avg<0||o.select==="original-bottom"&&avg>0||o.select==="bottom-strip"&&avg>.35;if(!yes){stay.push(f);continue}let a=clip(f.v,o,1),b=clip(f.v,o,-1);if(area(a)>E)moving.push({...f,v:a});if(area(b)>E)stay.push({...f,v:b})}return{moving,stay}}
+function finish(p,o){let m=p.moving.map(f=>({...f,v:f.v.map(v=>({...v,p:rotate(v.p,o,1).slice(0,2)}))})).reverse();return o.under?[...m,...p.stay]:[...p.stay,...m]}
+function compile(d){let faces=[{v:d.paper.map(p=>({p:[...p],uv:[...p]}))}],out=[];for(let i=0;i<d.ops.length;i++){let o=d.ops[i];if(o.undo){let prev=out[i-1];faces=[...prev.prep.stay,...prev.prep.moving];out.push({o:prev.o,prep:prev.prep,reverse:true,after:faces});continue}let prep=prepare(faces,o);if(!prep.moving.length)throw Error(d.id+" empty fold "+i);if(o.angle&&i!==d.ops.length-1)throw Error("Nonflat fold must be final");faces=o.angle?[...prep.stay,...prep.moving]:finish(prep,o);out.push({o,prep,after:faces})}return out}
+function model(d,step,u){let r=compile(d)[step],t=r.reverse?1-u:u,p=r.prep,o=r.o;return [...p.stay.map((f,i)=>({layer:i,v:f.v.map(v=>({...v,xyz:[...v.p,0]}))})),...p.moving.map((f,i)=>({layer:o.under?-1-i:p.stay.length+p.moving.length-i,v:f.v.map(v=>({...v,xyz:rotate(v.p,o,t)}))}))]}
+const xy=v=>v.map(x=>+x.toFixed(3)).join(",");
+function scene(d,step,u,{az=d.view.az,el=d.view.el}={}){let fs=model(d,step,u),r=[Math.cos(az),-Math.sin(az),0],up=[Math.sin(az)*Math.sin(el),Math.cos(az)*Math.sin(el),-Math.cos(el)],eye=[Math.sin(az)*Math.cos(el),Math.cos(az)*Math.cos(el),Math.sin(el)],raw=fs.flatMap(f=>f.v.map(v=>[dot(v.xyz,r),dot(v.xyz,up)])),lo=[0,1].map(i=>Math.min(...raw.map(v=>v[i]))),hi=[0,1].map(i=>Math.max(...raw.map(v=>v[i]))),scale=Math.min(360/(Math.max(...d.paper.map(p=>p[0]))-Math.min(...d.paper.map(p=>p[0]))),224/(Math.max(...d.paper.map(p=>p[1]))-Math.min(...d.paper.map(p=>p[1])))),pr=v=>[240+(dot(v,r)-(lo[0]+hi[0])/2)*scale,155+(dot(v,up)-(lo[1]+hi[1])/2)*scale];let body="";
+for(let f of [...fs].sort((a,b)=>{let depth=q=>q.v.reduce((s,v)=>s+dot(v.xyz,eye),0)/q.v.length;let flat=q=>q.v.every(v=>Math.abs(v.xyz[2])<1e-8);if(flat(a)&&flat(b))return a.layer-b.layer;let dz=depth(a)-depth(b);return Math.abs(dz)>1e-7?dz:a.layer-b.layer})){let a=f.v[0].xyz,b=f.v[1].xyz,c=f.v[2].xyz,U=sub(b,a),V=sub(c,a),n=f.v.reduce((N,v,i)=>{let a=v.xyz,b=f.v[(i+1)%f.v.length].xyz;return [N[0]+a[1]*b[2]-a[2]*b[1],N[1]+a[2]*b[0]-a[0]*b[2],N[2]+a[0]*b[1]-a[1]*b[0]]},[0,0,0]),l=norm(n)||1,front=dot(n,eye)>0,col=front?d.colors[0]:"#F5E6CD",shade=.05+.18*(1-Math.abs(n[2]/l)),points=f.v.map(v=>pr(v.xyz)).map(xy).join(" ");body+='<polygon points="'+points+'" fill="'+col+'" stroke="#30464a" stroke-width=".9" stroke-opacity=".42" stroke-linejoin="round"/><polygon points="'+points+'" fill="#18353c" opacity="'+shade+'"/>'}
+return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 310"><title>'+d.en+'</title><defs><radialGradient id="bg"><stop stop-color="#fbfaf5"/><stop offset="1" stop-color="#dce5df"/></radialGradient></defs><rect width="480" height="310" fill="url(#bg)"/>'+body+'</svg>'}
+const getDesign=id=>designs.find(d=>d.id===id);
+function paperSVG(d,front){let w=d.paper===diamond?1:Math.max(...d.paper.map(p=>p[0]))-Math.min(...d.paper.map(p=>p[0])),h=d.paper===diamond?1:Math.max(...d.paper.map(p=>p[1]))-Math.min(...d.paper.map(p=>p[1]));return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'"><rect width="'+w+'" height="'+h+'" fill="'+(front?d.colors[0]:"#F5E6CD")+'"/></svg>'}
+
+return {designs,scene,paperSVG};
+})();
+const wave=(()=>{
+// One rectangular sheet. Parallel rigid folds, exact shared edge vertices.
+// Original geometric study: standing paper screen, no cuts or glue.
+const design={id:"wave-screen",ko:"파동 — 접이식 종이 조형",en:"Wave — folded paper sculpture",width:240,height:120,panels:8,steps:8,foldAngle:Math.PI,openAngle:Math.PI*70/180};
+const stepNames=["첫 주름","두 번째 주름","세 번째 주름","네 번째 주름","다섯 번째 주름","여섯 번째 주름","일곱 번째 주름","주름을 펼쳐 자립시키기"];
+const TAU=Math.PI*2;
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const mix=(a,b,t)=>a+(b-a)*t;
+function angles(step,u){return Array.from({length:7},(_,i)=>{const order=6-i,sign=i%2?-1:1;let a=step===7?mix(design.foldAngle,design.openAngle,u):order<step?design.foldAngle:order===step?design.foldAngle*u:0;return sign*a})}
+function mesh(step,u){let bends=angles(step,u),theta=0,x=0,z=0,out=[];for(let i=0;i<8;i++){let nx=x+30*Math.cos(theta),nz=z+30*Math.sin(theta);out.push({i,v:[[x,0,z],[nx,0,nz],[nx,120,nz],[x,120,z]],theta,creaseLeft:i>0&&((6-(i-1))<step||((6-(i-1))===step&&u>.85)||step===7)});x=nx;z=nz;theta+=bends[i]||0}return out}
+const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);
+const xy=v=>v.map(n=>Number(n.toFixed(3))).join(",");
+function scene(step,u,{az=.58,el=.42,background=true}={}){const faces=mesh(step,u),r=[Math.cos(az),0,-Math.sin(az)],e=[Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el)],up=[-Math.sin(az)*Math.sin(el),Math.cos(el),-Math.cos(az)*Math.sin(el)];
+const raw=faces.flatMap(f=>f.v).map(p=>[dot(p,r),-dot(p,up)]),min=[0,1].map(j=>Math.min(...raw.map(v=>v[j]))),max=[0,1].map(j=>Math.max(...raw.map(v=>v[j])));
+// Fixed scene scale across animation; recenter horizontally using the full model bounds.
+let scale=Math.min(340/240,202/120),cx=(min[0]+max[0])/2,cy=(min[1]+max[1])/2;
+const p=v=>[240+(dot(v,r)-cx)*scale,155+(-dot(v,up)-cy)*scale];let body="";
+for(const f of [...faces].sort((a,b)=>a.v.reduce((s,v)=>s+dot(v,e),0)-b.v.reduce((s,v)=>s+dot(v,e),0)||a.i-b.i)){let n=[-Math.sin(f.theta),0,Math.cos(f.theta)],front=dot(n,e)>=0,light=.73+.27*Math.abs(dot(n,[.45,.15,.88])),q=f.v.map(p),color=front?"#659985":"#F5E6CD";let points=q.map(xy).join(" ");body+='<polygon points="'+points+'" fill="'+color+'" stroke="#283d3e" stroke-opacity=".38" stroke-width=".85"/>';
+body+='<polygon points="'+points+'" fill="#142b34" opacity="'+((1-light)*.65).toFixed(3)+'"/>';
+if(f.creaseLeft)body+='<path d="M'+xy(q[0])+'L'+xy(q[3])+'" stroke="#203e3e" stroke-opacity=".55" stroke-width="1.1"/>';
+}
+return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 310"><title>Wave paper sculpture, shared folded geometry</title>'+(background?'<rect width="480" height="310" fill="#e9ede6"/><ellipse cx="240" cy="254" rx="110" ry="9" fill="#263e37" opacity=".08"/>':'')+body+'</svg>'}
+function printSVG(front=true){return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 120" width="240mm" height="120mm"><rect width="240" height="120" fill="'+(front?"#659985":"#F5E6CD")+'"/></svg>'}
+
+return {design,stepNames,scene,printSVG};
+})();
+const dart=(()=>{
+// Original engineering candidate: parallel wing hinges, symmetric dihedral.
+const W=210/297,H=1,K=Math.SQRT2-1,B=.12,PI=Math.PI,E=1e-9;
+const sub=(a,b)=>a.map((v,i)=>v-b[i]),dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],unit=a=>{let l=Math.hypot(...a);return a.map(x=>x/l)};
+const rotate=(p,o,d,a)=>{let v=sub(p,o),q=cross(d,v),c=Math.cos(a),s=Math.sin(a),k=dot(d,v)*(1-c);return v.map((x,i)=>o[i]+x*c+q[i]*s+d[i]*k)};
+const clip=(poly,f,sign)=>{let out=[];for(let i=0;i<poly.length;i++){let a=poly[i],b=poly[(i+1)%poly.length],x=f(a)*sign,y=f(b)*sign;if(x>=-E)out.push(a);if(x*y< -E*E)out.push(a.map((v,j)=>v+(b[j]-v)*x/(x-y)))}return out};
+const area=vs=>{let a=0;for(let i=1;i<vs.length-1;i++)a+=Math.hypot(...cross(sub(vs[i],vs[0]),sub(vs[i+1],vs[0])))/2;return a};
+const defs=[[-1,1],[1,1],[-1,K],[1,K]];
+const axis=(s,k)=>unit([s*k,0,1]);
+const orig=[{s:-1,ops:[],v:[[-W,0,0],[-W,0,2],[0,0,2],[0,0,0]]},{s:1,ops:[],v:[[0,0,0],[0,0,2],[W,0,2],[W,0,0]]}];
+const split=(f,fn,tag)=>{let a=clip(f.v,fn,1),b=clip(f.v,fn,-1);return [...(area(b)>E?[{...f,v:b}]:[]),...(area(a)>E?[tag({...f,v:a})]:[])]};
+function transform(p,f,stage,u){let v=[...p],a=i=>stage>i?1:stage===i?u:0;for(let i=0;i<4;i++)if(f.ops.includes(i)){let [s,k]=defs[i];v=rotate(v,[0,0,0],axis(s,k),s*PI*a(i+2))}if(f.wing)v=rotate(v,[f.s*B,0,0],[0,0,1],-f.s*85*PI/180*a(f.s===-1?7:8));v=rotate(v,[0,0,0],[0,0,1],f.s*PI/2*a(6));return v}
+let parts=orig;for(let i=0;i<4;i++){let [s,k]=defs[i];parts=parts.flatMap(f=>f.s!==s?[f]:split(f,p=>{let v=transform(p,f,i+2,0);return s*v[0]-k*v[2]},f=>({...f,ops:[...f.ops,i]})))}
+parts=parts.flatMap(f=>split(f,p=>f.s*transform(p,f,6,0)[0]-B,f=>({...f,wing:true})));
+const design={id:"parallel-dart",ko:"평행 날개 다트 비행기",en:"Parallel-wing dart",steps:9,materials:"A4 80g/㎡ 종이 한 장",goal:"접힌 두꺼운 앞부분, 평행 날개 접기선과 약 5도 상반각을 적용한 무접착 활공 후보. 비행 성능은 실측 전."};
+const labels=[["가운데 반 접기","Fold the center"],["가운데 펼치기","Unfold"],["왼쪽 모서리 접기","Fold left corner"],["오른쪽 모서리 접기","Fold right corner"],["왼쪽을 한 번 더 접기","Narrow left side"],["오른쪽을 한 번 더 접기","Narrow right side"],["몸체를 세우기","Close the fuselage"],["왼쪽 날개 펼치기","Open left wing"],["오른쪽 날개 펼치기","Open right wing"]];
+function mesh(stage,u){return (stage<2?orig:parts).map((f,i)=>({f,i,v:f.v.map(p=>stage<2?(f.s===1?rotate(p,[0,0,0],[0,0,1],PI*(stage===0?u:1-u)):[...p]):transform(p,f,stage,u))}))}
+const num=n=>+n.toFixed(5),pts=v=>v.map(p=>p.map(num).join(",")).join(" ");
+const front="#528EB5",back="#F5E6CD";
+function scene(stage,u,{az=.48,el=.99}={}){let m=mesh(stage,u),r=[Math.cos(az),0,-Math.sin(az)],eye=[Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el)],up=cross(eye,r),all=m.flatMap(q=>q.v),raw=all.map(v=>[dot(v,r),dot(v,up)]),lo=[0,1].map(i=>Math.min(...raw.map(v=>v[i]))),hi=[0,1].map(i=>Math.max(...raw.map(v=>v[i]))),scale=110,pr=v=>[240+(dot(v,r)-(lo[0]+hi[0])/2)*scale,155-(dot(v,up)-(lo[1]+hi[1])/2)*scale];
+let body="";for(let q of [...m].sort((a,b)=>{let d=q=>q.v.reduce((s,v)=>s+dot(v,eye),0)/q.v.length;return d(a)-d(b)||a.i-b.i})){let n=unit(cross(sub(q.v[1],q.v[0]),sub(q.v[2],q.v[0]))),isFront=dot(n,eye)>0,color=isFront?front:back,p=q.v.map(pr);body+='<polygon points="'+pts(p)+'" fill="'+color+'" stroke="#344c55" stroke-opacity=".42" stroke-width=".9"/>';body+='<polygon points="'+pts(p)+'" fill="#142f3b" opacity="'+num(.04+.18*(1-Math.abs(dot(n,eye))))+'"/>'}
+return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 310"><rect width="480" height="310" fill="#e4eceb"/>'+body+'</svg>'}
+function paperSVG(isFront){return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 297" width="210mm" height="297mm"><rect width="210" height="297" fill="'+(isFront?front:back)+'"/></svg>'}
+
+return {design,labels,scene,paperSVG};
+})();
+const plane=(()=>{
+// Legacy dart geometry extracted from its old HTML player. Same mesh used by the shared React player and thumbnail.
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const W=1/Math.SQRT2,H=1,K=Math.SQRT2-1,M=.09;
+const sub=(a,b)=>a.map((v,i)=>v-b[i]),dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],unit=a=>{let l=Math.hypot(...a);return l>1e-12?a.map(x=>x/l):[0,1,0]};
+function rotate(p,o,d,a){let v=sub(p,o),q=cross(d,v),c=Math.cos(a),s=Math.sin(a),k=dot(d,v)*(1-c);return v.map((x,i)=>o[i]+x*c+q[i]*s+d[i]*k)}
+function clip(poly,f,sign){let out=[];for(let i=0;i<poly.length;i++){let a=poly[i],b=poly[(i+1)%poly.length],fa=f(a)*sign,fb=f(b)*sign;if(fa>=-1e-8)out.push(a);if((fa>1e-8&&fb< -1e-8)||(fa< -1e-8&&fb>1e-8)){let t=fa/(fa-fb);out.push(a.map((x,j)=>x+(b[j]-x)*t))}}return out}
+const foldDefs=[{side:-1,k:1},{side:1,k:1},{side:-1,k:K},{side:1,k:K}];
+function axis(side,k){return unit([side*k,0,1])}
+function transform(v,f,stage,u){let p=v.slice();const a=i=>stage>i?1:stage===i?u:0;for(let i=0;i<4;i++){if(f.ops.includes(i)){let {side,k}=foldDefs[i];p=rotate(p,[0,0,-H],axis(side,k),side*Math.PI*a(i))}}if(f.wing)p=rotate(p,[0,0,-H],axis(f.side,M),-f.side*Math.PI/2*a(f.side===-1?5:6));p=rotate(p,[0,0,0],[0,0,1],f.side*Math.PI/2*a(4));return p}
+const initial=[{side:-1,ops:[],vertices:[[-W,0,-H],[-W,0,H],[0,0,H],[0,0,-H]]},{side:1,ops:[],vertices:[[0,0,-H],[0,0,H],[W,0,H],[W,0,-H]]}];let parts=initial;const creases=[{stage:0,a:[0,0,-H],b:[0,0,H]}];
+function split(f,fn,tag,stage){let vals=f.vertices.map(fn);if(Math.max(...vals)<=1e-8)return [f];if(Math.min(...vals)>=-1e-8)return [tag(f)];let a=clip(f.vertices,fn,1),b=clip(f.vertices,fn,-1);const hits=a.filter(v=>Math.abs(fn(v))<1e-7);if(hits.length>=2){let pair=[hits[0],hits[1]],dist=0;for(const x of hits)for(const y of hits){const d=Math.hypot(...sub(x,y));if(d>dist){dist=d;pair=[x,y]}}if(dist>1e-7)creases.push({stage,a:pair[0],b:pair[1]})}return [tag({...f,vertices:a}),{...f,vertices:b}].filter(p=>p.vertices.length>=3)}
+for(let i=0;i<4;i++){let {side,k}=foldDefs[i];parts=parts.flatMap(f=>f.side!==side?[f]:split(f,v=>{let p=transform(v,f,i,0);return side*p[0]-k*(p[2]+H)},f=>({...f,ops:[...f.ops,i]}),i+2))}
+parts=parts.flatMap(f=>split(f,v=>{let p=transform(v,f,4,0);return f.side*p[0]-M*(p[2]+H)},f=>({...f,wing:true}),f.side===-1?7:8));
+function geometry(stage,u){if(stage<2)return initial.map(f=>({v:f.vertices.map(p=>f.side===1?rotate(p,[0,0,0],[0,0,1],Math.PI*(stage===0?u:1-u)).map((x,i)=>x+(i===1?.002:0)):p),f}));stage-=2;return parts.map(f=>{let a=stage>4?1:stage===4?u:0;let depth=.002*(f.ops.filter(i=>i<stage||(i===stage&&u>.99)).length);return {f,v:f.vertices.map(v=>{let p=transform(v,f,stage,u);return [p[0]-f.side*Math.sin(a*Math.PI/2)*depth+f.side*.001*a,p[1]+Math.cos(a*Math.PI/2)*depth,p[2]]})}})}
+const creaseStrength=(c,stage,u)=>stage>c.stage?1:stage===c.stage?clamp((u-.70)/.30,0,1):0;
+const creaseUV=v=>[(v[0]+W)/(2*W),(v[2]+H)/(2*H)];
+const creaseSegments=(stage,u)=>creases.map(c=>({a:creaseUV(c.a),b:creaseUV(c.b),strength:creaseStrength(c,stage,u)})).filter(c=>c.strength>0);
+
+const steps=9;
+const labels=[["가운데 접기","Fold in half"],["펼치기","Unfold"],["왼쪽 모서리","Left corner"],["오른쪽 모서리","Right corner"],["왼쪽을 한 번 더 접기","Narrow left"],["오른쪽을 한 번 더 접기","Narrow right"],["몸체 접기","Fold body"],["왼쪽 날개","Left wing"],["오른쪽 날개","Right wing"]];
+function scene(stage,u,{az=.68,el=.94}={}){
+const r=[Math.cos(az),0,-Math.sin(az)],eye=[Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el)],up=cross(eye,r),fs=geometry(stage,u),all=fs.flatMap(f=>f.v),raw=all.map(v=>[dot(v,r),dot(v,up)]),lo=[0,1].map(i=>Math.min(...raw.map(v=>v[i]))),hi=[0,1].map(i=>Math.max(...raw.map(v=>v[i]))),scale=112,pr=v=>[240+(dot(v,r)-(lo[0]+hi[0])/2)*scale,155-(dot(v,up)-(lo[1]+hi[1])/2)*scale],xy=v=>v.map(x=>+x.toFixed(3)).join(",");
+let body="";for(const {v,f} of [...fs].sort((a,b)=>a.v.reduce((s,p)=>s+dot(p,eye),0)/a.v.length-b.v.reduce((s,p)=>s+dot(p,eye),0)/b.v.length)){let n=unit(cross(sub(v[1],v[0]),sub(v[2],v[0]))),front=dot(n,eye)>=0,ps=v.map(pr),points=ps.map(xy).join(" "),id="p"+body.length;body+='<defs><clipPath id="'+id+'"><polygon points="'+points+'"/></clipPath></defs><polygon points="'+points+'" fill="'+(front?"#548CB3":"#F5E6CD")+'"/>';
+{let uvs=f.vertices.map(creaseUV),a=uvs[0],b=uvs[1],c=uvs[2],A=ps[0],B=ps[1],C=ps[2],dx=b[0]-a[0],dy=b[1]-a[1],ex=c[0]-a[0],ey=c[1]-a[1],det=dx*ey-dy*ex;if(Math.abs(det)>1e-9){let m=[((B[0]-A[0])*ey-(C[0]-A[0])*dy)/det,((B[1]-A[1])*ey-(C[1]-A[1])*dy)/det,(dx*(C[0]-A[0])-ex*(B[0]-A[0]))/det,(dx*(C[1]-A[1])-ex*(B[1]-A[1]))/det];m.push(A[0]-m[0]*a[0]-m[2]*a[1],A[1]-m[1]*a[0]-m[3]*a[1]);let art="";for(const q of creaseSegments(stage,u))art+='<path d="M'+xy(q.a)+'L'+xy(q.b)+'" stroke="#243944" stroke-opacity="'+q.strength*.56+'" stroke-width=".005" fill="none"/>';body+='<g clip-path="url(#'+id+')"><g transform="matrix('+m.join(" ")+')">'+art+'</g></g>'}}
+body+='<polygon points="'+points+'" fill="#18353c" opacity="'+(.05+.16*(1-Math.abs(dot(n,eye))))+'" stroke="#30464a" stroke-width=".9" stroke-opacity=".42"/>'}
+return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 310"><rect width="480" height="310" fill="#e4eceb"/>'+body+'</svg>'}
+
+return {steps,labels,scene};
+})();
+const {layers,stages,moonDisc}=(()=>{
+// Moonlit Forest: original paper relief, dimensions in mm. Shared cut paths for model, thumbnails and print.
+const project={id:"moonlit-forest",ko:"달빛 숲 — 입체 종이 조형",en:"Moonlit Forest — paper relief",width:160,height:160,depth:42,layerZ:[0,10,20,30,40],border:9,spacer:10,materialsKo:"160×160mm 색지 5장(200–300g/㎡), 지름 32mm 달 색지 1개, 10mm 두께 간격재 16개, 풀, 자, 절단 도구 및 매트",materialsEn:"Five 160×160 mm cardstock sheets (200–300 gsm), one 32 mm paper moon, sixteen 10 mm thick spacers, glue, ruler, cutting tool and mat",steps:28};
+const pts=(a)=>a.map(p=>p.join(",")).join(" ");
+const polygon=(a)=>"M"+a.map(p=>p.join(" ")).join("L")+"Z";
+const rectangle=(x,y,w,h)=>polygon([[x,y],[x+w,y],[x+w,y+h],[x,y+h]]);
+const root=rectangle(0,0,160,160),window=rectangle(9,9,142,142);
+// Connected silhouette cutouts: top opening above a continuous ground profile. Trees grow out of ground.
+function forest(trees,ground){const left=9,right=151,top=9;let line=[[left,top],[right,top],[right,ground[right]||ground.base]];let cursor=right;for(const t of [...trees].sort((a,b)=>b.x-a.x)){const{x,y,w}=t;const base=ground.base;const h=w*.65;const rightEdge=x+w; if(rightEdge>=cursor||x-w<=left)throw Error("overlapping tree");line.push([rightEdge,base],[x+w, y+h*2.9],[x+w*.61,y+h*2.9],[x+w*.78,y+h*1.9],[x+w*.36,y+h*1.9],[x+w*.49,y+h*.95],[x+w*.17,y+h*.95],[x,y],[x-w*.17,y+h*.95],[x-w*.49,y+h*.95],[x-w*.36,y+h*1.9],[x-w*.78,y+h*1.9],[x-w*.61,y+h*2.9],[x-w,y+h*2.9],[x-w,base]);cursor=x-w}line.push([left,ground[left]||ground.base]);return polygon(line)}
+// Each frame is one connected sheet. Closed windows are removed; no floating islands.
+const arch="M9 151V72Q9 9 80 9Q151 9 151 72V151Z";
+const hills="M9 9H151V110Q128 92 109 108T68 116T9 99Z";
+const ridge="M9 9H151V133L137 120 127 125 111 109 92 127 75 115 53 132 35 119 9 137Z";
+const moon="M106 32a16 16 0 1 0 0 32a16 16 0 1 0 0-32Z";
+const layers=[
+{id:"sky",ko:"밤하늘",en:"Night sky",color:"#293e50",hole:"",path:root},
+{id:"moon",ko:"달과 능선",en:"Moon and ridge",color:"#617d87",hole:moon,path:root+" "+moon},
+{id:"hills",ko:"겹쳐진 산 능선",en:"Layered hills",color:"#7c9c9c",hole:hills,path:root+" "+hills},
+{id:"trees",ko:"중간 숲",en:"Middle forest",color:"#456c6c",hole:forest([{x:32,y:60,w:17},{x:77,y:81,w:15},{x:128,y:49,w:19}],{base:145}),path:""},
+{id:"front",ko:"앞쪽 숲",en:"Foreground forest",color:"#234b46",hole:forest([{x:23,y:28,w:12},{x:60,y:91,w:15},{x:137,y:25,w:12}],{base:151}),path:""}
+];
+for(const l of layers)if(!l.path)l.path=root+" "+l.hole;
+// Moon is a white disc fixed to the solid rear sheet, visible through the second layer's opening.
+const moonDisc={x:106,y:48,r:16,fill:"#f3dfaa"};
+const paperPath=(l)=>l.path;
+const assembly=[{ko:"뒷판 준비",en:"Prepare backing",type:"base"},{ko:"달 붙이기",en:"Attach moon",type:"moon"},{ko:"첫 번째 간격재 붙이기",en:"Attach first spacers",type:"spacer",index:1},{ko:"달과 능선 층 올리기",en:"Place moon layer",type:"layer",index:1},{ko:"두 번째 간격재 붙이기",en:"Attach second spacers",type:"spacer",index:2},{ko:"산 능선 층 올리기",en:"Place hills",type:"layer",index:2},{ko:"세 번째 간격재 붙이기",en:"Attach third spacers",type:"spacer",index:3},{ko:"중간 숲 올리기",en:"Place middle forest",type:"layer",index:3},{ko:"네 번째 간격재 붙이기",en:"Attach fourth spacers",type:"spacer",index:4},{ko:"앞쪽 숲 올리기",en:"Place foreground",type:"layer",index:4},{ko:"완성품 확인",en:"Inspect the finished piece",type:"finish"}];
+const stages=[...layers.slice(1).map((l,i)=>({ko:l.ko+" 오리기",en:"Cut "+l.en,type:"cut",index:i+1})),{ko:"달 모양 오리기",en:"Cut moon disc",type:"cutMoon"},...assembly.flatMap(st=>st.type==="spacer"?[0,1,2,3].map(edge=>({...st,edge,ko:st.ko+" · "+["위","오른쪽","아래","왼쪽"][edge],en:st.en+" · "+["top","right","bottom","left"][edge]})):[st])];
+function sheetSVG(l,{print=false}={}){return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" '+(print?'width="160mm" height="160mm"':'')+'><path d="'+l.path+'" fill="'+(print?'#fff':l.color)+'" fill-rule="evenodd" stroke="'+(print?'#000':'none')+'" stroke-width=".25"/></svg>'}
+function printTemplate(){const list=layers.map((l,i)=>'<section><h1>'+String(i+1).padStart(2,"0")+' / '+l.ko+'</h1>'+sheetSVG(l,{print:true})+'<p>160 × 160 mm · 100% 크기로 인쇄 · 바깥선 및 안쪽 닫힌 윤곽을 자르세요.</p><svg xmlns="http://www.w3.org/2000/svg" width="50mm" height="5mm" viewBox="0 0 50 5"><path d="M0 0H50V5H0Z" fill="none" stroke="#000" stroke-width=".2"/></svg><p>위 길이가 50mm인지 확인.</p></section>').join("");return '<!doctype html><html lang="ko"><meta charset="utf-8"><title>달빛 숲 인쇄 도안</title><style>@page{size:A4;margin:14mm}body{font:13px system-ui;margin:0}section{break-after:page;page-break-after:always}section:last-child{break-after:auto}h1{font-size:17px}svg{display:block}p{margin:7px 0}</style>'+list+'</html>'}
+function finishedSVG(){let bg='<defs><linearGradient id="wall" x2="0" y2="1"><stop stop-color="#e8e6de"/><stop offset="1" stop-color="#d4d7ce"/></linearGradient><filter id="shade" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="2.3" dy="3.1" stdDeviation="1.8" flood-color="#102a30" flood-opacity=".32"/></filter></defs><rect width="640" height="480" fill="url(#wall)"/><ellipse cx="322" cy="417" rx="176" ry="21" fill="#263e37" opacity=".11"/>';let model='<g transform="translate(119 28) scale(2.4)"><path d="M0 0L160 0L178 18L178 178L18 178L0 160Z" fill="#bab19d"/><path d="M0 0H160L178 18H18Z" fill="#e9dfcb"/><path d="M160 0L178 18V178L160 160Z" fill="#a39984"/><rect x="0" y="0" width="160" height="160" fill="#203a44"/>';
+for(let i=0;i<layers.length;i++){let l=layers[i],o=(4-i)*2.3;model+='<g transform="translate('+o+' '+o+')" filter="url(#shade)"><path d="'+l.path+'" fill="'+l.color+'" fill-rule="evenodd"/>'+(i===0?'<circle cx="'+moonDisc.x+'" cy="'+moonDisc.y+'" r="'+moonDisc.r+'" fill="'+moonDisc.fill+'"/>':'')+'</g>'}return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480"><title>Moonlit Forest, generated from paper relief cut paths</title>'+bg+model+'<path d="M0 0H160V160H0Z M9 9V151H151V9Z" fill="#d9d0ba" fill-rule="evenodd"/></g></svg>'}
+
+return {layers,stages,moonDisc};
+})();
+const moon=(()=>{
+function scene(i,u,{az=.2,el=.12}={}){
+const rect=(x,y,w,h)=>"M"+x+" "+y+"H"+(x+w)+"V"+(y+h)+"H"+x+"Z",edges=[[0,0,160,9],[151,9,9,142],[0,151,160,9],[0,9,9,142]];
+function projected(z,x=0,y=0){return "matrix("+Math.cos(az)+" "+(Math.sin(el)*Math.sin(az))+" 0 "+Math.cos(el)+" "+(155+x-z*Math.sin(az))+" "+(45+y+z*Math.sin(el))+")"}
+const paper=(d,fill,z,x=0,y=0,op=1)=>'<g transform="'+projected(z,x,y)+'" opacity="'+op+'"><path d="'+d+'" fill="#172f36" fill-rule="evenodd" transform="translate(0 1)" opacity=".25"/><path d="'+d+'" fill="'+fill+'" fill-rule="evenodd" stroke="#244c3e" stroke-opacity=".2" stroke-width=".25"/></g>';
+function disc(z,x=0,y=0){return '<g transform="'+projected(z,x,y)+'"><circle cx="'+moonDisc.x+'" cy="'+moonDisc.y+'" r="'+moonDisc.r+'" fill="'+moonDisc.fill+'"/></g>'}
+function spacer(edge,z,offset=0){let [x,y,w,h]=edges[edge],body="";for(let k=0;k<=10;k+=2)body+=paper(rect(x,y,w,h),"#b6ad98",z-10+k+offset);return body}
+const st=stages[i];let body="";
+if(i<5){let l=st.type==="cut"?layers[st.index]:null;if(l){let q=Math.max(0,(u-.6)/.4);body+=paper(l.path,l.color,0);if(q<1)body+=paper(l.hole,l.color,0,65*q,-28*q,1-q);body+='<g transform="'+projected(0)+'"><path d="'+l.hole+'" fill="none" stroke="#f3e0af" stroke-width=".65" pathLength="1" stroke-dasharray="'+Math.min(1,u/.60)+' 1" opacity="'+(u<.75?1:0)+'"/></g>'}else{let q=Math.max(0,(u-.6)/.4);body+=paper(rect(64,9,80,80)+" M106 32a16 16 0 1 0 0 32a16 16 0 1 0 0-32Z",moonDisc.fill,0);body+=disc(0,45*q,-20*q);body+='<g transform="'+projected(0)+'"><circle cx="106" cy="48" r="16" fill="none" stroke="#997b4e" pathLength="1" stroke-dasharray="'+Math.min(1,u/.6)+' 1" opacity="'+(u<.75?1:0)+'"/></g>'}}
+else{let base=false,moon=false,added=new Set(),spacers=[];for(let j=5;j<i;j++){let s=stages[j];if(s.type==="base")base=true;if(s.type==="moon")moon=true;if(s.type==="layer")added.add(s.index);if(s.type==="spacer")spacers.push(s)}if(base||st.type==="base")body+=paper(layers[0].path,layers[0].color,0,0,st.type==="base"?-28*(1-u):0);if(moon||st.type==="moon")body+=disc(0,st.type==="moon"?40*(1-u):0,st.type==="moon"?-42*(1-u):0);for(let l=1;l<5;l++){let z=l*10;for(const s of spacers.filter(s=>s.index===l))body+=spacer(s.edge,z);if(st.type==="spacer"&&st.index===l)body+=spacer(st.edge,z,55*(1-u));if(added.has(l)||st.type==="layer"&&st.index===l)body+=paper(layers[l].path,layers[l].color,z+(st.type==="layer"&&st.index===l?75*(1-u):0));}}
+return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 270"><ellipse cx="235" cy="238" rx="105" ry="9" fill="#263e37" opacity=".09"/>'+body+'</svg>'}
+
+
+return {scene,stages};
+})();
+const {models,thumbnail}=(()=>{
+const basicModel=d=>({steps:d.ops.length,camera:d.view,scene:(i,u,o)=>basic.scene(d,i,u,o),labels:d.ops.map(x=>[x.ko,x.en])});
+const models={
+...Object.fromEntries(basic.designs.map(d=>[d.id,basicModel(d)])),
+"wave-screen":{steps:wave.design.steps,camera:{az:.58,el:.42},scene:wave.scene,labels:wave.stepNames.map((s,i)=>[s,i===7?"Open the pleats":"Pleat "+(i+1)])},
+"parallel-dart":{steps:dart.design.steps,camera:{az:.48,el:.99},scene:dart.scene,labels:dart.labels},
+"plane":{steps:plane.steps,camera:{az:.68,el:.94},scene:plane.scene,labels:plane.labels},
+"moonlit-forest":{steps:moon.stages.length,camera:{az:.2,el:.12},scene:moon.scene,labels:moon.stages.map(s=>[s.ko,s.en])}
+};
+const thumbnail=id=>{const m=models[id];return m?m.scene(m.steps-1,1,m.camera):null};
+
+return {models,thumbnail};
+})();
 const h=React.createElement,asset=s=>"data:image/svg+xml;charset=utf-8,"+encodeURIComponent(s);
 const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const route=()=>location.hash.slice(1).split("/").filter(Boolean);
@@ -36,7 +1676,7 @@ const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));const move=(dx,dy)=>setCamera(c=>
 function Detail({r,lang,progress,saved,toggle}){const m=models[r?.id];if(!r||!m)return h(Empty,null,tr(lang,"작품을 찾을 수 없어요.","Work not found."));let p=progress[r.id];return h(React.Fragment,null,h(Back,{to:r.category==="origami"&&!r.engineOnly?"origami/"+groupOf(r):"lab"},r.category==="origami"&&!r.engineOnly?name(byGroup(groupOf(r)),lang):tr(lang,"연구실","Lab")),h("div",{className:"detail"},h("div",null,h(Scene,{model:m,step:m.steps-1})),h("div",{className:"detail-copy"},h("span",{className:"tag"},r.engineOnly?tr(lang,"형태 연구 · 기능 미구현","Shape study"):tr(lang,"개발 체험 · 실물 검증 전","Development trial · untested")),h("h1",null,name(r,lang)),h("p",{className:"muted"},lang==="en"?r.goalEn:r.goalKo),h("div",{className:"facts"},h("div",null,h("span",null,tr(lang,"제작 단계","Steps")),h("strong",null,m.steps)),h("div",null,h("span",null,tr(lang,"준비물","Materials")),h("strong",null,(lang==="en"?r.materialsEn:r.materialsKo)||tr(lang,"A4 종이 한 장","One A4 sheet")))),r.functionNote?h("p",{className:"status-note"},lang==="en"?r.functionNoteEn||"Physical comparison pending":r.functionNote):null,h("div",{className:"detail-actions"},h(Link,{className:"primary",to:"make/"+r.id+(p&&!p.completed?"/resume":"")},p&&!p.completed?tr(lang,"이어서 만들기","Continue"):tr(lang,"만들기 시작","Start making")),h(Button,{className:"secondary",onClick:()=>toggle(r.id)},saved.includes(r.id)?tr(lang,"♥ 저장됨","♥ Saved"):tr(lang,"♡ 저장하기","♡ Save"))),r.print?h("a",{className:"secondary",href:r.print,target:"_blank",rel:"noopener"},tr(lang,"인쇄 도안","Print patterns")):null,h("p",{className:"muted"},tr(lang,"실물 제작과 기능 비교는 아직 검증 전입니다.","Physical function and comparison remain untested.")))))}
 function Player({r,lang,resume,progress,save}){const m=models[r?.id];const [step,setStep]=useState(()=>resume?Math.min(m.steps-1,Math.max(0,progress[r.id]?.step||0)):0),[done,setDone]=useState(false);useEffect(()=>{save(r.id,{step,completed:done,updated:Date.now()})},[r.id,step,done]);return h("div",{className:"player"},h(Back,{to:"craft/"+r.id},name(r,lang)),h("div",{className:"section-head"},h("h1",null,name(r,lang)),h("strong",null,done?tr(lang,"완성","Done"):(step+1)+" / "+m.steps)),h("div",{className:"step-progress",role:"progressbar","aria-valuenow":step+1,"aria-valuemin":0,"aria-valuemax":m.steps},h("i",{style:{width:100*(step+1)/m.steps+"%"}})),h(Scene,{key:step,model:m,step,animated:!done}),h("p",{className:"muted step-caption"},done?tr(lang,"완성 형태를 비교해 보세요.","Compare your completed work."):m.labels[step]?.[lang==="en"?1:0]),h("div",{className:"player-controls"},h(Button,{className:"secondary",disabled:step===0&&!done,onClick:()=>{if(done)setDone(false);else setStep(s=>s-1)}},tr(lang,"이전","Previous")),h(Button,{className:"primary",onClick:()=>{if(done)go("craft/"+r.id);else if(step===m.steps-1)setDone(true);else setStep(s=>s+1)}},done?tr(lang,"작품으로","Back to work"):step===m.steps-1?tr(lang,"완료","Finish"):tr(lang,"다음 단계","Next step"))))}
 function My({lang,progress,saved}){const all=recipes.filter(r=>models[r.id]);return h(React.Fragment,null,h("h1",null,tr(lang,"내 작품","My crafts")),...[[tr(lang,"만드는 중","In progress"),all.filter(r=>progress[r.id]&&!progress[r.id].completed)],[tr(lang,"완성한 작품","Completed"),all.filter(r=>progress[r.id]?.completed)],[tr(lang,"저장한 작품","Saved"),all.filter(r=>saved.includes(r.id))]].map(([title,items])=>h(Section,{key:title,title},items.length?h(Cards,{items,lang,progress}):h(Empty,null,tr(lang,"아직 작품이 없어요.","No works yet.")))))}
-function Settings({lang,setLang}){return h(React.Fragment,null,h("h1",null,tr(lang,"설정","Settings")),h("div",{className:"settings"},h("div",{className:"line"},h("strong",null,tr(lang,"언어","Language")),h("select",{value:lang,onChange:e=>setLang(e.target.value),className:"control"},h("option",{value:"ko"},"한국어"),h("option",{value:"en"},"English"))),h("div",{className:"line"},h("strong",null,"Workshop"),h("span",null,"React SPA · v0.17")),h("div",{className:"line"},h(Link,{to:"lab",className:"textlink"},tr(lang,"공작 연구실","Research lab")))))}
-function App(){const [parts,setParts]=useState(route),[lang,setLangState]=useState(()=>{try{return localStorage.getItem("workshop.lang")==="en"?"en":"ko"}catch{return "ko"}}),[progress,setProgress]=useState(()=>read("workshop.progress",{})),[saved,setSaved]=useState(()=>read("workshop.favorites",[]));const [page="home",id,mode]=parts;useEffect(()=>{const fn=()=>{setParts(route());window.scrollTo(0,0)};window.addEventListener("hashchange",fn);return()=>window.removeEventListener("hashchange",fn)},[]);const setLang=v=>{setLangState(v);try{localStorage.setItem("workshop.lang",v)}catch{}};useEffect(()=>{document.documentElement.lang=lang},[lang]);const save=(id,p)=>setProgress(old=>{const next={...old,[id]:p};write("workshop.progress",next);return next});const toggle=id=>setSaved(old=>{const next=old.includes(id)?old.filter(x=>x!==id):[...old,id];write("workshop.favorites",next);return next});const nav=[["home","⌂","홈","Home"],["browse","▦","전체 공작","Explore"],["my","♡","내 작품","My crafts"],["settings","⚙","설정","Settings"]];const active=["category","origami","craft","make","origami-plan","fold-plan","lab"].includes(page)?"browse":page;const links=()=>nav.map(([p,s,k,e])=>h(Link,{key:p,to:p,"aria-current":active===p?"page":undefined},h("span",{className:"nav-symbol","aria-hidden":true},s),h("span",null,tr(lang,k,e))));let view;const shared={lang,progress};if(page==="make"&&models[id]&&byId(id))return h("main",{className:"player-shell"},h(Player,{key:id+"/"+mode,r:byId(id),resume:mode==="resume",...shared,save}));switch(page){case "browse":view=h(Browse,{...shared});break;case "category":view=id==="origami"?h(Origami,{lang}):h(Browse,{...shared});break;case "origami":view=h(Group,{id,...shared});break;case "origami-plan":case "fold-plan":view=h(Plan,{id,lang});break;case "craft":view=h(Detail,{key:id,r:byId(id),...shared,saved,toggle});break;case "my":view=h(My,{...shared,saved});break;case "settings":view=h(Settings,{lang,setLang});break;case "lab":view=h(React.Fragment,null,h("h1",null,tr(lang,"공작 연구실","Studio lab")),h("p",{className:"muted"},tr(lang,"검증 전 연구 모형","Unverified research models")),h(Cards,{items:lab,...shared}));break;default:view=h(Home,{...shared})}const brand=()=>h(Link,{to:"home",className:"brand"},h("img",{className:"logo",src:"assets/workshop-icon.svg",alt:"",width:40,height:40}),tr(lang,"워크숍","Workshop"));return h(React.Fragment,null,h("div",{className:"layout"},h("aside",null,brand(),h("nav",{className:"nav","aria-label":"Main navigation"},links()),h("p",{className:"aside-note"},h(Link,{to:"lab",className:"textlink"},tr(lang,"공작 연구실","Studio lab")))),h("main",null,h("header",{className:"top"},brand(),h("span",{className:"eyebrow"},"THE WORKSHOP"),h("select",{value:lang,onChange:e=>setLang(e.target.value),"aria-label":"Language"},h("option",{value:"ko"},"한국어"),h("option",{value:"en"},"English"))),h("div",{key:page+"/"+(id||""),id:"content"},view),h("p",{className:"build-label"},"Workshop v0.17 · React · "+origami.length+tr(lang,"개 제작 체험"," trials")))),h("nav",{className:"bottom","aria-label":"Main navigation"},links()))}
+function Settings({lang,setLang}){return h(React.Fragment,null,h("h1",null,tr(lang,"설정","Settings")),h("div",{className:"settings"},h("div",{className:"line"},h("strong",null,tr(lang,"언어","Language")),h("select",{value:lang,onChange:e=>setLang(e.target.value),className:"control"},h("option",{value:"ko"},"한국어"),h("option",{value:"en"},"English"))),h("div",{className:"line"},h("strong",null,"Workshop"),h("span",null,"React SPA · v0.18")),h("div",{className:"line"},h(Link,{to:"lab",className:"textlink"},tr(lang,"공작 연구실","Research lab")))))}
+function App(){const [parts,setParts]=useState(route),[lang,setLangState]=useState(()=>{try{return localStorage.getItem("workshop.lang")==="en"?"en":"ko"}catch{return "ko"}}),[progress,setProgress]=useState(()=>read("workshop.progress",{})),[saved,setSaved]=useState(()=>read("workshop.favorites",[]));const [page="home",id,mode]=parts;useEffect(()=>{const fn=()=>{setParts(route());window.scrollTo(0,0)};window.addEventListener("hashchange",fn);return()=>window.removeEventListener("hashchange",fn)},[]);const setLang=v=>{setLangState(v);try{localStorage.setItem("workshop.lang",v)}catch{}};useEffect(()=>{document.documentElement.lang=lang},[lang]);const save=(id,p)=>setProgress(old=>{const next={...old,[id]:p};write("workshop.progress",next);return next});const toggle=id=>setSaved(old=>{const next=old.includes(id)?old.filter(x=>x!==id):[...old,id];write("workshop.favorites",next);return next});const nav=[["home","⌂","홈","Home"],["browse","▦","전체 공작","Explore"],["my","♡","내 작품","My crafts"],["settings","⚙","설정","Settings"]];const active=["category","origami","craft","make","origami-plan","fold-plan","lab"].includes(page)?"browse":page;const links=()=>nav.map(([p,s,k,e])=>h(Link,{key:p,to:p,"aria-current":active===p?"page":undefined},h("span",{className:"nav-symbol","aria-hidden":true},s),h("span",null,tr(lang,k,e))));let view;const shared={lang,progress};if(page==="make"&&models[id]&&byId(id))return h("main",{className:"player-shell"},h(Player,{key:id+"/"+mode,r:byId(id),resume:mode==="resume",...shared,save}));switch(page){case "browse":view=h(Browse,{...shared});break;case "category":view=id==="origami"?h(Origami,{lang}):h(Browse,{...shared});break;case "origami":view=h(Group,{id,...shared});break;case "origami-plan":case "fold-plan":view=h(Plan,{id,lang});break;case "craft":view=h(Detail,{key:id,r:byId(id),...shared,saved,toggle});break;case "my":view=h(My,{...shared,saved});break;case "settings":view=h(Settings,{lang,setLang});break;case "lab":view=h(React.Fragment,null,h("h1",null,tr(lang,"공작 연구실","Studio lab")),h("p",{className:"muted"},tr(lang,"검증 전 연구 모형","Unverified research models")),h(Cards,{items:lab,...shared}));break;default:view=h(Home,{...shared})}const brand=()=>h(Link,{to:"home",className:"brand"},h("img",{className:"logo",src:"assets/workshop-icon.svg",alt:"",width:40,height:40}),tr(lang,"워크숍","Workshop"));return h(React.Fragment,null,h("div",{className:"layout"},h("aside",null,brand(),h("nav",{className:"nav","aria-label":"Main navigation"},links()),h("p",{className:"aside-note"},h(Link,{to:"lab",className:"textlink"},tr(lang,"공작 연구실","Studio lab")))),h("main",null,h("header",{className:"top"},brand(),h("span",{className:"eyebrow"},"THE WORKSHOP"),h("select",{value:lang,onChange:e=>setLang(e.target.value),"aria-label":"Language"},h("option",{value:"ko"},"한국어"),h("option",{value:"en"},"English"))),h("div",{key:page+"/"+(id||""),id:"content"},view),h("p",{className:"build-label"},"Workshop v0.18 · 양면 단색 · React · "+origami.length+tr(lang,"개 제작 체험"," trials")))),h("nav",{className:"bottom","aria-label":"Main navigation"},links()))}
 class AppBoundary extends React.Component{constructor(p){super(p);this.state={error:null}}static getDerivedStateFromError(error){return {error}}render(){return this.state.error?h("main",null,h("h1",null,"앱 오류"),h("p",null,String(this.state.error.message)),h(Button,{onClick:()=>location.reload()},"다시 열기")):this.props.children}}
 createRoot(document.getElementById("root")).render(h(AppBoundary,null,h(App)));
