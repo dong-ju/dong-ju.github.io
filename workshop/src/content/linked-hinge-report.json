@@ -1,0 +1,126 @@
+{
+  "version": "0.25",
+  "reports": [
+    {
+      "id": "parallel-dart",
+      "geometry": {
+        "frames": 63,
+        "maxAreaError": 4.440892098500626e-16,
+        "maxEdgeError": 6.661338147750939e-16,
+        "maxTransitionError": 0,
+        "maxSeamError": 8.881784197001252e-16,
+        "sharedPoints": 6068,
+        "missing": 0,
+        "passed": true
+      },
+      "contact": {
+        "frames": 545,
+        "pairs": 11369,
+        "crossings": 0
+      },
+      "layers": {
+        "pairs": 125,
+        "passed": true
+      },
+      "renderFrames": 153
+    },
+    {
+      "id": "engine-crease-test",
+      "geometry": {
+        "frames": 14,
+        "maxAreaError": 4.440892098500626e-16,
+        "maxEdgeError": 1.3322676295501878e-15,
+        "maxTransitionError": 0,
+        "maxSeamError": 1.2560739669470201e-15,
+        "sharedPoints": 104,
+        "missing": 0,
+        "passed": true
+      },
+      "contact": {
+        "frames": 146,
+        "pairs": 145,
+        "crossings": 0
+      },
+      "layers": {
+        "pairs": 1,
+        "passed": true
+      },
+      "renderFrames": 34
+    },
+    {
+      "id": "tulip-basic",
+      "geometry": {
+        "frames": 21,
+        "maxAreaError": 0,
+        "maxEdgeError": 2.220446049250313e-16,
+        "maxTransitionError": 0,
+        "maxSeamError": 2.6703474716024767e-16,
+        "sharedPoints": 768,
+        "missing": 0,
+        "passed": true
+      },
+      "contact": {
+        "frames": 219,
+        "pairs": 1591,
+        "crossings": 0
+      },
+      "layers": {
+        "pairs": 18,
+        "passed": true
+      },
+      "renderFrames": 51
+    },
+    {
+      "id": "envelope-pocket",
+      "geometry": {
+        "frames": 28,
+        "maxAreaError": 0,
+        "maxEdgeError": 2.220446049250313e-16,
+        "maxTransitionError": 0,
+        "maxSeamError": 2.7755575615628914e-16,
+        "sharedPoints": 1440,
+        "missing": 0,
+        "passed": true
+      },
+      "contact": {
+        "frames": 292,
+        "pairs": 3979,
+        "crossings": 0
+      },
+      "layers": {
+        "pairs": 38,
+        "passed": true
+      },
+      "renderFrames": 68
+    },
+    {
+      "id": "linked-pleat-test",
+      "geometry": {
+        "frames": 14,
+        "maxAreaError": 4.440892098500626e-16,
+        "maxEdgeError": 3.3306690738754696e-16,
+        "maxTransitionError": 0,
+        "maxSeamError": 2.7755575615628914e-16,
+        "sharedPoints": 224,
+        "missing": 0,
+        "passed": true
+      },
+      "contact": {
+        "frames": 146,
+        "pairs": 438,
+        "crossings": 0
+      },
+      "layers": {
+        "pairs": 0,
+        "passed": true
+      },
+      "renderFrames": 34
+    }
+  ],
+  "negativeFixture": "Removing parent joint rejected by sampled material seam audit",
+  "limitations": [
+    "Explicit joint chains, no automatic closed-loop constraint solver.",
+    "Predefined rigid regions; no finite-thickness or elastic folding.",
+    "Discrete contact checks, not continuous collision response."
+  ]
+}
