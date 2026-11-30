@@ -153,3 +153,18 @@
   "renderFrames": 153
 }
 ```
+
+## 5차 — 삼각형 플랩 눌러 접기
+- 참고 https://origamiok.com/squash-fold/ (첫 예제) 및 https://origami-resource-center.com/squash-fold/
+- 실제 삼각형을 두 번 접고 위쪽 두 겹을 세워 벌린 뒤 새 정사각형을 형성하는 방식. 고정 삼각형 유지, 자유 꼭짓점 일치 및 중간 벌어짐 확인. 기존 6면 물폭탄 개폐와 구분.
+- 여섯 섹터 중 움직이는 네 섹터의 정확한 연결 기구. 층 순서 수정. 두 번째 플랩을 뒤집어 눌러 접는 전체 사각 기본형 대체 경로, 다른 형태의 눌러 접기, 꽃잎 접기 및 실물/브라우저/전체 npm 테스트는 미완료.
+```json
+{
+  "steps": 4,
+  "geometryFrames": 516,
+  "contacts": 328,
+  "crossings": 0,
+  "targetChecks": 10,
+  "renderFrames": 68
+}
+```
