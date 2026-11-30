@@ -18,13 +18,26 @@ function cut(face,plane,sign){
  const out=vertices.filter((v,i)=>i===0||Math.hypot(...sub(v.p,vertices[i-1].p))>E);if(out.length>1&&Math.hypot(...sub(out[0].p,out.at(-1).p))<E)out.pop();
  return {...face,vertices:out}
 }
-function validateAction(a){
- if(!a.axis||a.axis.length!==2||a.axis.some(v=>v.length!==3||v.some(x=>!Number.isFinite(x)))||!Number.isFinite(a.degrees)||Math.abs(a.degrees)>360)throw Error("invalid hinge");
- const o=a.axis[0],d=unit(sub(a.axis[1],o));
- if(a.plane){if(a.plane.normal.length!==3||!Number.isFinite(a.plane.offset)||a.plane.normal.some(x=>!Number.isFinite(x))||Math.hypot(...a.plane.normal)<E)throw Error("invalid cut plane");if(Math.abs(dot(a.plane.normal,d))>1e-7||Math.abs(dot(a.plane.normal,o)-a.plane.offset)>1e-7)throw Error("hinge not on cut plane")}
- return {...a,o,d}
+// A chain is specified root-to-tip in the step-start world frame.
+// Applying distal joints first and then their ancestors transports the hinge with the paper.
+function validateJoint(a){
+ if(!Array.isArray(a.axis)||a.axis.length!==2||a.axis.some(v=>!Array.isArray(v)||v.length!==3||v.some(x=>!Number.isFinite(x)))||!Number.isFinite(a.degrees)||Math.abs(a.degrees)>360)throw Error("invalid hinge");
+ return {...a,o:a.axis[0],d:unit(sub(a.axis[1],a.axis[0]))}
 }
-const pose=(face,a,t)=>!a?face:{...face,vertices:face.vertices.map(v=>({uv:v.uv,p:rotate(v.p,a.o,a.d,a.degrees*PI/180*t)})),top:rotate(face.top,[0,0,0],a.d,a.degrees*PI/180*t),stackNormal:a.rotateStackNormal?rotate(face.stackNormal,[0,0,0],a.d,a.degrees*PI/180*t):face.stackNormal};
+function validateAction(a){
+ const chain=a.joints!==undefined;
+ if(chain&&(!Array.isArray(a.joints)||!a.joints.length||a.joints.length>16||a.plane||a.axis!==undefined||a.degrees!==undefined))throw Error("invalid linked hinge command");
+ const joints=chain?a.joints.map(validateJoint):[validateJoint(a)];
+ const {o,d}=joints[0];
+ if(a.plane){if(a.plane.normal.length!==3||!Number.isFinite(a.plane.offset)||a.plane.normal.some(x=>!Number.isFinite(x))||Math.hypot(...a.plane.normal)<E)throw Error("invalid cut plane");if(Math.abs(dot(a.plane.normal,d))>1e-7||Math.abs(dot(a.plane.normal,o)-a.plane.offset)>1e-7)throw Error("hinge not on cut plane")}
+ return {...a,o,d,joints}
+}
+export function angularTravel(a){return a.joints?a.joints.reduce((s,j)=>s+Math.abs(j.degrees),0):Math.abs(a.degrees)}
+function pose(face,a,t){
+ if(!a)return face;
+ const transform=(p,vector=false)=>{let v=p;for(let i=a.joints.length-1;i>=0;i--){const j=a.joints[i];v=rotate(v,vector?[0,0,0]:j.o,j.d,j.degrees*PI/180*t)}return v};
+ return {...face,vertices:face.vertices.map(v=>({uv:v.uv,p:transform(v.p)})),top:transform(face.top,true),stackNormal:a.rotateStackNormal?transform(face.stackNormal,true):face.stackNormal}
+}
 export function compileRecipe(recipe){
  if(!recipe.sheets?.length||!recipe.steps?.length)throw Error("empty recipe");
  let state=recipe.sheets.flatMap((sheet,si)=>sheet.regions.map((r,ri)=>({sheet:si,tags:{...r.tags},vertices:r.vertices.map(p=>({p:[...p],uv:[...p]})),top:[...(sheet.up||[0,1,0])],stackNormal:[...(sheet.up||[0,1,0])],material:sheet.material,history:[],layer:ri})));
@@ -57,7 +70,10 @@ export function compileRecipe(recipe){
   const faces=t<E&&!splitStart?r.before.map(f=>({face:f,action:null,index:-1})):r.packets;
   return faces.map(({face,action,index},layer)=>{const f=pose(face,action,t),v=f.vertices.map(v=>v.p);return {...f,layer,v,normal:normal(v),moving:index>=0,action:index}});
  }
- return {recipe,initialArea,records,sample}
+ const compiled={recipe,initialArea,records,sample};
+ // Linked commands are admitted only after a sampled material continuity audit.
+ if(recipe.steps.some(s=>s.actions.some(a=>a.joints))){const report=auditRecipe(compiled,Array.from({length:33},(_,i)=>i/32));if(!report.passed)throw Error("linked hinge constraint failed: "+JSON.stringify(report))}
+ return compiled
 }
 // An audit checks local rigidity, area conservation and step continuity in material coordinates.
 // It does NOT claim collision-free rigid origami, thickness, elasticity or functional performance.
