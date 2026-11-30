@@ -1,0 +1,77 @@
+{
+  "version": "0.39",
+  "reports": [
+    {
+      "geometry": {
+        "frames": 645,
+        "maxAreaError": 2.6645352591003757e-15,
+        "maxEdgeError": 4.440892098500626e-16,
+        "maxTransitionError": 0,
+        "maxSeamError": 4.440892098500626e-16,
+        "sharedPoints": 134160,
+        "missing": 0,
+        "passed": true
+      },
+      "contactFrames": 437,
+      "crossings": 0,
+      "layerPassed": true,
+      "hull": {
+        "passed": true,
+        "problems": [],
+        "boundaryEdges": 12,
+        "joinedEdges": 16,
+        "seamError": 5.551115123125783e-17,
+        "rimMm": 17.5,
+        "baseMm": [
+          60,
+          100
+        ],
+        "depthMm": 17.5,
+        "paperMassG": 1.0260000000000002,
+        "idealDisplacementAtRimMl": 105,
+        "idealEmptyDraftMm": 0.17100000000000004,
+        "limitations": [
+          "Ideal geometry only; assumes vertical walls stay open, paper does not absorb water, and flat waterline.",
+          "No self-lock, wet strength, leakage, stability or real floating test."
+        ]
+      }
+    },
+    {
+      "geometry": {
+        "frames": 645,
+        "maxAreaError": 1.7763568394002505e-15,
+        "maxEdgeError": 4.440892098500626e-16,
+        "maxTransitionError": 0,
+        "maxSeamError": 4.440892098500626e-16,
+        "sharedPoints": 134160,
+        "missing": 0,
+        "passed": true
+      },
+      "contactFrames": 437,
+      "crossings": 0,
+      "layerPassed": true,
+      "hull": {
+        "passed": true,
+        "problems": [],
+        "boundaryEdges": 12,
+        "joinedEdges": 16,
+        "seamError": 0,
+        "rimMm": 20.000000000000007,
+        "baseMm": [
+          80,
+          80
+        ],
+        "depthMm": 20,
+        "paperMassG": 1.1520000000000004,
+        "idealDisplacementAtRimMl": 128,
+        "idealEmptyDraftMm": 0.18000000000000008,
+        "limitations": [
+          "Ideal geometry only; assumes vertical walls stay open, paper does not absorb water, and flat waterline.",
+          "No self-lock, wet strength, leakage, stability or real floating test."
+        ]
+      }
+    }
+  ],
+  "renderFrames": 697,
+  "physicalVerified": false
+}
