@@ -1,4 +1,4 @@
-// v0.15: functional comparison and engineering candidates.
+// v0.17: all original recipes retained; decorative paper artwork hidden.
 export const categories=[
   {
     "id": "origami",
@@ -29,9 +29,7 @@ export const categories=[
         "player": "parallel-dart-make.html",
         "steps": 9,
         "materialsKo": "A4 80g/㎡ 종이 한 장",
-        "materialsEn": "One A4 80 gsm sheet",
-        "paperFront": "assets/parallel-dart-front.svg",
-        "paperBack": "assets/parallel-dart-back.svg"
+        "materialsEn": "One A4 80 gsm sheet"
       },
       {
         "id": "sailboat-basic",
@@ -193,8 +191,6 @@ export const categories=[
         "steps": 8,
         "materialsKo": "240×120mm 종이 한 장",
         "materialsEn": "One 240×120 mm sheet",
-        "paperFront": "assets/wave-front.svg",
-        "paperBack": "assets/wave-back.svg",
         "functionStatus": "not-tested",
         "functionNote": "자립 및 전시 가능성 확인"
       },
