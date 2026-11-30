@@ -28,6 +28,7 @@ function validateJoint(a){
  return {...a,o:a.axis[0],d:unit(sub(a.axis[1],a.axis[0]))}
 }
 function validateAction(a){
+ if(a.translate!==undefined){if(a.axis||a.joints||a.plane||a.mechanism||a.degrees!==undefined||!Array.isArray(a.translate)||a.translate.length!==3||!a.translate.every(Number.isFinite)||Math.hypot(...a.translate)<E)throw Error("invalid translation");return a}
  if(a.mechanism){if(a.axis||a.joints||a.plane||a.degrees!==undefined)throw Error("mixed mechanism action");return {...a,mechanism:validatePocketMechanism(a.mechanism)}}
  const chain=a.joints!==undefined;
  if(chain&&(!Array.isArray(a.joints)||!a.joints.length||a.joints.length>16||a.plane||a.axis!==undefined||a.degrees!==undefined))throw Error("invalid linked hinge command");
@@ -38,11 +39,12 @@ function validateAction(a){
  return {...a,o,d,joints}
 }
 const jointTravel=j=>j.curve?j.curve.slice(1).reduce((s,v,i)=>s+Math.abs(v[1]-j.curve[i][1]),0):Math.abs(j.degrees);
-export function angularTravel(a){if(a.mechanism)return 360*Math.abs(a.mechanism.to-a.mechanism.from);return a.joints?a.joints.reduce((s,j)=>s+jointTravel(j),0):jointTravel(a)}
+export function angularTravel(a){if(a.translate)return 0;if(a.mechanism)return 360*Math.abs(a.mechanism.to-a.mechanism.from);return a.joints?a.joints.reduce((s,j)=>s+jointTravel(j),0):jointTravel(a)}
 export function jointAngle(j,t){if(j.law){const {cos,side}=j.law;return t>=1?j.degrees:t<=0?0:-side*2*Math.atan(Math.tan(Math.PI/2*t)/cos)*180/PI}if(!j.curve)return j.degrees*t;const c=j.curve;if(t<=0)return c[0][1];if(t>=1)return c.at(-1)[1];let lo=0,hi=c.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(c[m][0]<=t)lo=m;else hi=m}const [a,x]=c[lo],[b,y]=c[hi];return x+(y-x)*(t-a)/(b-a)}
 
 function pose(face,a,t){
  if(!a)return face;
+ if(a.translate)return {...face,vertices:face.vertices.map(v=>({uv:v.uv,p:v.p.map((x,i)=>x+a.translate[i]*t)}))};
  if(a.mechanism){const m=a.mechanism,vertices=face.vertices.map(v=>({uv:v.uv,p:pocketPoint(v.uv,m,t)}));const n=normal(vertices.map(v=>v.p));return {...face,vertices,top:n,stackNormal:[0,0,1]}}
  const transform=(p,vector=false)=>{let v=p;for(let i=a.joints.length-1;i>=0;i--){const j=a.joints[i];v=rotate(v,vector?[0,0,0]:j.o,j.d,jointAngle(j,t)*PI/180)}return v};
  return {...face,vertices:face.vertices.map(v=>({uv:v.uv,p:transform(v.p)})),top:transform(face.top,true),stackNormal:a.rotateStackNormal?transform(a.stackReference?unit(a.stackReference):face.stackNormal,true):face.stackNormal}
@@ -64,6 +66,8 @@ export function compileRecipe(recipe){
    if(area(m)>E)groups[i].push({...m,tags:{...m.tags,...a.tag},history:[...m.history,{step:k,action:i}]});
   }
   if(groups.some(g=>!g.length))throw Error("no moving area at step "+k);
+  // Translation moves a complete separate sheet; never detach a connected flap.
+  for(let i=0;i<actions.length;i++)if(actions[i].translate){const sheets=new Set(groups[i].map(f=>f.sheet));for(const sheet of sheets)if(groups[i].filter(f=>f.sheet===sheet).length!==before.filter(f=>f.sheet===sheet).length)throw Error("translation must move whole sheet") }
   const bottom=[],top=[];
   // Explicit stacking rule: reversing a flat-folded packet preserves physical layer order.
   for(let i=0;i<actions.length;i++){const a=actions[i],g=groups[i].map(f=>({face:f,action:a,index:i}));if(a.reverseOrder)g.reverse();(a.stack==="bottom"?bottom:top).push(...g)}
