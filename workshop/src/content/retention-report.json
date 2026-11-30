@@ -1,0 +1,296 @@
+{
+  "version": "0.31",
+  "frames": 612,
+  "results": [
+    {
+      "id": "parallel-dart",
+      "steps": 9,
+      "contactFrames": 545,
+      "crossings": 0
+    },
+    {
+      "id": "tulip-basic",
+      "steps": 3,
+      "contactFrames": 219,
+      "crossings": 0
+    },
+    {
+      "id": "envelope-pocket",
+      "steps": 4,
+      "contactFrames": 292,
+      "crossings": 0
+    },
+    {
+      "id": "linked-pleat-test",
+      "steps": 2,
+      "contactFrames": 146,
+      "crossings": 0
+    },
+    {
+      "id": "inside-reverse-test",
+      "steps": 3,
+      "contactFrames": 183,
+      "crossings": 0
+    },
+    {
+      "id": "outside-reverse-test",
+      "steps": 3,
+      "contactFrames": 183,
+      "crossings": 0
+    },
+    {
+      "id": "waterbomb-pocket-test",
+      "steps": 3,
+      "contactFrames": 277,
+      "crossings": 0
+    },
+    {
+      "id": "paper-insert-test",
+      "steps": 3,
+      "contactFrames": 170,
+      "crossings": 0
+    },
+    {
+      "id": "paper-retention-test",
+      "steps": 6,
+      "contactFrames": 412,
+      "crossings": 0
+    }
+  ],
+  "variants": [
+    {
+      "name": "base",
+      "geometry": {
+        "frames": 774,
+        "maxAreaError": 8.881784197001252e-16,
+        "maxEdgeError": 6.661338147750939e-16,
+        "maxTransitionError": 0,
+        "maxSeamError": 5.79553433516819e-16,
+        "sharedPoints": 15480,
+        "missing": 0,
+        "passed": true
+      },
+      "contactFrames": 412,
+      "crossings": 0,
+      "layerPassed": true,
+      "insertion": {
+        "samples": 129,
+        "engaged": 101,
+        "initialDepth": 0,
+        "finalDepth": 1.4000000000000004,
+        "maxDepth": 1.4000000000000004,
+        "minClearanceMm": 4.587347058524141,
+        "violations": [],
+        "violationCount": 0,
+        "passed": true,
+        "limitations": [
+          "Open prismatic channel with two planar walls and one planar insert.",
+          "No friction, retention or physical lock; thickness is nominal."
+        ]
+      },
+      "retention": [
+        {
+          "samples": 257,
+          "expectedBlocked": false,
+          "isBlocked": false,
+          "blockedSamples": 0,
+          "firstBlocked": null,
+          "gateCrossings": 0,
+          "otherCrossings": 0,
+          "initialCrossings": 0,
+          "passed": true,
+          "limitations": [
+            "Only the prescribed straight extraction direction is tested.",
+            "Sampled zero-thickness surfaces; no force, friction, elasticity or global escape proof."
+          ]
+        },
+        {
+          "samples": 257,
+          "expectedBlocked": true,
+          "isBlocked": true,
+          "blockedSamples": 194,
+          "firstBlocked": 0.050585937500000004,
+          "gateCrossings": 194,
+          "otherCrossings": 0,
+          "initialCrossings": 0,
+          "passed": true,
+          "limitations": [
+            "Only the prescribed straight extraction direction is tested.",
+            "Sampled zero-thickness surfaces; no force, friction, elasticity or global escape proof."
+          ]
+        },
+        {
+          "samples": 257,
+          "expectedBlocked": false,
+          "isBlocked": false,
+          "blockedSamples": 0,
+          "firstBlocked": null,
+          "gateCrossings": 0,
+          "otherCrossings": 0,
+          "initialCrossings": 0,
+          "passed": true,
+          "limitations": [
+            "Only the prescribed straight extraction direction is tested.",
+            "Sampled zero-thickness surfaces; no force, friction, elasticity or global escape proof."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "variant",
+      "geometry": {
+        "frames": 774,
+        "maxAreaError": 8.881784197001252e-16,
+        "maxEdgeError": 6.661338147750939e-16,
+        "maxTransitionError": 0,
+        "maxSeamError": 2.2887833992611187e-16,
+        "sharedPoints": 15480,
+        "missing": 0,
+        "passed": true
+      },
+      "contactFrames": 408,
+      "crossings": 0,
+      "layerPassed": true,
+      "insertion": {
+        "samples": 129,
+        "engaged": 101,
+        "initialDepth": 0,
+        "finalDepth": 1.4000000000000004,
+        "maxDepth": 1.4000000000000004,
+        "minClearanceMm": 8.055215121764348,
+        "violations": [],
+        "violationCount": 0,
+        "passed": true,
+        "limitations": [
+          "Open prismatic channel with two planar walls and one planar insert.",
+          "No friction, retention or physical lock; thickness is nominal."
+        ]
+      },
+      "retention": [
+        {
+          "samples": 257,
+          "expectedBlocked": false,
+          "isBlocked": false,
+          "blockedSamples": 0,
+          "firstBlocked": null,
+          "gateCrossings": 0,
+          "otherCrossings": 0,
+          "initialCrossings": 0,
+          "passed": true,
+          "limitations": [
+            "Only the prescribed straight extraction direction is tested.",
+            "Sampled zero-thickness surfaces; no force, friction, elasticity or global escape proof."
+          ]
+        },
+        {
+          "samples": 257,
+          "expectedBlocked": true,
+          "isBlocked": true,
+          "blockedSamples": 194,
+          "firstBlocked": 0.050585937500000004,
+          "gateCrossings": 194,
+          "otherCrossings": 0,
+          "initialCrossings": 0,
+          "passed": true,
+          "limitations": [
+            "Only the prescribed straight extraction direction is tested.",
+            "Sampled zero-thickness surfaces; no force, friction, elasticity or global escape proof."
+          ]
+        },
+        {
+          "samples": 257,
+          "expectedBlocked": false,
+          "isBlocked": false,
+          "blockedSamples": 0,
+          "firstBlocked": null,
+          "gateCrossings": 0,
+          "otherCrossings": 0,
+          "initialCrossings": 0,
+          "passed": true,
+          "limitations": [
+            "Only the prescribed straight extraction direction is tested.",
+            "Sampled zero-thickness surfaces; no force, friction, elasticity or global escape proof."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "short",
+      "geometry": {
+        "frames": 774,
+        "maxAreaError": 8.881784197001252e-16,
+        "maxEdgeError": 6.661338147750939e-16,
+        "maxTransitionError": 0,
+        "maxSeamError": 5.79553433516819e-16,
+        "sharedPoints": 15480,
+        "missing": 0,
+        "passed": true
+      },
+      "contactFrames": 412,
+      "crossings": 0,
+      "layerPassed": true,
+      "insertion": {
+        "samples": 129,
+        "engaged": 101,
+        "initialDepth": 0,
+        "finalDepth": 1.4000000000000004,
+        "maxDepth": 1.4000000000000004,
+        "minClearanceMm": 4.587347058524141,
+        "violations": [],
+        "violationCount": 0,
+        "passed": true,
+        "limitations": [
+          "Open prismatic channel with two planar walls and one planar insert.",
+          "No friction, retention or physical lock; thickness is nominal."
+        ]
+      },
+      "retention": [
+        {
+          "samples": 257,
+          "expectedBlocked": false,
+          "isBlocked": false,
+          "blockedSamples": 0,
+          "firstBlocked": null,
+          "gateCrossings": 0,
+          "otherCrossings": 0,
+          "initialCrossings": 0,
+          "passed": true,
+          "limitations": [
+            "Only the prescribed straight extraction direction is tested.",
+            "Sampled zero-thickness surfaces; no force, friction, elasticity or global escape proof."
+          ]
+        },
+        {
+          "samples": 257,
+          "expectedBlocked": true,
+          "isBlocked": false,
+          "blockedSamples": 0,
+          "firstBlocked": null,
+          "gateCrossings": 0,
+          "otherCrossings": 0,
+          "initialCrossings": 0,
+          "passed": false,
+          "limitations": [
+            "Only the prescribed straight extraction direction is tested.",
+            "Sampled zero-thickness surfaces; no force, friction, elasticity or global escape proof."
+          ]
+        },
+        {
+          "samples": 257,
+          "expectedBlocked": false,
+          "isBlocked": false,
+          "blockedSamples": 0,
+          "firstBlocked": null,
+          "gateCrossings": 0,
+          "otherCrossings": 0,
+          "initialCrossings": 0,
+          "passed": true,
+          "limitations": [
+            "Only the prescribed straight extraction direction is tested.",
+            "Sampled zero-thickness surfaces; no force, friction, elasticity or global escape proof."
+          ]
+        }
+      ]
+    }
+  ]
+}
