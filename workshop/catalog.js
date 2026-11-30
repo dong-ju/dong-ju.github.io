@@ -1,4 +1,4 @@
-// v0.9: validated works separate from development trials.
+// v0.10 origami-first catalog; trial works separately labeled.
 export const categories=[
   {
     "id": "origami",
@@ -7,6 +7,28 @@ export const categories=[
     "icon": "paper",
     "color": "#DCE9D9",
     "recipes": [
+      {
+        "id": "wave-screen",
+        "category": "origami",
+        "ko": "파동 — 접이식 종이 조형",
+        "en": "Wave — folded paper sculpture",
+        "level": 2,
+        "status": "trial",
+        "featured": true,
+        "goalKo": "종이 한 장의 반복 주름만으로 빛과 그림자가 생기는 자립형 조형을 연구합니다.",
+        "goalEn": "A single-sheet pleated sculpture exploring light, shadow and self-support.",
+        "quality": "unreviewed",
+        "rights": "pending",
+        "physical": "not-tested",
+        "artStatus": "model-derived",
+        "image": "assets/wave-complete.svg",
+        "player": "wave-make.html",
+        "steps": 8,
+        "materialsKo": "240×120mm 종이 한 장",
+        "materialsEn": "One 240×120 mm sheet",
+        "paperFront": "assets/wave-front.svg",
+        "paperBack": "assets/wave-back.svg"
+      },
       {
         "id": "plane",
         "category": "origami",
@@ -142,7 +164,7 @@ export const categories=[
         "en": "Moonlit Forest — paper relief",
         "level": 4,
         "status": "trial",
-        "featured": true,
+        "featured": false,
         "goalKo": "달과 나무의 실루엣을 겹쳐 깊이를 만드는 5층 종이 조형. 인테리어·선물용 독립 작품.",
         "goalEn": "Five-layer paper relief with moon and forest silhouettes, designed for display and gifting.",
         "quality": "unreviewed",
