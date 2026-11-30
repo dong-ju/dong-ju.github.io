@@ -1,3 +1,4 @@
+import {pocketRegions,pocketCommand} from "../engine/pocket-mechanism.js";
 // Traditional folding techniques. Internal fixtures only.
 const material={front:"#719DA5",back:"#F2E5C9",widthMm:150,heightMm:150,thicknessMm:.1,thicknessAssumed:true};
 const sheet={material,regions:[{tags:{},vertices:[[-1,0,0],[0,0,1],[1,0,0],[0,0,-1]]}]};
@@ -124,4 +125,15 @@ const referenceFoldCatalog=[
   }
 ];
 const referenceFoldModels=referenceFolds.map((r,i)=>({...r,steps:r.steps.map((s,j)=>({...s,ko:referenceFoldLabels[i][j][0],en:referenceFoldLabels[i][j][1]}))}));
-export {referenceFolds,verifyReferenceFold,referenceFoldCatalog,referenceFoldModels};
+// Traditional pleat and waterbomb preparation, based on published fold diagrams.
+const complexMaterial={front:"#659985",back:"#F5E6CD",widthMm:150,heightMm:150,thicknessMm:.1,thicknessAssumed:true};
+const complexStep=(kind,ko,en,actions)=>({kind,ko,en,actions});
+const precrease=(id,n,axis,d,stack,ko,en)=>[complexStep("precrease",ko,en,[{select:{},plane:{normal:n,offset:0},axis,degrees:d,reverseOrder:true,stack,tag:{[id]:true}}]),complexStep("unfold","다시 펼치기","Unfold",[{select:{[id]:true},axis,degrees:-d,reverseOrder:true}])];
+const pleat={id:"reference-pleat",sheets:[{material:complexMaterial,regions:[{tags:{},vertices:[[-1,0,-1],[-1,0,1],[1,0,1],[1,0,-1]]}]}],steps:[complexStep("valley","오른쪽 3분의 2를 왼쪽으로 접기","Fold right two thirds left",[{select:{},plane:{normal:[1,0,0],offset:-1/3},axis:[[-1/3,0,-1],[-1/3,0,1]],degrees:180,reverseOrder:true,stack:"top",tag:{folded:true}}]),complexStep("mountain","접힌 끝부분을 오른쪽으로 되접기","Fold the end back right",[{select:{folded:true},plane:{normal:[-1,0,0],offset:1},axis:[[-1,0,-1],[-1,0,1]],degrees:-180,reverseOrder:true,stack:"top",tag:{tip:true}}])]};
+const waterbomb={id:"reference-waterbomb-base",sheets:[{material:complexMaterial,regions:pocketRegions()}],steps:[...precrease("diagA",[1,0,-1],[[-1,0,-1],[1,0,1]],180,"top","첫 번째 대각선 접기","Fold first diagonal"),...precrease("diagB",[1,0,1],[[-1,0,1],[1,0,-1]],-180,"top","두 번째 대각선 접기","Fold second diagonal"),...precrease("mid",[0,0,1],[[-1,0,0],[1,0,0]],180,"bottom","가운데를 반대 방향으로 접기","Fold midline in opposite direction"),{...pocketCommand({from:0,to:1,size:1}),ko:"양쪽을 안으로 모아 삼각형 만들기",en:"Collapse the sides inward into a triangle"}]};
+const complexReferenceFolds=[pleat,waterbomb];
+function verifyComplexReference(r,c,check){const f=c.sample(r.steps.length-1,1);const near=(a,b)=>Math.hypot(...a.map((x,i)=>x-b[i]))<1e-7;if(r.id===pleat.id){check(f.length===3,"three connected layers");check(f.every(q=>q.v.every(v=>v[0]>=-1.0000001&&v[0]<=-1/3+1e-7)),"one-third footprint");check(f.find(q=>q.tags.tip).v.some(v=>near(v,[-1/3,0,1])),"free edge returns to first crease");}else{check(f.every(q=>q.v.every(v=>Math.abs(v[2])<1e-7)),"flat triangle");for(const p of [[0,0,0],[-1,1,0],[1,1,0]])check(f.some(q=>q.v.some(v=>near(v,p))),"triangle landmark");check(f.length===6,"six connected sectors");for(const i of [1,3,5])check(c.sample(i,1).every(q=>q.vertices.every(v=>near(v.p,v.uv))),"precrease unfold restores square");}}
+
+referenceFoldModels.push(...complexReferenceFolds);
+referenceFoldCatalog.push(...[{"id":"reference-pleat","category":"origami","group":"geometry","ko":"주름 접기 (Z자)","en":"Pleat fold","level":2,"status":"trial","engineOnly":true,"featured":false,"steps":2,"goalKo":"한 방향으로 접고 반대 방향으로 되접어 세 겹의 주름을 만듭니다.","goalEn":"Fold and reverse direction into three connected layers.","materialsKo":"15×15cm 양면 단색 색종이 한 장","materialsEn":"One 15 cm square sheet","quality":"geometry-tested","physical":"not-tested","rights":"traditional-technique","functionStatus":"engine-test"},{"id":"reference-waterbomb-base","category":"origami","group":"geometry","ko":"물폭탄 기본형","en":"Waterbomb base","level":2,"status":"trial","engineOnly":true,"featured":false,"steps":7,"goalKo":"대각선 두 줄과 가운데 접기 선을 만든 뒤 삼각 기본형으로 모읍니다.","goalEn":"Precrease both diagonals and one midline, then collapse to a triangle.","materialsKo":"15×15cm 양면 단색 색종이 한 장","materialsEn":"One 15 cm square sheet","quality":"geometry-tested","physical":"not-tested","rights":"traditional-technique","functionStatus":"engine-test"}]);
+export {referenceFolds,verifyReferenceFold,referenceFoldCatalog,referenceFoldModels,complexReferenceFolds,verifyComplexReference};
