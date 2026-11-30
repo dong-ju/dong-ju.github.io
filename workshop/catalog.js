@@ -1,4 +1,4 @@
-// v0.8 curated research backlog; no work is published without real verification.
+// v0.9: validated works separate from development trials.
 export const categories=[
   {
     "id": "origami",
@@ -135,6 +135,27 @@ export const categories=[
     "icon": "cut",
     "color": "#F4E3D6",
     "recipes": [
+      {
+        "id": "moonlit-forest",
+        "category": "cutting",
+        "ko": "달빛 숲 — 입체 종이 조형",
+        "en": "Moonlit Forest — paper relief",
+        "level": 4,
+        "status": "trial",
+        "featured": true,
+        "goalKo": "달과 나무의 실루엣을 겹쳐 깊이를 만드는 5층 종이 조형. 인테리어·선물용 독립 작품.",
+        "goalEn": "Five-layer paper relief with moon and forest silhouettes, designed for display and gifting.",
+        "quality": "unreviewed",
+        "rights": "pending",
+        "physical": "not-tested",
+        "artStatus": "model-derived",
+        "image": "assets/moonlit-forest.svg",
+        "player": "moonlit-make.html",
+        "print": "moonlit-print.html",
+        "steps": 28,
+        "materialsKo": "160×160mm 색지 5장(200–300g/㎡), 지름 32mm 달 색지 1개, 10mm 두께 간격재 16개, 풀, 자, 절단 도구 및 매트",
+        "materialsEn": "Five 160×160 mm cardstock sheets (200–300 gsm), one 32 mm paper moon, sixteen 10 mm thick spacers, glue, ruler, cutting tool and mat"
+      },
       {
         "id": "cutting-007",
         "category": "cutting",
