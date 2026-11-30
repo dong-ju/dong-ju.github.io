@@ -46,7 +46,7 @@ export function jointAngle(j,t){if(j.law){const {cos,side}=j.law;return t>=1?j.d
 function pose(face,a,t){
  if(!a)return face;
  if(a.translate)return {...face,vertices:face.vertices.map(v=>({uv:v.uv,p:v.p.map((x,i)=>x+a.translate[i]*t)}))};
- if(a.mechanism){const m=a.mechanism,vertices=face.vertices.map(v=>({uv:v.uv,p:m.kind==="gusset-hull"?hullPoint(v.uv,m,t):pocketPoint(v.uv,m,t)}));const n=normal(vertices.map(v=>v.p));return {...face,vertices,top:n,stackNormal:[0,0,1]}}
+ if(a.mechanism){const m=a.mechanism,vertices=face.vertices.map(v=>({uv:v.uv,p:m.kind==="gusset-hull"?hullPoint(v.uv,m,t):pocketPoint(v.uv,m,t)}));const n=normal(vertices.map(v=>v.p));return {...face,vertices,top:n,stackNormal:m.kind==="squash"?[0,1,0]:[0,0,1]}}
  const transform=(p,vector=false)=>{let v=p;for(let i=a.joints.length-1;i>=0;i--){const j=a.joints[i];v=rotate(v,vector?[0,0,0]:j.o,j.d,jointAngle(j,t)*PI/180)}return v};
  return {...face,vertices:face.vertices.map(v=>({uv:v.uv,p:transform(v.p)})),top:transform(face.top,true),stackNormal:a.rotateStackNormal?transform(a.stackReference?unit(a.stackReference):face.stackNormal,true):face.stackNormal}
 }
