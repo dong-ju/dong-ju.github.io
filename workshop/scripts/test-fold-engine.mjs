@@ -17,3 +17,13 @@ for(const [v,expected] of [[[[0,-1,-.5],[0,1,-.5],[0,1,.5],[0,-1,.5]],"interior-
 
 for(const recipe of [dartRecipe,creaseRecipe,...flatRecipes]){const c=compileRecipe(recipe),r=auditLayers(c);assert.ok(r.passed,JSON.stringify(r));const estimate=thicknessEstimate(c,r);assert.equal(estimate.assumed,true);for(let k=0;k<r.snapshots.length;k++){const s=r.snapshots[k],f=c.sample(k,1);for(const eye of [[0,1,0],[0,-1,0],[1,0,0],[-1,0,0],[.5,.5,.5]]){const sorted=orderLayerFaces(f,s,eye,(a,b)=>a.layer-b.layer);for(const e of s.edges){const [a,b]=dot(e.normal,eye)>=0?[e.from,e.to]:[e.to,e.from];assert.ok(sorted.indexOf(f[a])<sorted.indexOf(f[b]))}}}}
 const wrongStack=structuredClone(creaseRecipe);wrongStack.steps[0].actions[0].stack="bottom";assert.ok(!auditLayers(compileRecipe(wrongStack)).passed);
+
+// Compound joints: child axes follow parent motion; independent world-space hinges would tear the sheet.
+import {linkedPleatRecipe,linkedProfiles} from "../src/content/linked-pleat.js";
+const linked=compileRecipe(linkedPleatRecipe);
+assert.ok(auditRecipe(linked,Array.from({length:129},(_,i)=>i/128)).passed);
+assert.ok(auditContacts(linked).passed);
+assert.ok(auditLayers(linked).passed);
+for(const f of linked.sample(1,1))for(const v of f.vertices)assert.ok(Math.hypot(...sub(v.p,v.uv))<1e-7);
+const broken=structuredClone(linkedPleatRecipe);broken.steps[0].actions[1].joints.shift();assert.throws(()=>compileRecipe(broken),/linked hinge constraint failed/);
+const linkedModel=createRecipeModel(linkedPleatRecipe,linkedProfiles);for(let k=0;k<linkedModel.steps;k++)for(let j=0;j<=16;j++)assert.ok(!/NaN|Infinity|undefined/.test(linkedModel.scene(k,j/16,linkedModel.stepCameras[k])));
