@@ -215,4 +215,19 @@ function verifyPetalBase(r,c,check){
 
 referenceFoldModels.push(petalFold,birdBase);
 referenceFoldCatalog.push(...[{"id":"reference-petal-fold","category":"origami","group":"geometry","ko":"꽃잎 접기","en":"Petal fold","level":3,"status":"trial","engineOnly":true,"featured":false,"steps":16,"goalKo":"사각 기본형에서 한 겹의 끝을 들어 올리며 좌우 면을 안으로 접습니다.","goalEn":"Petal fold one side.","materialsKo":"15×15cm 양면 단색 색종이 한 장","materialsEn":"One 15 cm square sheet","quality":"geometry-tested","physical":"not-tested","rights":"traditional-technique","functionStatus":"engine-test"},{"id":"reference-bird-base","category":"origami","group":"geometry","ko":"새 기본형","en":"Bird base","level":3,"status":"trial","engineOnly":true,"featured":false,"steps":21,"goalKo":"사각 기본형의 양쪽 끝을 각각 꽃잎 접기하여 길고 좁은 기본형을 만듭니다.","goalEn":"Petal fold both sides.","materialsKo":"15×15cm 양면 단색 색종이 한 장","materialsEn":"One 15 cm square sheet","quality":"geometry-tested","physical":"not-tested","rights":"traditional-technique","functionStatus":"engine-test"}]);
-export {referenceFolds,verifyReferenceFold,referenceFoldCatalog,referenceFoldModels,complexReferenceFolds,verifyComplexReference,reverseReferenceFolds,verifyReverseReference,squareBase,verifySquareBase,squashFold,verifySquashFold,petalFold,birdBase,verifyPetalBase};
+
+const craneK=(2-Math.SQRT2)*Math.SQRT1_2,craneD=Math.SQRT2,craneSlope=Math.tan(Math.atan(craneK/(craneD-craneK))/2);
+function craneNarrow(back,sign){
+ const guide=(back?"back":"front")+(sign===1?"-right":"-left"),x=craneSlope*craneD/(1+craneSlope);
+ return {kind:"crane-narrow",ko:(back?"뒷면 ":"앞면 ")+(sign===1?"오른쪽":"왼쪽")+" 아래 변을 중심선에 맞추기",en:"Narrow the "+(back?"back":"front")+" "+(sign===1?"right":"left")+" edge",actions:[{select:{guide},plane:{normal:[sign,craneSlope,0],offset:craneSlope*craneD},axis:[[0,craneD,0],[sign*x,x,0]],degrees:sign*(back?-180:180),stack:back?"bottom":"top",reverseOrder:true,tag:{craneNarrowed:true}}]};
+}
+const cranePreparation={...birdBase,id:"reference-crane-preparation",steps:[...birdBase.steps,...[false,true].flatMap(back=>[1,-1].map(sign=>craneNarrow(back,sign)))]};
+function verifyCranePreparation(r,c,check){
+ const last=c.sample(r.steps.length-1,1),near=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i]))<1e-7;
+ for(const guide of ["front-right","front-left","back-right","back-left"]){const g=last.filter(q=>q.tags.guide===guide),m=g.filter(q=>q.tags.craneNarrowed);check(m.length>0,guide+" folded");check(g.every(q=>q.v.every(v=>Math.abs(v[0])<=craneSlope*(craneD-v[1])+1e-7)),guide+" narrow outline");check(m.some(q=>q.v.some(v=>near(v,[0,craneD-Math.hypot(craneK,craneD-craneK),0]))),guide+" old edge meets center");}
+ for(const uv of [[1,0,1],[-1,0,-1]])check(last.flatMap(q=>q.vertices).filter(v=>near(v.uv,uv)).every(v=>near(v.p,[0,craneD,0])),"lower tips remain separate in material space");
+}
+
+referenceFoldModels.push(cranePreparation);
+referenceFoldCatalog.push({"id":"reference-crane-preparation","category":"origami","group":"geometry","ko":"종이학 준비 — 목·꼬리 좁히기","en":"Crane preparation — narrow the legs","level":3,"status":"trial","engineOnly":true,"featured":false,"steps":25,"goalKo":"새 기본형에서 앞뒤 네 변을 중심선에 맞춰 목과 꼬리를 좁힙니다. 완성된 종이학은 아직 아닙니다.","goalEn":"Narrow the four lower edges after the bird base. Not a finished crane.","materialsKo":"15×15cm 양면 단색 색종이 한 장","materialsEn":"One 15 cm square sheet","quality":"geometry-tested","physical":"not-tested","rights":"traditional-technique","functionStatus":"engine-test"});
+export {referenceFolds,verifyReferenceFold,referenceFoldCatalog,referenceFoldModels,complexReferenceFolds,verifyComplexReference,reverseReferenceFolds,verifyReverseReference,squareBase,verifySquareBase,squashFold,verifySquashFold,petalFold,birdBase,verifyPetalBase,cranePreparation,verifyCranePreparation};
