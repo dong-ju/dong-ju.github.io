@@ -1,3 +1,4 @@
+import {reverseRecipes,reverseProfiles,reverseVisual} from "./content/reverse-recipes.js";
 import {linkedPleatRecipe,linkedProfiles} from "./content/linked-pleat.js";
 import {flatRecipes} from "./content/fold-recipes.js";
 import {createRecipeModel} from "./engine/recipe-model.js";
@@ -8,6 +9,7 @@ import * as plane from "./plane-engine.js";
 import * as moon from "./moon-engine.js";
 const basicModel=d=>({steps:d.ops.length,camera:d.view,scene:(i,u,o)=>basic.scene(d,i,u,o),labels:d.ops.map(x=>[x.ko,x.en])});
 export const models={
+...Object.fromEntries(reverseRecipes.map(r=>[r.id,createRecipeModel(r,reverseProfiles(r),reverseVisual(r))])),
 "linked-pleat-test":createRecipeModel(linkedPleatRecipe,linkedProfiles),
 ...Object.fromEntries(basic.designs.map(d=>[d.id,basicModel(d)])),
 ...Object.fromEntries(flatRecipes.map(r=>[r.id,createRecipeModel(r)])),
