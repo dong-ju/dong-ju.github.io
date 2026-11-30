@@ -48,3 +48,8 @@ assert.ok(pleatTrajectory.converged);assert.ok(pleatTrajectory.maxProbeError<=1e
 for(let i=0;i<=256;i++){const u=i/256,faces=linked.sample(0,u),f=faces.find(f=>f.tags.panel===2),v=f.vertices.find(v=>Math.abs(v.uv[0]-2)<1e-8&&Math.abs(v.uv[2])<1e-8);assert.ok(Math.hypot(...sub(v.p,targetAtPhase(pleatPath.targets[0],u)))<=1e-4);const rev=linked.sample(1,1-u);for(const a of faces){const b=rev.find(f=>f.tags.panel===a.tags.panel);for(let j=0;j<a.v.length;j++)assert.ok(Math.hypot(...sub(a.v[j],b.v[j]))<1e-7)}}
 const unreachablePath=cloneSpec(pleatPath);unreachablePath.targets[0].target=[4,0,0];assert.ok(!solveHingeTrajectory(unreachablePath,{minSegments:8,maxSegments:16}).converged);
 const malformedCurve=cloneSpec(linkedPleatRecipe);malformedCurve.steps[0].actions[0].joints[0].curve[0][1]=4;assert.throws(()=>compileRecipe(malformedCurve),/invalid joint trajectory/);
+
+import {auditReverseBranch,reverseFoldCommand} from "../src/engine/reverse-fold.js";
+import {reverseRecipes,makeReverseRecipe,reverseProfiles,reverseVisual} from "../src/content/reverse-recipes.js";
+for(const recipe of [...reverseRecipes,makeReverseRecipe(.5),makeReverseRecipe(-.5)]){const c=compileRecipe(recipe),mode=recipe.steps[2].mode;assert.ok(auditRecipe(c,Array.from({length:257},(_,i)=>i/256)).passed);assert.ok(auditContacts(c).passed);assert.ok(auditLayers(c).passed);assert.ok(auditReverseBranch(c,2,{mode}).passed);assert.ok(!auditReverseBranch(c,2,{mode:mode==="inside"?"outside":"inside"}).passed);const m=createRecipeModel(recipe,reverseProfiles(recipe),reverseVisual(recipe));for(let k=0;k<m.steps;k++)for(let j=0;j<=16;j++)assert.ok(!/NaN|Infinity|undefined/.test(m.scene(k,j/16,m.stepCameras[k])))}
+assert.throws(()=>reverseFoldCommand({creaseSlope:0}));
