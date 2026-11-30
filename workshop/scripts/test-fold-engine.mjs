@@ -123,3 +123,6 @@ for(const r of referenceFolds){const c=compileRecipe(r);assert.ok(auditRecipe(c)
 
 const {complexReferenceFolds,verifyComplexReference}=await import("../src/content/reference-folds.js");
 for(const r of complexReferenceFolds){const c=compileRecipe(r);assert.ok(auditRecipe(c).passed,r.id);assert.ok(auditContacts(c).passed,r.id);assert.ok(auditLayers(c).passed,r.id);verifyComplexReference(r,c,(ok,msg)=>assert.ok(ok,r.id+" "+msg));}
+
+const {reverseReferenceFolds,verifyReverseReference}=await import("../src/content/reference-folds.js");
+for(const r of reverseReferenceFolds){const c=compileRecipe(r);assert.ok(auditRecipe(c).passed,r.id);assert.ok(auditContacts(c).passed,r.id);assert.ok(auditLayers(c).passed,r.id);verifyReverseReference(r,c,(ok,msg)=>assert.ok(ok,r.id+" "+msg));}
