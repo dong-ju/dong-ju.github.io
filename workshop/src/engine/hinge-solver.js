@@ -32,3 +32,35 @@ export function solveHingeTargets(spec,{tolerance=1e-9,maxIterations=160}={}){
  const error=maxError(x);return {converged:error<=tolerance,angles:x,maxError:error,iterations,weightedSquaredError:cost,method:"bounded-damped-least-squares"};
 }
 export function resolveHingeTargets(spec,options){const result=solveHingeTargets(spec,options);if(!result.converged)throw Error("hinge target not reached: "+JSON.stringify(result));return result}
+
+// Offline trajectory authoring: continuation uses the preceding solution as a seed.
+// Curves are verified at interpolation probes; this is not an all-time proof.
+export function targetAtPhase(t,u){
+ const q=t.progress==="ease-in"?u*u:t.progress==="smooth"?u*u*(3-2*u):u;
+ return t.start.map((v,i)=>v+(t.target[i]-v)*q)
+}
+export function solveHingeTrajectory(spec,{tolerance=1e-4,nodeTolerance=1e-9,minSegments=32,maxSegments=512,maxJointStep=15}={}){
+ const {variables,targets}=spec;
+ if(!Array.isArray(targets)||targets.some(t=>!finite3(t.start)||!["linear","ease-in","smooth",undefined].includes(t.progress))||!Array.isArray(variables)||variables.some(v=>!Number.isFinite(v.seed)||v.min>0||v.max<0||v.initial!==0)||!Number.isInteger(minSegments)||!Number.isInteger(maxSegments)||minSegments<2||maxSegments<minSegments||maxSegments>1024||!Number.isFinite(tolerance)||tolerance<=0||!Number.isFinite(nodeTolerance)||nodeTolerance<=0||nodeTolerance>tolerance||!Number.isFinite(maxJointStep)||maxJointStep<=0)throw Error("invalid trajectory specification");
+ const at=(u,seed)=>({variables:variables.map((v,i)=>({...v,initial:clamp(seed[i],v.min,v.max)})),targets:targets.map(t=>({...t,target:targetAtPhase(t,u)}))});
+ const zeros=variables.map(()=>0),start=solveHingeTargets(at(0,zeros),{tolerance:nodeTolerance});
+ if(!start.converged||start.angles.some(a=>Math.abs(a)>1e-8))return {converged:false,reason:"start pose mismatch"};
+ const errorAt=(u,angles)=>Math.max(...targets.map(t=>Math.hypot(...sub(chainPoint(t.point,t.joints,angles),targetAtPhase(t,u)))));
+ let last=null;
+ for(let n=minSegments;;n=Math.min(n*2,maxSegments)){
+  const nodes=[{u:0,angles:zeros}],failures=[];let iterations=0,peakStep=0;
+  for(let i=1;i<=n;i++){
+   const prev=nodes[i-1].angles,prev2=i>1?nodes[i-2].angles:zeros,seed=i===1?variables.map(v=>v.seed/n):prev.map((v,j)=>v+v-prev2[j]);
+   const res=solveHingeTargets(at(i/n,seed),{tolerance:nodeTolerance});iterations+=res.iterations;
+   if(!res.converged){failures.push({u:i/n,maxError:res.maxError});break}
+   peakStep=Math.max(peakStep,...res.angles.map((v,j)=>Math.abs(v-prev[j])));nodes.push({u:i/n,angles:res.angles})
+  }
+  let maxProbeError=0,probes=0;
+  if(!failures.length)for(let i=0;i<n;i++)for(const t of [.25,.5,.75]){const a=nodes[i],b=nodes[i+1],u=(i+t)/n,angles=a.angles.map((v,j)=>v+(b.angles[j]-v)*t);maxProbeError=Math.max(maxProbeError,errorAt(u,angles));probes++}
+  const converged=!failures.length&&maxProbeError<=tolerance&&peakStep<=maxJointStep;
+  last={converged,segments:n,probes,maxProbeError,peakStep,iterations,failures,nodes,method:"sampled-continuation-with-interpolation-check"};
+  if(converged||n===maxSegments)return last;
+ }
+}
+export function resolveHingeTrajectory(spec,options){const r=solveHingeTrajectory(spec,options);if(!r.converged)throw Error("hinge trajectory not reached: "+JSON.stringify({segments:r.segments,reason:r.reason,failures:r.failures,maxProbeError:r.maxProbeError,peakStep:r.peakStep}));return r}
+export function trajectoryCurve(r,index,{reverse=false}={}){if(!r.converged||!Number.isInteger(index)||index<0||index>=r.nodes[0].angles.length)throw Error("invalid trajectory curve");const end=r.nodes.at(-1).angles[index];return reverse?[...r.nodes].reverse().map(n=>[1-n.u,n.angles[index]-end]):r.nodes.map(n=>[n.u,n.angles[index]])}
