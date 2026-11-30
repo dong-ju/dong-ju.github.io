@@ -1,0 +1,44 @@
+{
+  "sources": [
+    "https://www.youtube.com/watch?v=S-h8-JcBMsk",
+    "https://www.youtube.com/watch?v=uj7lamsnDZ0",
+    "https://www.yes24.com/product/goods/145754934"
+  ],
+  "limitations": "Original fold frames unavailable; independent prototype based on observed appearance, not reproduction. No physical motion or browser verification. Sampled zero-thickness contacts only.",
+  "reports": [
+    {
+      "id": "dragon-minicar-study",
+      "geometry": {
+        "frames": 35,
+        "maxAreaError": 4.440892098500626e-16,
+        "maxEdgeError": 4.440892098500626e-16,
+        "maxTransitionError": 0,
+        "maxSeamError": 3.3306690738754696e-16,
+        "sharedPoints": 800,
+        "missing": 0,
+        "passed": true
+      },
+      "contactFrames": 239,
+      "crossings": 0,
+      "layerPassed": true,
+      "svgFrames": 85
+    },
+    {
+      "id": "dragon-transform-study",
+      "geometry": {
+        "frames": 56,
+        "maxAreaError": 4.440892098500626e-16,
+        "maxEdgeError": 4.440892098500626e-16,
+        "maxTransitionError": 0,
+        "maxSeamError": 3.3306690738754696e-16,
+        "sharedPoints": 2000,
+        "missing": 0,
+        "passed": true
+      },
+      "contactFrames": 308,
+      "crossings": 0,
+      "layerPassed": true,
+      "svgFrames": 136
+    }
+  ]
+}
