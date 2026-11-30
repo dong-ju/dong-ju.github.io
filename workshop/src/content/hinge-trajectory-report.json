@@ -1,0 +1,372 @@
+{
+  "version": "0.27",
+  "trajectory": {
+    "converged": true,
+    "segments": 32,
+    "probes": 96,
+    "maxProbeError": 0.00007805856508524839,
+    "peakStep": 4.11387110516786,
+    "iterations": 142,
+    "failures": [],
+    "nodes": [
+      {
+        "u": 0,
+        "angles": [
+          0,
+          0
+        ]
+      },
+      {
+        "u": 0.03125,
+        "angles": [
+          1.790566174894059,
+          -3.5811323497093044
+        ]
+      },
+      {
+        "u": 0.0625,
+        "angles": [
+          3.581569254876069,
+          -7.163138509852076
+        ]
+      },
+      {
+        "u": 0.09375,
+        "angles": [
+          5.3734483656144905,
+          -10.746896731249391
+        ]
+      },
+      {
+        "u": 0.125,
+        "angles": [
+          7.166643284115903,
+          -14.33328656894489
+        ]
+      },
+      {
+        "u": 0.15625,
+        "angles": [
+          8.961597542731749,
+          -17.923195085754003
+        ]
+      },
+      {
+        "u": 0.1875,
+        "angles": [
+          10.758757973433404,
+          -21.51751594699358
+        ]
+      },
+      {
+        "u": 0.21875,
+        "angles": [
+          12.558576642096483,
+          -25.117153284252474
+        ]
+      },
+      {
+        "u": 0.25,
+        "angles": [
+          14.361511561772668,
+          -28.72302312357526
+        ]
+      },
+      {
+        "u": 0.28125,
+        "angles": [
+          16.16802781372091,
+          -32.33605562745783
+        ]
+      },
+      {
+        "u": 0.3125,
+        "angles": [
+          17.97859862847116,
+          -35.95719725953667
+        ]
+      },
+      {
+        "u": 0.34375,
+        "angles": [
+          19.793706849625842,
+          -39.58741370110737
+        ]
+      },
+      {
+        "u": 0.375,
+        "angles": [
+          21.613845727834022,
+          -43.22769145703358
+        ]
+      },
+      {
+        "u": 0.40625,
+        "angles": [
+          23.43952059774376,
+          -46.87904119651969
+        ]
+      },
+      {
+        "u": 0.4375,
+        "angles": [
+          25.27125017698379,
+          -50.54250035476771
+        ]
+      },
+      {
+        "u": 0.46875,
+        "angles": [
+          27.109568068232097,
+          -54.21913613709943
+        ]
+      },
+      {
+        "u": 0.5,
+        "angles": [
+          28.95502436759252,
+          -57.910048735700926
+        ]
+      },
+      {
+        "u": 0.53125,
+        "angles": [
+          30.80818739439552,
+          -61.616374789219186
+        ]
+      },
+      {
+        "u": 0.5625,
+        "angles": [
+          32.669645559127375,
+          -65.33929111861755
+        ]
+      },
+      {
+        "u": 0.59375,
+        "angles": [
+          34.54000938825953,
+          -69.08001877683277
+        ]
+      },
+      {
+        "u": 0.625,
+        "angles": [
+          36.41991372726479,
+          -72.83982745480631
+        ]
+      },
+      {
+        "u": 0.65625,
+        "angles": [
+          38.31002014610264,
+          -76.62004029245423
+        ]
+      },
+      {
+        "u": 0.6875,
+        "angles": [
+          40.211019575007164,
+          -80.42203915024277
+        ]
+      },
+      {
+        "u": 0.71875,
+        "angles": [
+          42.123635202620264,
+          -84.24727040545439
+        ]
+      },
+      {
+        "u": 0.75,
+        "angles": [
+          44.0486256735143,
+          -88.09725134723297
+        ]
+      },
+      {
+        "u": 0.78125,
+        "angles": [
+          45.986788628105906,
+          -91.97357725641133
+        ]
+      },
+      {
+        "u": 0.8125,
+        "angles": [
+          47.93896463508884,
+          -95.87792927037701
+        ]
+      },
+      {
+        "u": 0.84375,
+        "angles": [
+          49.906041575067114,
+          -99.81208315033825
+        ]
+      },
+      {
+        "u": 0.875,
+        "angles": [
+          51.8889595443811,
+          -103.77791908897673
+        ]
+      },
+      {
+        "u": 0.90625,
+        "angles": [
+          53.88871636060928,
+          -107.77743272145099
+        ]
+      },
+      {
+        "u": 0.9375,
+        "angles": [
+          55.90637376642467,
+          -111.81274753310983
+        ]
+      },
+      {
+        "u": 0.96875,
+        "angles": [
+          57.943064447075926,
+          -115.8861288944554
+        ]
+      },
+      {
+        "u": 1,
+        "angles": [
+          59.99999999962648,
+          -119.99999999962326
+        ]
+      }
+    ],
+    "method": "sampled-continuation-with-interpolation-check"
+  },
+  "actualProbeCount": 257,
+  "maxError": 0.00007805856508524839,
+  "reverseError": 8.326672684688674e-16,
+  "invalidRejected": true,
+  "unreachablePathRejected": true,
+  "reports": [
+    {
+      "id": "parallel-dart",
+      "geometry": {
+        "frames": 63,
+        "maxAreaError": 4.440892098500626e-16,
+        "maxEdgeError": 6.661338147750939e-16,
+        "maxTransitionError": 0,
+        "maxSeamError": 8.881784197001252e-16,
+        "sharedPoints": 6068,
+        "missing": 0,
+        "passed": true
+      },
+      "contact": {
+        "frames": 545,
+        "pairs": 11369,
+        "crossings": 0
+      },
+      "layers": {
+        "pairs": 125,
+        "passed": true
+      },
+      "renderFrames": 153
+    },
+    {
+      "id": "engine-crease-test",
+      "geometry": {
+        "frames": 14,
+        "maxAreaError": 4.440892098500626e-16,
+        "maxEdgeError": 1.3322676295501878e-15,
+        "maxTransitionError": 0,
+        "maxSeamError": 1.2560739669470201e-15,
+        "sharedPoints": 104,
+        "missing": 0,
+        "passed": true
+      },
+      "contact": {
+        "frames": 146,
+        "pairs": 145,
+        "crossings": 0
+      },
+      "layers": {
+        "pairs": 1,
+        "passed": true
+      },
+      "renderFrames": 34
+    },
+    {
+      "id": "tulip-basic",
+      "geometry": {
+        "frames": 21,
+        "maxAreaError": 0,
+        "maxEdgeError": 2.220446049250313e-16,
+        "maxTransitionError": 0,
+        "maxSeamError": 2.6703474716024767e-16,
+        "sharedPoints": 768,
+        "missing": 0,
+        "passed": true
+      },
+      "contact": {
+        "frames": 219,
+        "pairs": 1591,
+        "crossings": 0
+      },
+      "layers": {
+        "pairs": 18,
+        "passed": true
+      },
+      "renderFrames": 51
+    },
+    {
+      "id": "envelope-pocket",
+      "geometry": {
+        "frames": 28,
+        "maxAreaError": 0,
+        "maxEdgeError": 2.220446049250313e-16,
+        "maxTransitionError": 0,
+        "maxSeamError": 2.7755575615628914e-16,
+        "sharedPoints": 1440,
+        "missing": 0,
+        "passed": true
+      },
+      "contact": {
+        "frames": 292,
+        "pairs": 3979,
+        "crossings": 0
+      },
+      "layers": {
+        "pairs": 38,
+        "passed": true
+      },
+      "renderFrames": 68
+    },
+    {
+      "id": "linked-pleat-test",
+      "geometry": {
+        "frames": 258,
+        "maxAreaError": 4.440892098500626e-16,
+        "maxEdgeError": 4.440892098500626e-16,
+        "maxTransitionError": 0,
+        "maxSeamError": 2.220446049250313e-16,
+        "sharedPoints": 4128,
+        "missing": 0,
+        "passed": true
+      },
+      "contact": {
+        "frames": 146,
+        "pairs": 438,
+        "crossings": 0
+      },
+      "layers": {
+        "pairs": 0,
+        "passed": true
+      },
+      "renderFrames": 34
+    }
+  ],
+  "limitations": [
+    "Sampled continuation and interpolated angles, not continuous physical constraint proof.",
+    "Explicit serial chains and point paths; no general closed loop, thickness, elasticity or collision response."
+  ]
+}
