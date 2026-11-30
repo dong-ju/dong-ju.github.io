@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import {auditLayers,thicknessEstimate,orderLayerFaces} from "../src/engine/layer-audit.js";
+import {dot} from "../src/engine/rigid-fold.js";
 import {classifyFaces,auditContacts} from "../src/engine/contact-audit.js";
 import {sub,cross,unit} from "../src/engine/rigid-fold.js";
 import {compileRecipe,auditRecipe} from "../src/engine/rigid-fold.js";
@@ -12,3 +14,6 @@ assert.ok(!auditContacts(compileRecipe(collisionFixture)).passed,"Must reject de
 const face=v=>({v,normal:unit(cross(sub(v[1],v[0]),sub(v[2],v[0])))});
 const horizontal=face([[-1,0,-1],[-1,0,1],[1,0,1],[1,0,-1]]);
 for(const [v,expected] of [[[[0,-1,-.5],[0,1,-.5],[0,1,.5],[0,-1,.5]],"interior-crossing"],[[[0,0,-.5],[0,1,-.5],[0,1,.5],[0,0,.5]],"boundary-contact"],[[[-.5,0,-.5],[-.5,0,.5],[.5,0,.5],[.5,0,-.5]],"coplanar-overlap"],[[[0,2,-.5],[0,3,-.5],[0,3,.5],[0,2,.5]],"separate"],[[[1,0,-1],[1,0,1],[2,0,1],[2,0,-1]],"boundary-contact"]]){const b=face(v);assert.equal(classifyFaces(horizontal,b),expected);assert.equal(classifyFaces(b,horizontal),expected)}
+
+for(const recipe of [dartRecipe,creaseRecipe,...flatRecipes]){const c=compileRecipe(recipe),r=auditLayers(c);assert.ok(r.passed,JSON.stringify(r));const estimate=thicknessEstimate(c,r);assert.equal(estimate.assumed,true);for(let k=0;k<r.snapshots.length;k++){const s=r.snapshots[k],f=c.sample(k,1);for(const eye of [[0,1,0],[0,-1,0],[1,0,0],[-1,0,0],[.5,.5,.5]]){const sorted=orderLayerFaces(f,s,eye,(a,b)=>a.layer-b.layer);for(const e of s.edges){const [a,b]=dot(e.normal,eye)>=0?[e.from,e.to]:[e.to,e.from];assert.ok(sorted.indexOf(f[a])<sorted.indexOf(f[b]))}}}}
+const wrongStack=structuredClone(creaseRecipe);wrongStack.steps[0].actions[0].stack="bottom";assert.ok(!auditLayers(compileRecipe(wrongStack)).passed);
