@@ -1,4 +1,4 @@
-// v0.25: linked hinge engine test stays in research lab.
+// Research models remain excluded from finished craft counts.
 export const categories=[
   {
     "id": "origami",
@@ -279,6 +279,46 @@ export const categories=[
         "goalEn": "A common-engine test of two linked hinges; not a finished craft.",
         "materialsKo": "180×60mm 종이 한 장",
         "materialsEn": "One 180×60 mm sheet",
+        "quality": "unreviewed",
+        "physical": "not-tested",
+        "rights": "pending",
+        "functionStatus": "engine-test"
+      },
+      {
+        "id": "inside-reverse-test",
+        "category": "origami",
+        "group": "geometry",
+        "ko": "안쪽 역접기 엔진 실험",
+        "en": "Inside reverse fold experiment",
+        "level": 2,
+        "status": "trial",
+        "engineOnly": true,
+        "featured": false,
+        "steps": 3,
+        "goalKo": "한 장의 종이에서 접기 축을 연동해 끝부분의 겹침 위치를 바꾸는 엔진 시험. 완성 작품이 아닙니다.",
+        "goalEn": "Rigid-sheet reverse fold research, not a finished craft.",
+        "materialsKo": "직사각형 종이 한 장",
+        "materialsEn": "One rectangular sheet",
+        "quality": "unreviewed",
+        "physical": "not-tested",
+        "rights": "pending",
+        "functionStatus": "engine-test"
+      },
+      {
+        "id": "outside-reverse-test",
+        "category": "origami",
+        "group": "geometry",
+        "ko": "바깥쪽 역접기 엔진 실험",
+        "en": "Outside reverse fold experiment",
+        "level": 2,
+        "status": "trial",
+        "engineOnly": true,
+        "featured": false,
+        "steps": 3,
+        "goalKo": "한 장의 종이에서 접기 축을 연동해 끝부분의 겹침 위치를 바꾸는 엔진 시험. 완성 작품이 아닙니다.",
+        "goalEn": "Rigid-sheet reverse fold research, not a finished craft.",
+        "materialsKo": "직사각형 종이 한 장",
+        "materialsEn": "One rectangular sheet",
         "quality": "unreviewed",
         "physical": "not-tested",
         "rights": "pending",
