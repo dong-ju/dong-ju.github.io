@@ -1,4 +1,4 @@
-// Curated catalog v0.7. Stable recipe IDs; excluded practice items are not published.
+// v0.8 curated research backlog; no work is published without real verification.
 export const categories=[
   {
     "id": "origami",
@@ -15,67 +15,65 @@ export const categories=[
         "level": 1,
         "status": "trial",
         "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
-        "id": "origami-003",
-        "category": "origami",
-        "ko": "종이 모자",
-        "en": "Paper hat",
-        "level": 2,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
+        "physical": "not-tested",
+        "quality": "unreviewed",
+        "artStatus": "model-derived"
       },
       {
         "id": "origami-005",
         "category": "origami",
-        "ko": "돛단배",
-        "en": "Sailboat",
-        "level": 3,
-        "status": "planned",
+        "ko": "바람을 담은 돛단배",
+        "en": "Wind sailboat",
+        "level": 2,
+        "status": "research",
         "rights": "pending",
-        "physical": "not-tested"
+        "physical": "not-tested",
+        "goalKo": "단색 종이만으로 선체와 돛의 구조가 읽히는 입체 모형",
+        "goalEn": "A sculptural hull and sails readable in plain paper",
+        "quality": "unreviewed",
+        "artStatus": "draft"
       },
       {
         "id": "origami-007",
         "category": "origami",
-        "ko": "전통 상자",
-        "en": "Traditional box",
-        "level": 4,
-        "status": "planned",
+        "ko": "기하학적 수납 상자",
+        "en": "Geometric keepsake box",
+        "level": 3,
+        "status": "research",
         "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
-        "id": "origami-008",
-        "category": "origami",
-        "ko": "뛰는 개구리",
-        "en": "Jumping frog",
-        "level": 4,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
+        "physical": "not-tested",
+        "goalKo": "뚜껑과 내부 공간을 갖춘 정교한 종이 수납함",
+        "goalEn": "A precise folded box with a lid and interior",
+        "quality": "unreviewed",
+        "artStatus": "draft"
       },
       {
         "id": "origami-009",
         "category": "origami",
-        "ko": "전통 학",
-        "en": "Traditional crane",
-        "level": 5,
-        "status": "planned",
+        "ko": "날개를 펼친 학",
+        "en": "Crane with outstretched wings",
+        "level": 4,
+        "status": "research",
         "rights": "pending",
-        "physical": "not-tested"
+        "physical": "not-tested",
+        "goalKo": "목·몸통·날개의 비례가 살아 있는 전시용 입체 작품",
+        "goalEn": "A display sculpture with balanced neck, body and wings",
+        "quality": "unreviewed",
+        "artStatus": "draft"
       },
       {
         "id": "origami-010",
         "category": "origami",
-        "ko": "전통 백합",
-        "en": "Traditional lily",
-        "level": 5,
-        "status": "planned",
+        "ko": "백합 꽃다발",
+        "en": "Folded lily bouquet",
+        "level": 4,
+        "status": "research",
         "rights": "pending",
-        "physical": "not-tested"
+        "physical": "not-tested",
+        "goalKo": "꽃잎 곡면과 줄기가 어우러진 선물용 꽃다발",
+        "goalEn": "A gift bouquet with shaped petals and stems",
+        "quality": "unreviewed",
+        "artStatus": "draft"
       }
     ]
   },
@@ -87,64 +85,46 @@ export const categories=[
     "color": "#DDE9EF",
     "recipes": [
       {
-        "id": "papercraft-005",
-        "category": "papercraft",
-        "ko": "작은 집",
-        "en": "Little house",
-        "level": 3,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
-        "id": "papercraft-006",
-        "category": "papercraft",
-        "ko": "버스",
-        "en": "Bus",
-        "level": 3,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
-        "id": "papercraft-007",
-        "category": "papercraft",
-        "ko": "기차",
-        "en": "Train",
-        "level": 4,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
         "id": "papercraft-008",
         "category": "papercraft",
-        "ko": "등대",
-        "en": "Lighthouse",
-        "level": 4,
-        "status": "planned",
+        "ko": "해안의 등대",
+        "en": "Coastal lighthouse",
+        "level": 3,
+        "status": "research",
         "rights": "pending",
-        "physical": "not-tested"
+        "physical": "not-tested",
+        "goalKo": "창과 난간, 등대 몸체의 입체 전개 구조",
+        "goalEn": "A paper tower with windows and gallery details",
+        "quality": "unreviewed",
+        "artStatus": "draft"
       },
       {
         "id": "papercraft-009",
         "category": "papercraft",
-        "ko": "우주기지",
-        "en": "Space station",
+        "ko": "궤도 관측 기지",
+        "en": "Orbital observatory",
         "level": 5,
-        "status": "planned",
+        "status": "research",
         "rights": "pending",
-        "physical": "not-tested"
+        "physical": "not-tested",
+        "goalKo": "모듈 연결과 태양전지 날개를 갖춘 우주 모형",
+        "goalEn": "Modular space model with solar wings",
+        "quality": "unreviewed",
+        "artStatus": "draft"
       },
       {
         "id": "papercraft-010",
         "category": "papercraft",
-        "ko": "공룡 모형",
-        "en": "Dinosaur model",
-        "level": 5,
-        "status": "planned",
+        "ko": "초식 공룡 입체 조형",
+        "en": "Sculptural herbivore dinosaur",
+        "level": 4,
+        "status": "research",
         "rights": "pending",
-        "physical": "not-tested"
+        "physical": "not-tested",
+        "goalKo": "다리·꼬리·목의 입체 구조와 균형",
+        "goalEn": "Balanced volume in legs, tail and neck",
+        "quality": "unreviewed",
+        "artStatus": "draft"
       }
     ]
   },
@@ -156,64 +136,46 @@ export const categories=[
     "color": "#F4E3D6",
     "recipes": [
       {
-        "id": "cutting-005",
-        "category": "cutting",
-        "ko": "4방향 눈꽃",
-        "en": "Fourfold snowflake",
-        "level": 3,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
-        "id": "cutting-006",
-        "category": "cutting",
-        "ko": "인형 연결 띠",
-        "en": "Paper doll chain",
-        "level": 3,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
         "id": "cutting-007",
         "category": "cutting",
-        "ko": "6방향 눈꽃",
-        "en": "Sixfold snowflake",
-        "level": 4,
-        "status": "planned",
+        "ko": "육각 눈꽃 모빌",
+        "en": "Hexagonal snowflake mobile",
+        "level": 2,
+        "status": "research",
         "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
-        "id": "cutting-008",
-        "category": "cutting",
-        "ko": "꽃무늬 띠",
-        "en": "Flower garland",
-        "level": 4,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
+        "physical": "not-tested",
+        "goalKo": "회전 대칭의 섬세한 절단과 공간 장식",
+        "goalEn": "Fine rotational symmetry in a hanging ornament",
+        "quality": "unreviewed",
+        "artStatus": "draft"
       },
       {
         "id": "cutting-009",
         "category": "cutting",
-        "ko": "겹친 숲 실루엣",
-        "en": "Layered forest silhouette",
-        "level": 5,
-        "status": "planned",
+        "ko": "겹겹이 깊어지는 숲",
+        "en": "Layered forest shadow box",
+        "level": 4,
+        "status": "research",
         "rights": "pending",
-        "physical": "not-tested"
+        "physical": "not-tested",
+        "goalKo": "여러 겹 종이 실루엣으로 깊이와 빛을 설계",
+        "goalEn": "Layered silhouettes with light and depth",
+        "quality": "unreviewed",
+        "artStatus": "draft"
       },
       {
         "id": "cutting-010",
         "category": "cutting",
-        "ko": "대칭 창 장식",
-        "en": "Symmetric window decoration",
-        "level": 5,
-        "status": "planned",
+        "ko": "기하학 창살 장식",
+        "en": "Geometric lattice window",
+        "level": 4,
+        "status": "research",
         "rights": "pending",
-        "physical": "not-tested"
+        "physical": "not-tested",
+        "goalKo": "반복·대칭과 음각 공간을 활용한 장식 패널",
+        "goalEn": "Decorative negative space and repeating symmetry",
+        "quality": "unreviewed",
+        "artStatus": "draft"
       }
     ]
   },
@@ -225,94 +187,46 @@ export const categories=[
     "color": "#EEDDE7",
     "recipes": [
       {
-        "id": "paperdecor-002",
-        "category": "paperdecor",
-        "ko": "모자이크 카드",
-        "en": "Mosaic card",
-        "level": 1,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
-        "id": "paperdecor-003",
-        "category": "paperdecor",
-        "ko": "종이 부채",
-        "en": "Paper fan",
-        "level": 2,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
-        "id": "paperdecor-004",
-        "category": "paperdecor",
-        "ko": "말아서 만드는 꽃",
-        "en": "Rolled flower",
-        "level": 2,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
-        "id": "paperdecor-005",
-        "category": "paperdecor",
-        "ko": "종이 엮기 매트",
-        "en": "Woven paper mat",
-        "level": 3,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
         "id": "paperdecor-006",
         "category": "paperdecor",
-        "ko": "입체 꽃 카드",
-        "en": "3D flower card",
+        "ko": "꽃이 피어나는 팝업 카드",
+        "en": "Blooming pop-up card",
         "level": 3,
-        "status": "planned",
+        "status": "research",
         "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
-        "id": "paperdecor-007",
-        "category": "paperdecor",
-        "ko": "팝업 계단 카드",
-        "en": "Pop-up stairs card",
-        "level": 4,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
-        "id": "paperdecor-008",
-        "category": "paperdecor",
-        "ko": "겹꽃 장식",
-        "en": "Layered flower",
-        "level": 4,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
+        "physical": "not-tested",
+        "goalKo": "카드를 열면 꽃잎이 입체적으로 펼쳐지는 구조",
+        "goalEn": "Petals unfold into volume as the card opens",
+        "quality": "unreviewed",
+        "artStatus": "draft"
       },
       {
         "id": "paperdecor-009",
         "category": "paperdecor",
-        "ko": "팝업 정원",
-        "en": "Pop-up garden",
+        "ko": "접히는 비밀 정원",
+        "en": "Folding secret garden",
         "level": 5,
-        "status": "planned",
+        "status": "research",
         "rights": "pending",
-        "physical": "not-tested"
+        "physical": "not-tested",
+        "goalKo": "여러 팝업 구조가 한 장면으로 연결되는 정원",
+        "goalEn": "Multiple pop-up mechanisms form a garden scene",
+        "quality": "unreviewed",
+        "artStatus": "draft"
       },
       {
         "id": "paperdecor-010",
         "category": "paperdecor",
-        "ko": "종이 띠 입체 그림",
-        "en": "Paper strip relief",
-        "level": 5,
-        "status": "planned",
+        "ko": "종이 띠의 부조 풍경",
+        "en": "Paper-strip relief landscape",
+        "level": 4,
+        "status": "research",
         "rights": "pending",
-        "physical": "not-tested"
+        "physical": "not-tested",
+        "goalKo": "띠의 곡률과 층을 조합한 입체 부조",
+        "goalEn": "Curved paper strips form a sculptural relief",
+        "quality": "unreviewed",
+        "artStatus": "draft"
       }
     ]
   },
@@ -324,84 +238,46 @@ export const categories=[
     "color": "#F0DDC6",
     "recipes": [
       {
-        "id": "clay-003",
-        "category": "clay",
-        "ko": "달팽이",
-        "en": "Snail",
-        "level": 2,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
-        "id": "clay-004",
-        "category": "clay",
-        "ko": "사과",
-        "en": "Apple",
-        "level": 2,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
-        "id": "clay-005",
-        "category": "clay",
-        "ko": "버섯",
-        "en": "Mushroom",
-        "level": 3,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
         "id": "clay-006",
         "category": "clay",
-        "ko": "거북이",
-        "en": "Turtle",
+        "ko": "물가의 거북이",
+        "en": "Pond turtle sculpture",
         "level": 3,
-        "status": "planned",
+        "status": "research",
         "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
-        "id": "clay-007",
-        "category": "clay",
-        "ko": "고양이",
-        "en": "Cat",
-        "level": 4,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
-        "id": "clay-008",
-        "category": "clay",
-        "ko": "작은 케이크",
-        "en": "Mini cake",
-        "level": 4,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
+        "physical": "not-tested",
+        "goalKo": "등껍질과 다리의 비례 및 입체 질감",
+        "goalEn": "Proportioned shell and limbs with sculptural texture",
+        "quality": "unreviewed",
+        "artStatus": "draft"
       },
       {
         "id": "clay-009",
         "category": "clay",
-        "ko": "정원 미니어처",
-        "en": "Mini garden",
-        "level": 5,
-        "status": "planned",
+        "ko": "작은 이끼 정원",
+        "en": "Miniature moss garden",
+        "level": 4,
+        "status": "research",
         "rights": "pending",
-        "physical": "not-tested"
+        "physical": "not-tested",
+        "goalKo": "다양한 식생 조형과 공간 구성이 어우러진 작품",
+        "goalEn": "Plant forms composed into a miniature garden",
+        "quality": "unreviewed",
+        "artStatus": "draft"
       },
       {
         "id": "clay-010",
         "category": "clay",
-        "ko": "공룡 조형",
-        "en": "Dinosaur sculpture",
+        "ko": "공룡 전시 조형",
+        "en": "Dinosaur display sculpture",
         "level": 5,
-        "status": "planned",
+        "status": "research",
         "rights": "pending",
-        "physical": "not-tested"
+        "physical": "not-tested",
+        "goalKo": "골격과 무게 중심을 고려한 독자적인 공룡 조형",
+        "goalEn": "An original dinosaur form with balanced anatomy",
+        "quality": "unreviewed",
+        "artStatus": "draft"
       }
     ]
   },
@@ -413,84 +289,46 @@ export const categories=[
     "color": "#E1E7F4",
     "recipes": [
       {
-        "id": "blocks-003",
-        "category": "blocks",
-        "ko": "작은 의자",
-        "en": "Tiny chair",
-        "level": 2,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
         "id": "blocks-004",
         "category": "blocks",
-        "ko": "아치 다리",
-        "en": "Arch bridge",
-        "level": 2,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
-        "id": "blocks-005",
-        "category": "blocks",
-        "ko": "트럭",
-        "en": "Truck",
+        "ko": "아치형 보행교",
+        "en": "Arched footbridge",
         "level": 3,
-        "status": "planned",
+        "status": "research",
         "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
-        "id": "blocks-006",
-        "category": "blocks",
-        "ko": "작은 집",
-        "en": "Little house",
-        "level": 3,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
+        "physical": "not-tested",
+        "goalKo": "하중을 지지하는 아치 구조와 반복 조립",
+        "goalEn": "Repeatable assembly of a load-bearing arch",
+        "quality": "unreviewed",
+        "artStatus": "draft"
       },
       {
         "id": "blocks-007",
         "category": "blocks",
-        "ko": "로봇",
-        "en": "Robot",
+        "ko": "관절형 탐사 로봇",
+        "en": "Articulated explorer robot",
         "level": 4,
-        "status": "planned",
+        "status": "research",
         "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
-        "id": "blocks-008",
-        "category": "blocks",
-        "ko": "기차",
-        "en": "Train",
-        "level": 4,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
-        "id": "blocks-009",
-        "category": "blocks",
-        "ko": "도시 블록",
-        "en": "City blocks",
-        "level": 5,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
+        "physical": "not-tested",
+        "goalKo": "관절 구조로 자세를 바꿀 수 있는 로봇",
+        "goalEn": "Poseable robot with articulated joints",
+        "quality": "unreviewed",
+        "artStatus": "draft"
       },
       {
         "id": "blocks-010",
         "category": "blocks",
-        "ko": "가동 다리",
-        "en": "Moving bridge",
+        "ko": "개폐식 도개교",
+        "en": "Opening drawbridge",
         "level": 5,
-        "status": "planned",
+        "status": "research",
         "rights": "pending",
-        "physical": "not-tested"
+        "physical": "not-tested",
+        "goalKo": "실제로 움직이는 연결 구조와 교량 디자인",
+        "goalEn": "A bridge with working opening linkage",
+        "quality": "unreviewed",
+        "artStatus": "draft"
       }
     ]
   },
@@ -502,94 +340,60 @@ export const categories=[
     "color": "#E9DFC9",
     "recipes": [
       {
-        "id": "wood-001",
-        "category": "wood",
-        "ko": "막대 그림틀",
-        "en": "Stick frame",
-        "level": 1,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
-        "id": "wood-003",
-        "category": "wood",
-        "ko": "나무 책갈피",
-        "en": "Wooden bookmark",
-        "level": 2,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
-        "id": "wood-004",
-        "category": "wood",
-        "ko": "연필꽂이",
-        "en": "Pencil holder",
-        "level": 2,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
-        "id": "wood-005",
-        "category": "wood",
-        "ko": "작은 다리",
-        "en": "Small bridge",
-        "level": 3,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
-        "id": "wood-006",
-        "category": "wood",
-        "ko": "자동차",
-        "en": "Car",
-        "level": 3,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
         "id": "wood-007",
         "category": "wood",
-        "ko": "끼움 집",
-        "en": "Slot-fit house",
-        "level": 4,
-        "status": "planned",
+        "ko": "끼워 맞추는 작은 건축물",
+        "en": "Slot-fit timber pavilion",
+        "level": 3,
+        "status": "research",
         "rights": "pending",
-        "physical": "not-tested"
+        "physical": "not-tested",
+        "goalKo": "접착 없이 조립 가능한 구조와 건축 조형",
+        "goalEn": "Glue-free interlocking architectural form",
+        "quality": "unreviewed",
+        "artStatus": "draft"
       },
       {
         "id": "wood-008",
         "category": "wood",
-        "ko": "수납함",
-        "en": "Storage box",
-        "level": 4,
-        "status": "planned",
+        "ko": "원목 소품 수납함",
+        "en": "Wooden keepsake organizer",
+        "level": 3,
+        "status": "research",
         "rights": "pending",
-        "physical": "not-tested"
+        "physical": "not-tested",
+        "goalKo": "뚜껑·맞춤 결합과 생활 속 활용",
+        "goalEn": "Joinery, lid and useful storage",
+        "quality": "unreviewed",
+        "artStatus": "draft"
       },
       {
         "id": "wood-009",
         "category": "wood",
-        "ko": "조립 풍차",
-        "en": "Windmill",
-        "level": 5,
-        "status": "planned",
+        "ko": "회전하는 목제 풍차",
+        "en": "Rotating wooden windmill",
+        "level": 4,
+        "status": "research",
         "rights": "pending",
-        "physical": "not-tested"
+        "physical": "not-tested",
+        "goalKo": "회전축과 날개 비례를 갖춘 장식 모형",
+        "goalEn": "Decorative model with working rotor",
+        "quality": "unreviewed",
+        "artStatus": "draft"
       },
       {
         "id": "wood-010",
         "category": "wood",
-        "ko": "작은 목조 가구",
-        "en": "Mini wooden furniture",
+        "ko": "미니 원목 가구 세트",
+        "en": "Miniature timber furniture set",
         "level": 5,
-        "status": "planned",
+        "status": "research",
         "rights": "pending",
-        "physical": "not-tested"
+        "physical": "not-tested",
+        "goalKo": "서로 어울리는 가구 비례와 결합 기법",
+        "goalEn": "Coordinated furniture proportions and joints",
+        "quality": "unreviewed",
+        "artStatus": "draft"
       }
     ]
   },
@@ -601,74 +405,46 @@ export const categories=[
     "color": "#E5DEF4",
     "recipes": [
       {
-        "id": "beads-002",
-        "category": "beads",
-        "ko": "큰 비즈 팔찌",
-        "en": "Large bead bracelet",
-        "level": 1,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
-        "id": "beads-005",
-        "category": "beads",
-        "ko": "동물 픽셀판",
-        "en": "Animal pixel board",
-        "level": 3,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
         "id": "beads-006",
         "category": "beads",
-        "ko": "두 줄 팔찌",
-        "en": "Two-strand bracelet",
-        "level": 3,
-        "status": "planned",
+        "ko": "두 줄 비즈 팔찌",
+        "en": "Double-strand beaded bracelet",
+        "level": 2,
+        "status": "research",
         "rights": "pending",
-        "physical": "not-tested"
+        "physical": "not-tested",
+        "goalKo": "색상과 반복 구조를 이용한 착용 가능한 장신구",
+        "goalEn": "Wearable jewelry with repeat patterns",
+        "quality": "unreviewed",
+        "artStatus": "draft"
       },
       {
         "id": "beads-007",
         "category": "beads",
-        "ko": "입체 꽃 장식",
-        "en": "3D flower ornament",
+        "ko": "입체 비즈 꽃 장식",
+        "en": "Sculptural beaded blossom",
         "level": 4,
-        "status": "planned",
+        "status": "research",
         "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
-        "id": "beads-008",
-        "category": "beads",
-        "ko": "기하 목걸이 장식",
-        "en": "Geometric pendant",
-        "level": 4,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
-        "id": "beads-009",
-        "category": "beads",
-        "ko": "입체 동물",
-        "en": "3D animal",
-        "level": 5,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
+        "physical": "not-tested",
+        "goalKo": "꽃잎의 입체 곡률과 연결 구조",
+        "goalEn": "Curved petals with three-dimensional connections",
+        "quality": "unreviewed",
+        "artStatus": "draft"
       },
       {
         "id": "beads-010",
         "category": "beads",
-        "ko": "복합 기하 장식",
-        "en": "Geometric sculpture",
+        "ko": "기하학 비즈 조각",
+        "en": "Geometric bead sculpture",
         "level": 5,
-        "status": "planned",
+        "status": "research",
         "rights": "pending",
-        "physical": "not-tested"
+        "physical": "not-tested",
+        "goalKo": "대칭과 연결 장력을 활용한 입체 조형",
+        "goalEn": "Symmetry and connection tension in sculpture",
+        "quality": "unreviewed",
+        "artStatus": "draft"
       }
     ]
   },
@@ -680,64 +456,46 @@ export const categories=[
     "color": "#DFE9E5",
     "recipes": [
       {
-        "id": "knots-005",
-        "category": "knots",
-        "ko": "평매듭 팔찌",
-        "en": "Square-knot bracelet",
-        "level": 3,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
-        "id": "knots-006",
-        "category": "knots",
-        "ko": "직조 책갈피",
-        "en": "Woven bookmark",
-        "level": 3,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
         "id": "knots-007",
         "category": "knots",
-        "ko": "마크라메 장식",
-        "en": "Macrame ornament",
-        "level": 4,
-        "status": "planned",
+        "ko": "기하학 마크라메 벽 장식",
+        "en": "Geometric macrame wall hanging",
+        "level": 3,
+        "status": "research",
         "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
-        "id": "knots-008",
-        "category": "knots",
-        "ko": "실 그림판",
-        "en": "String art board",
-        "level": 4,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
+        "physical": "not-tested",
+        "goalKo": "매듭 반복과 길이 변화로 만드는 실내 장식",
+        "goalEn": "Repeating knots and lengths form wall decor",
+        "quality": "unreviewed",
+        "artStatus": "draft"
       },
       {
         "id": "knots-009",
         "category": "knots",
-        "ko": "작은 매듭 가방",
-        "en": "Small knotted bag",
-        "level": 5,
-        "status": "planned",
+        "ko": "매듭 미니 토트백",
+        "en": "Knotted mini tote",
+        "level": 4,
+        "status": "research",
         "rights": "pending",
-        "physical": "not-tested"
+        "physical": "not-tested",
+        "goalKo": "하중 분산과 손잡이를 고려한 실용 가방",
+        "goalEn": "A useful bag designed for load distribution",
+        "quality": "unreviewed",
+        "artStatus": "draft"
       },
       {
         "id": "knots-010",
         "category": "knots",
-        "ko": "복합 직조 장식",
-        "en": "Woven decoration",
+        "ko": "직조 태피스트리",
+        "en": "Woven tapestry",
         "level": 5,
-        "status": "planned",
+        "status": "research",
         "rights": "pending",
-        "physical": "not-tested"
+        "physical": "not-tested",
+        "goalKo": "색상과 질감의 반복을 이용한 자체 직조 작품",
+        "goalEn": "An original woven artwork with color and texture",
+        "quality": "unreviewed",
+        "artStatus": "draft"
       }
     ]
   },
@@ -749,64 +507,46 @@ export const categories=[
     "color": "#F0E0DC",
     "recipes": [
       {
-        "id": "knitting-004",
-        "category": "knitting",
-        "ko": "기초 컵받침",
-        "en": "Basic coaster",
-        "level": 2,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
-        "id": "knitting-005",
-        "category": "knitting",
-        "ko": "줄무늬 받침",
-        "en": "Striped coaster",
-        "level": 3,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
         "id": "knitting-006",
         "category": "knitting",
-        "ko": "뜨개 꽃",
-        "en": "Crochet flower",
-        "level": 3,
-        "status": "planned",
+        "ko": "뜨개 꽃 브로치",
+        "en": "Crochet blossom brooch",
+        "level": 2,
+        "status": "research",
         "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
-        "id": "knitting-007",
-        "category": "knitting",
-        "ko": "작은 파우치",
-        "en": "Mini pouch",
-        "level": 4,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
+        "physical": "not-tested",
+        "goalKo": "꽃잎 입체 구조를 활용한 착용 장식",
+        "goalEn": "Wearable shaped crochet blossom",
+        "quality": "unreviewed",
+        "artStatus": "draft"
       },
       {
         "id": "knitting-008",
         "category": "knitting",
-        "ko": "원형 바구니",
-        "en": "Round basket",
-        "level": 4,
-        "status": "planned",
+        "ko": "원형 수납 바구니",
+        "en": "Crochet storage basket",
+        "level": 3,
+        "status": "research",
         "rights": "pending",
-        "physical": "not-tested"
+        "physical": "not-tested",
+        "goalKo": "코 늘리기·줄이기와 형태 유지",
+        "goalEn": "Shaping and structural stability through stitches",
+        "quality": "unreviewed",
+        "artStatus": "draft"
       },
       {
         "id": "knitting-010",
         "category": "knitting",
-        "ko": "동물 인형",
-        "en": "Animal doll",
+        "ko": "입체 동물 인형",
+        "en": "Sculptural animal doll",
         "level": 5,
-        "status": "planned",
+        "status": "research",
         "rights": "pending",
-        "physical": "not-tested"
+        "physical": "not-tested",
+        "goalKo": "표정·몸통·관절 비례를 고려한 자체 인형",
+        "goalEn": "Original doll with balanced body and features",
+        "quality": "unreviewed",
+        "artStatus": "draft"
       }
     ]
   },
@@ -818,84 +558,60 @@ export const categories=[
     "color": "#E6E0EF",
     "recipes": [
       {
-        "id": "fabric-001",
-        "category": "fabric",
-        "ko": "붙이는 펠트 꽃",
-        "en": "Glued felt flower",
-        "level": 1,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
-        "id": "fabric-002",
-        "category": "fabric",
-        "ko": "천 책갈피",
-        "en": "Fabric bookmark",
-        "level": 1,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
-        "id": "fabric-005",
-        "category": "fabric",
-        "ko": "납작 인형",
-        "en": "Flat doll",
-        "level": 3,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
         "id": "fabric-006",
         "category": "fabric",
-        "ko": "작은 쿠션",
-        "en": "Mini cushion",
-        "level": 3,
-        "status": "planned",
+        "ko": "기하 패턴 쿠션",
+        "en": "Geometric patchwork cushion",
+        "level": 2,
+        "status": "research",
         "rights": "pending",
-        "physical": "not-tested"
+        "physical": "not-tested",
+        "goalKo": "봉제 구조와 패턴 배치의 조화",
+        "goalEn": "Coordinated sewing structure and patterns",
+        "quality": "unreviewed",
+        "artStatus": "draft"
       },
       {
         "id": "fabric-007",
         "category": "fabric",
-        "ko": "파우치",
-        "en": "Pouch",
-        "level": 4,
-        "status": "planned",
+        "ko": "여행용 패브릭 파우치",
+        "en": "Travel fabric pouch",
+        "level": 3,
+        "status": "research",
         "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
-        "id": "fabric-008",
-        "category": "fabric",
-        "ko": "천 가랜드",
-        "en": "Fabric garland",
-        "level": 4,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
+        "physical": "not-tested",
+        "goalKo": "입체 바닥과 여밈을 갖춘 실용 소품",
+        "goalEn": "Useful pouch with volume and closure",
+        "quality": "unreviewed",
+        "artStatus": "draft"
       },
       {
         "id": "fabric-009",
         "category": "fabric",
-        "ko": "입체 동물 인형",
-        "en": "3D animal doll",
-        "level": 5,
-        "status": "planned",
+        "ko": "입체 봉제 동물",
+        "en": "Three-dimensional sewn animal",
+        "level": 4,
+        "status": "research",
         "rights": "pending",
-        "physical": "not-tested"
+        "physical": "not-tested",
+        "goalKo": "평면 재단을 입체 곡면으로 연결하는 조형",
+        "goalEn": "Flat patterns join into a sculpted volume",
+        "quality": "unreviewed",
+        "artStatus": "draft"
       },
       {
         "id": "fabric-010",
         "category": "fabric",
-        "ko": "천 가방",
-        "en": "Fabric bag",
-        "level": 5,
-        "status": "planned",
+        "ko": "패브릭 토트백",
+        "en": "Fabric tote bag",
+        "level": 4,
+        "status": "research",
         "rights": "pending",
-        "physical": "not-tested"
+        "physical": "not-tested",
+        "goalKo": "하중을 견디는 손잡이와 내부 구조",
+        "goalEn": "Durable handles and interior structure",
+        "quality": "unreviewed",
+        "artStatus": "draft"
       }
     ]
   },
@@ -907,104 +623,46 @@ export const categories=[
     "color": "#DEE8D8",
     "recipes": [
       {
-        "id": "recycle-001",
-        "category": "recycle",
-        "ko": "휴지심 꽃",
-        "en": "Cardboard tube flower",
-        "level": 1,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
-        "id": "recycle-002",
-        "category": "recycle",
-        "ko": "상자 연필꽂이",
-        "en": "Box pencil holder",
-        "level": 1,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
-        "id": "recycle-003",
-        "category": "recycle",
-        "ko": "종이 상자 집",
-        "en": "Box house",
-        "level": 2,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
-        "id": "recycle-004",
-        "category": "recycle",
-        "ko": "종이관 동물",
-        "en": "Tube animal",
-        "level": 2,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
-        "id": "recycle-005",
-        "category": "recycle",
-        "ko": "골판지 자동차",
-        "en": "Cardboard car",
-        "level": 3,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
         "id": "recycle-006",
         "category": "recycle",
-        "ko": "책상 정리함",
-        "en": "Desk organizer",
-        "level": 3,
-        "status": "planned",
+        "ko": "모듈형 책상 정리함",
+        "en": "Modular desk organizer",
+        "level": 2,
+        "status": "research",
         "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
-        "id": "recycle-007",
-        "category": "recycle",
-        "ko": "상자 기차",
-        "en": "Box train",
-        "level": 4,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
+        "physical": "not-tested",
+        "goalKo": "재사용 재료로 조립 가능한 생활용품",
+        "goalEn": "Useful modular storage from reclaimed material",
+        "quality": "unreviewed",
+        "artStatus": "draft"
       },
       {
         "id": "recycle-008",
         "category": "recycle",
-        "ko": "인형 극장",
-        "en": "Puppet theater",
-        "level": 4,
-        "status": "planned",
+        "ko": "골판지 인형 극장",
+        "en": "Cardboard puppet theater",
+        "level": 3,
+        "status": "research",
         "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
-        "id": "recycle-009",
-        "category": "recycle",
-        "ko": "재활용 도시",
-        "en": "Recycled city",
-        "level": 5,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
+        "physical": "not-tested",
+        "goalKo": "무대와 교체형 배경을 갖춘 놀이 공간",
+        "goalEn": "Playable stage with interchangeable scenery",
+        "quality": "unreviewed",
+        "artStatus": "draft"
       },
       {
         "id": "recycle-010",
         "category": "recycle",
-        "ko": "골판지 가동 무대",
+        "ko": "움직이는 골판지 무대",
         "en": "Moving cardboard stage",
         "level": 5,
-        "status": "planned",
+        "status": "research",
         "rights": "pending",
-        "physical": "not-tested"
+        "physical": "not-tested",
+        "goalKo": "가동 장치가 결합된 독자적인 입체 무대",
+        "goalEn": "Original stage with moving components",
+        "quality": "unreviewed",
+        "artStatus": "draft"
       }
     ]
   },
@@ -1018,92 +676,58 @@ export const categories=[
       {
         "id": "science-001",
         "category": "science",
-        "ko": "균형 새",
-        "en": "Balancing bird",
-        "level": 1,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
-        "id": "science-002",
-        "category": "science",
-        "ko": "종이 바람개비",
-        "en": "Paper pinwheel",
-        "level": 1,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
-        "id": "science-004",
-        "category": "science",
-        "ko": "종이 낙하산",
-        "en": "Paper parachute",
+        "ko": "균형을 잡는 새 조각",
+        "en": "Balancing bird sculpture",
         "level": 2,
-        "status": "planned",
+        "status": "research",
         "rights": "pending",
-        "physical": "not-tested"
+        "physical": "not-tested",
+        "goalKo": "무게 중심과 균형을 활용한 움직이는 조형",
+        "goalEn": "A kinetic sculpture using center of mass",
+        "quality": "unreviewed",
+        "artStatus": "draft"
       },
       {
         "id": "science-005",
         "category": "science",
-        "ko": "고무줄 구동 차",
-        "en": "Rubber-band car",
+        "ko": "고무줄 구동 자동차",
+        "en": "Rubber-band powered racer",
         "level": 3,
-        "status": "planned",
+        "status": "research",
         "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
-        "id": "science-006",
-        "category": "science",
-        "ko": "종이 글라이더",
-        "en": "Paper glider",
-        "level": 3,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
+        "physical": "not-tested",
+        "goalKo": "에너지 전달과 실제 주행 성능을 고려한 차",
+        "goalEn": "A functional racer designed around energy transfer",
+        "quality": "unreviewed",
+        "artStatus": "draft"
       },
       {
         "id": "science-007",
         "category": "science",
-        "ko": "캠으로 움직이는 꽃",
-        "en": "Cam-driven flower",
+        "ko": "회전하면 피어나는 꽃",
+        "en": "Cam-driven blooming flower",
         "level": 4,
-        "status": "planned",
+        "status": "research",
         "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
-        "id": "science-008",
-        "category": "science",
-        "ko": "고무줄 진동 악기",
-        "en": "Rubber-band instrument",
-        "level": 4,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
-        "id": "science-009",
-        "category": "science",
-        "ko": "기어 전달 모형",
-        "en": "Gear model",
-        "level": 5,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
+        "physical": "not-tested",
+        "goalKo": "회전 운동을 꽃잎의 움직임으로 변환",
+        "goalEn": "A cam converts rotation to flower motion",
+        "quality": "unreviewed",
+        "artStatus": "draft"
       },
       {
         "id": "science-010",
         "category": "science",
-        "ko": "연결식 자동 장난감",
-        "en": "Linked moving toy",
+        "ko": "연동 오토마타",
+        "en": "Linked automaton",
         "level": 5,
-        "status": "planned",
+        "status": "research",
         "rights": "pending",
-        "physical": "not-tested"
+        "physical": "not-tested",
+        "goalKo": "여러 가동 부품의 움직임이 연결되는 기계 작품",
+        "goalEn": "A mechanical artwork with coordinated movement",
+        "quality": "unreviewed",
+        "artStatus": "draft"
       }
     ]
   },
@@ -1115,64 +739,46 @@ export const categories=[
     "color": "#E0EAE4",
     "recipes": [
       {
-        "id": "electronics-004",
-        "category": "electronics",
-        "ko": "전구 그림판",
-        "en": "Light picture board",
-        "level": 2,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
         "id": "electronics-006",
         "category": "electronics",
-        "ko": "스위치 조명집",
-        "en": "Switch-lit house",
+        "ko": "불이 켜지는 미니 하우스",
+        "en": "Illuminated miniature house",
         "level": 3,
-        "status": "planned",
+        "status": "research",
         "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
-        "id": "electronics-007",
-        "category": "electronics",
-        "ko": "두 스위치 신호판",
-        "en": "Two-switch signal board",
-        "level": 4,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
+        "physical": "not-tested",
+        "goalKo": "모형의 공간 설계와 저전압 조명 통합",
+        "goalEn": "Miniature architecture with low-voltage lighting",
+        "quality": "unreviewed",
+        "artStatus": "draft"
       },
       {
         "id": "electronics-008",
         "category": "electronics",
-        "ko": "센서 조명",
-        "en": "Sensor light",
+        "ko": "반응형 무드 조명",
+        "en": "Responsive mood light",
         "level": 4,
-        "status": "planned",
+        "status": "research",
         "rights": "pending",
-        "physical": "not-tested"
+        "physical": "not-tested",
+        "goalKo": "센서와 조명 외형의 조화",
+        "goalEn": "A sensor-driven light with a crafted enclosure",
+        "quality": "unreviewed",
+        "artStatus": "draft"
       },
       {
         "id": "electronics-009",
         "category": "electronics",
-        "ko": "저전압 미니 도시",
-        "en": "Low-voltage mini city",
+        "ko": "빛나는 미니 도시",
+        "en": "Illuminated miniature city",
         "level": 5,
-        "status": "planned",
+        "status": "research",
         "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
-        "id": "electronics-010",
-        "category": "electronics",
-        "ko": "복합 조명 모형",
-        "en": "Lighting model",
-        "level": 5,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
+        "physical": "not-tested",
+        "goalKo": "건축물과 조명 배치를 연결한 풍경",
+        "goalEn": "A composed cityscape with integrated lighting",
+        "quality": "unreviewed",
+        "artStatus": "draft"
       }
     ]
   },
@@ -1184,94 +790,46 @@ export const categories=[
     "color": "#EEE2D4",
     "recipes": [
       {
-        "id": "miniature-001",
-        "category": "miniature",
-        "ko": "작은 책",
-        "en": "Mini book",
-        "level": 1,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
-        "id": "miniature-002",
-        "category": "miniature",
-        "ko": "작은 상자",
-        "en": "Mini box",
-        "level": 1,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
-        "id": "miniature-003",
-        "category": "miniature",
-        "ko": "의자",
-        "en": "Chair",
-        "level": 2,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
-        "id": "miniature-004",
-        "category": "miniature",
-        "ko": "테이블",
-        "en": "Table",
-        "level": 2,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
-        "id": "miniature-005",
-        "category": "miniature",
-        "ko": "침대",
-        "en": "Bed",
-        "level": 3,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
         "id": "miniature-006",
         "category": "miniature",
-        "ko": "책장",
-        "en": "Bookshelf",
+        "ko": "작은 서재 책장",
+        "en": "Miniature library shelf",
         "level": 3,
-        "status": "planned",
+        "status": "research",
         "rights": "pending",
-        "physical": "not-tested"
+        "physical": "not-tested",
+        "goalKo": "책의 축척·수납 구조와 디테일",
+        "goalEn": "Scaled books and a detailed shelving structure",
+        "quality": "unreviewed",
+        "artStatus": "draft"
       },
       {
         "id": "miniature-007",
         "category": "miniature",
-        "ko": "작은 방",
-        "en": "Tiny room",
+        "ko": "빛이 드는 작은 방",
+        "en": "Sunlit miniature room",
         "level": 4,
-        "status": "planned",
+        "status": "research",
         "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
-        "id": "miniature-008",
-        "category": "miniature",
-        "ko": "정원",
-        "en": "Garden",
-        "level": 4,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
+        "physical": "not-tested",
+        "goalKo": "가구와 벽면, 공간의 비례 구성",
+        "goalEn": "Furniture, walls and spatial proportions",
+        "quality": "unreviewed",
+        "artStatus": "draft"
       },
       {
         "id": "miniature-009",
         "category": "miniature",
-        "ko": "가게 모형",
-        "en": "Shop model",
-        "level": 5,
-        "status": "planned",
+        "ko": "골목의 작은 가게",
+        "en": "Little street shop",
+        "level": 4,
+        "status": "research",
         "rights": "pending",
-        "physical": "not-tested"
+        "physical": "not-tested",
+        "goalKo": "외관·간판·창문이 어우러진 미니 건축물",
+        "goalEn": "A miniature building with facade and shop details",
+        "quality": "unreviewed",
+        "artStatus": "draft"
       },
       {
         "id": "miniature-010",
@@ -1279,9 +837,13 @@ export const categories=[
         "ko": "골목 디오라마",
         "en": "Street diorama",
         "level": 5,
-        "status": "planned",
+        "status": "research",
         "rights": "pending",
-        "physical": "not-tested"
+        "physical": "not-tested",
+        "goalKo": "축척과 원근을 맞춘 완성도 높은 공간 조형",
+        "goalEn": "A cohesive scene with consistent scale and perspective",
+        "quality": "unreviewed",
+        "artStatus": "draft"
       }
     ]
   },
@@ -1293,84 +855,46 @@ export const categories=[
     "color": "#DDE9D2",
     "recipes": [
       {
-        "id": "nature-003",
-        "category": "nature",
-        "ko": "잎 모자이크",
-        "en": "Leaf mosaic",
-        "level": 2,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
-        "id": "nature-004",
-        "category": "nature",
-        "ko": "솔방울 장식",
-        "en": "Pinecone ornament",
-        "level": 2,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
         "id": "nature-005",
         "category": "nature",
-        "ko": "나뭇가지 액자",
-        "en": "Twig frame",
-        "level": 3,
-        "status": "planned",
+        "ko": "나뭇가지 식물 액자",
+        "en": "Botanical twig frame",
+        "level": 2,
+        "status": "research",
         "rights": "pending",
-        "physical": "not-tested"
+        "physical": "not-tested",
+        "goalKo": "자연 재료를 활용한 조형적 액자",
+        "goalEn": "A sculptural frame of natural materials",
+        "quality": "unreviewed",
+        "artStatus": "draft"
       },
       {
         "id": "nature-006",
         "category": "nature",
-        "ko": "압화 카드",
-        "en": "Pressed flower card",
-        "level": 3,
-        "status": "planned",
+        "ko": "압화 정원 카드",
+        "en": "Pressed-flower garden card",
+        "level": 2,
+        "status": "research",
         "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
-        "id": "nature-007",
-        "category": "nature",
-        "ko": "자연물 동물",
-        "en": "Natural-material animal",
-        "level": 4,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
-        "id": "nature-008",
-        "category": "nature",
-        "ko": "작은 숲 그림",
-        "en": "Forest picture",
-        "level": 4,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
+        "physical": "not-tested",
+        "goalKo": "식물의 자연 색과 구성을 활용한 작품",
+        "goalEn": "An arrangement of natural color and plant form",
+        "quality": "unreviewed",
+        "artStatus": "draft"
       },
       {
         "id": "nature-009",
         "category": "nature",
-        "ko": "자연물 정원",
-        "en": "Natural garden",
-        "level": 5,
-        "status": "planned",
+        "ko": "작은 자연 정원",
+        "en": "Miniature natural garden",
+        "level": 4,
+        "status": "research",
         "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
-        "id": "nature-010",
-        "category": "nature",
-        "ko": "계절 입체 풍경",
-        "en": "Seasonal landscape",
-        "level": 5,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
+        "physical": "not-tested",
+        "goalKo": "자연물의 형태에 맞춘 공간 구성",
+        "goalEn": "A landscape composed around natural materials",
+        "quality": "unreviewed",
+        "artStatus": "draft"
       }
     ]
   },
@@ -1382,84 +906,46 @@ export const categories=[
     "color": "#F4DFE1",
     "recipes": [
       {
-        "id": "balloon-003",
-        "category": "balloon",
-        "ko": "기본 강아지",
-        "en": "Basic dog",
-        "level": 2,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
-        "id": "balloon-004",
-        "category": "balloon",
-        "ko": "긴 목 동물",
-        "en": "Long-neck animal",
-        "level": 2,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
-        "id": "balloon-005",
-        "category": "balloon",
-        "ko": "고리 꽃",
-        "en": "Loop flower",
-        "level": 3,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
         "id": "balloon-006",
         "category": "balloon",
-        "ko": "나비",
-        "en": "Butterfly",
+        "ko": "입체 나비 장식",
+        "en": "Sculptural balloon butterfly",
         "level": 3,
-        "status": "planned",
+        "status": "research",
         "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
-        "id": "balloon-007",
-        "category": "balloon",
-        "ko": "두 색 꽃",
-        "en": "Two-color flower",
-        "level": 4,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
-        "id": "balloon-008",
-        "category": "balloon",
-        "ko": "모자 장식",
-        "en": "Hat decoration",
-        "level": 4,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
+        "physical": "not-tested",
+        "goalKo": "풍선 부피와 대칭을 활용한 입체 장식",
+        "goalEn": "Three-dimensional decor shaped by balloon volume",
+        "quality": "unreviewed",
+        "artStatus": "draft"
       },
       {
         "id": "balloon-009",
         "category": "balloon",
-        "ko": "복합 꽃다발",
-        "en": "Bouquet",
-        "level": 5,
-        "status": "planned",
+        "ko": "풍선 꽃다발",
+        "en": "Balloon flower bouquet",
+        "level": 4,
+        "status": "research",
         "rights": "pending",
-        "physical": "not-tested"
+        "physical": "not-tested",
+        "goalKo": "여러 형태의 꽃을 조합한 선물용 작품",
+        "goalEn": "Gift arrangement combining several flower forms",
+        "quality": "unreviewed",
+        "artStatus": "draft"
       },
       {
         "id": "balloon-010",
         "category": "balloon",
-        "ko": "다중 풍선 장식",
-        "en": "Multiple-balloon decoration",
+        "ko": "공간 풍선 조형",
+        "en": "Spatial balloon sculpture",
         "level": 5,
-        "status": "planned",
+        "status": "research",
         "rights": "pending",
-        "physical": "not-tested"
+        "physical": "not-tested",
+        "goalKo": "여러 풍선의 장력·비례·결합을 이용한 조형",
+        "goalEn": "Sculpture using tension, scale and connection",
+        "quality": "unreviewed",
+        "artStatus": "draft"
       }
     ]
   },
@@ -1471,84 +957,46 @@ export const categories=[
     "color": "#F1E8D1",
     "recipes": [
       {
-        "id": "drawing-002",
-        "category": "drawing",
-        "ko": "물고기",
-        "en": "Fish",
-        "level": 1,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
-        "id": "drawing-004",
-        "category": "drawing",
-        "ko": "꽃",
-        "en": "Flower",
-        "level": 2,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
-        "id": "drawing-005",
-        "category": "drawing",
-        "ko": "자동차",
-        "en": "Car",
-        "level": 3,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
-        "id": "drawing-006",
-        "category": "drawing",
-        "ko": "집",
-        "en": "House",
-        "level": 3,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
         "id": "drawing-007",
         "category": "drawing",
-        "ko": "숲의 동물",
-        "en": "Forest animal",
-        "level": 4,
-        "status": "planned",
+        "ko": "숲속 동물 일러스트",
+        "en": "Woodland animal illustration",
+        "level": 3,
+        "status": "research",
         "rights": "pending",
-        "physical": "not-tested"
-      },
-      {
-        "id": "drawing-008",
-        "category": "drawing",
-        "ko": "로봇",
-        "en": "Robot",
-        "level": 4,
-        "status": "planned",
-        "rights": "pending",
-        "physical": "not-tested"
+        "physical": "not-tested",
+        "goalKo": "자체 구도와 형태·명암을 갖춘 완성 그림",
+        "goalEn": "A complete original composition with form and shading",
+        "quality": "unreviewed",
+        "artStatus": "draft"
       },
       {
         "id": "drawing-009",
         "category": "drawing",
-        "ko": "원근 거리 풍경",
-        "en": "Perspective street",
-        "level": 5,
-        "status": "planned",
+        "ko": "원근감 있는 골목 풍경",
+        "en": "Perspective street illustration",
+        "level": 4,
+        "status": "research",
         "rights": "pending",
-        "physical": "not-tested"
+        "physical": "not-tested",
+        "goalKo": "소실점과 광원, 공간 깊이를 표현",
+        "goalEn": "Perspective, light and spatial depth",
+        "quality": "unreviewed",
+        "artStatus": "draft"
       },
       {
         "id": "drawing-010",
         "category": "drawing",
-        "ko": "자체 캐릭터 장면",
+        "ko": "자체 캐릭터가 있는 장면",
         "en": "Original character scene",
         "level": 5,
-        "status": "planned",
+        "status": "research",
         "rights": "pending",
-        "physical": "not-tested"
+        "physical": "not-tested",
+        "goalKo": "캐릭터와 배경의 구도 및 이야기 표현",
+        "goalEn": "Original character, setting and visual storytelling",
+        "quality": "unreviewed",
+        "artStatus": "draft"
       }
     ]
   }
