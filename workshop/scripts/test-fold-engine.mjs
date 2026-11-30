@@ -59,3 +59,12 @@ import {pocketRecipe,makePocketRecipe,pocketProfiles,pocketVisual} from "../src/
 for(const r of [pocketRecipe,makePocketRecipe(.75,.35),makePocketRecipe(1.25,.75)]){const c=compileRecipe(r);assert.ok(auditRecipe(c,Array.from({length:129},(_,i)=>i/128)).passed);assert.ok(auditContacts(c).passed);assert.ok(auditLayers(c).passed);for(let i=0;i<r.steps.length;i++)assert.ok(auditPocket(c,i,r.steps[i].actions[0].mechanism).passed);const m=createRecipeModel(r,pocketProfiles,pocketVisual);for(let k=0;k<m.steps;k++)for(let j=0;j<=16;j++)assert.ok(!/NaN|Infinity|undefined/.test(m.scene(k,j/16,m.stepCameras[k])))}
 assert.throws(()=>pocketCommand({from:1,to:1}));
 assert.throws(()=>makePocketRecipe(1,0));
+
+import {auditInsertion,insertCommand} from "../src/engine/assembly.js";
+import {assemblyRecipe,makeAssemblyRecipe,assemblyFrame,assemblyProfiles,assemblyVisual} from "../src/content/assembly-recipes.js";
+for(const r of [assemblyRecipe,makeAssemblyRecipe({angle:65,travel:1.6})]){const c=compileRecipe(r);assert.ok(auditRecipe(c,Array.from({length:129},(_,i)=>i/128)).passed);assert.ok(auditContacts(c).passed);assert.ok(auditLayers(c).passed);assert.ok(auditInsertion(c,2,assemblyFrame).passed);const m=createRecipeModel(r,assemblyProfiles,assemblyVisual);for(let k=0;k<m.steps;k++)for(let j=0;j<=16;j++)assert.ok(!/NaN|Infinity|undefined/.test(m.scene(k,j/16,m.stepCameras[k])))}
+assert.ok(!auditInsertion(compileRecipe(makeAssemblyRecipe({lower:0,offset:.1})),2,assemblyFrame).passed);
+assert.ok(!auditContacts(compileRecipe(makeAssemblyRecipe({lower:0,offset:.1}))).passed);
+assert.ok(!auditInsertion(compileRecipe(makeAssemblyRecipe({travel:3})),2,assemblyFrame).passed);
+const detached=cloneSpec(assemblyRecipe);detached.steps[2].actions[0].select={part:"receiver",side:1};assert.throws(()=>compileRecipe(detached),/translation must move whole sheet/);
+assert.throws(()=>insertCommand({select:{part:"insert"},direction:[0,0,0],depth:1}));
