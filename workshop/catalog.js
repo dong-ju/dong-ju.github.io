@@ -343,6 +343,26 @@ export const categories=[
         "physical": "not-tested",
         "rights": "pending",
         "functionStatus": "engine-test"
+      },
+      {
+        "id": "paper-insert-test",
+        "category": "origami",
+        "group": "geometry",
+        "ko": "종이 끼우기·조립 엔진 실험",
+        "en": "Paper insertion experiment",
+        "level": 2,
+        "status": "trial",
+        "engineOnly": true,
+        "featured": false,
+        "steps": 3,
+        "goalKo": "두 장의 종이 중 한 장으로 열린 공간을 만들고 나머지 종이를 끼우는 엔진 시험. 고정되거나 잠기는 완성 작품은 아닙니다.",
+        "goalEn": "Two separate sheets, straight insertion into an open channel; not a locked craft.",
+        "materialsKo": "직사각형 종이 두 장",
+        "materialsEn": "Two rectangular sheets",
+        "quality": "unreviewed",
+        "physical": "not-tested",
+        "rights": "pending",
+        "functionStatus": "engine-test"
       }
     ]
   },
