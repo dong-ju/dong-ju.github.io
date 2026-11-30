@@ -24,10 +24,10 @@ function validateAction(a){
  if(a.plane){if(a.plane.normal.length!==3||!Number.isFinite(a.plane.offset)||a.plane.normal.some(x=>!Number.isFinite(x))||Math.hypot(...a.plane.normal)<E)throw Error("invalid cut plane");if(Math.abs(dot(a.plane.normal,d))>1e-7||Math.abs(dot(a.plane.normal,o)-a.plane.offset)>1e-7)throw Error("hinge not on cut plane")}
  return {...a,o,d}
 }
-const pose=(face,a,t)=>!a?face:{...face,vertices:face.vertices.map(v=>({uv:v.uv,p:rotate(v.p,a.o,a.d,a.degrees*PI/180*t)})),top:rotate(face.top,[0,0,0],a.d,a.degrees*PI/180*t)};
+const pose=(face,a,t)=>!a?face:{...face,vertices:face.vertices.map(v=>({uv:v.uv,p:rotate(v.p,a.o,a.d,a.degrees*PI/180*t)})),top:rotate(face.top,[0,0,0],a.d,a.degrees*PI/180*t),stackNormal:a.rotateStackNormal?rotate(face.stackNormal,[0,0,0],a.d,a.degrees*PI/180*t):face.stackNormal};
 export function compileRecipe(recipe){
  if(!recipe.sheets?.length||!recipe.steps?.length)throw Error("empty recipe");
- let state=recipe.sheets.flatMap((sheet,si)=>sheet.regions.map((r,ri)=>({sheet:si,tags:{...r.tags},vertices:r.vertices.map(p=>({p:[...p],uv:[...p]})),top:[...(sheet.up||[0,1,0])],material:sheet.material,history:[],layer:ri})));
+ let state=recipe.sheets.flatMap((sheet,si)=>sheet.regions.map((r,ri)=>({sheet:si,tags:{...r.tags},vertices:r.vertices.map(p=>({p:[...p],uv:[...p]})),top:[...(sheet.up||[0,1,0])],stackNormal:[...(sheet.up||[0,1,0])],material:sheet.material,history:[],layer:ri})));
  const initialArea=state.reduce((n,f)=>n+area(f),0);
  const records=[];
  for(let k=0;k<recipe.steps.length;k++){
