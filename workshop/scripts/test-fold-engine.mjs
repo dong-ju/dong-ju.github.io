@@ -120,3 +120,6 @@ for(const r of dragonStudies){const c=compileRecipe(r);assert.ok(auditRecipe(c).
 // Reference folding: assert target coordinates, not just valid SVG.
 const {referenceFolds,verifyReferenceFold}=await import("../src/content/reference-folds.js");
 for(const r of referenceFolds){const c=compileRecipe(r);assert.ok(auditRecipe(c).passed,r.id);assert.ok(auditContacts(c).passed,r.id);assert.ok(auditLayers(c).passed,r.id);verifyReferenceFold(r,c,(ok,msg)=>assert.ok(ok,r.id+" "+msg));const m=createRecipeModel(r);for(let k=0;k<m.steps;k++)for(let j=0;j<=16;j++){const s=m.scene(k,j/16,m.stepCameras[k]);assert.ok(s.startsWith("<svg")&&!/NaN|Infinity|undefined/.test(s));}}
+
+const {complexReferenceFolds,verifyComplexReference}=await import("../src/content/reference-folds.js");
+for(const r of complexReferenceFolds){const c=compileRecipe(r);assert.ok(auditRecipe(c).passed,r.id);assert.ok(auditContacts(c).passed,r.id);assert.ok(auditLayers(c).passed,r.id);verifyComplexReference(r,c,(ok,msg)=>assert.ok(ok,r.id+" "+msg));}
