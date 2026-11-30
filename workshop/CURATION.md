@@ -1,3 +1,13 @@
+# v0.16 React 단일 앱 구조
+
+- 기존 `/workshop/` 주소를 단일 React 앱으로 운영한다. 메뉴·분류·작품 상세·만들기·진행 기록·설정을 React 컴포넌트로 구현한다.
+- 작품마다 HTML/iframe/별도 버전 URL을 생성하지 않는다. 작품 ID와 공통 모델 어댑터를 등록하고 `#make/:id`에서 같은 플레이어를 사용한다.
+- 기존 HTML은 이전 링크를 위한 리다이렉트만 유지한다. 목록과 완성 뷰는 동일 모델에서 직접 생성한다.
+- `src/main.tsx`가 정식 소스, `src/contracts.ts`가 모델 계약. `npm run build`는 esbuild로 `src/main.js` 단일 번들을 생성한다. 현재 배포 후보는 npm 설치 없이 실행 가능한 네이티브 모듈과 React 18.3.1 CDN import map을 사용한다. 로컬 의존성 설치/번들 빌드와 실 브라우저 검증은 별도 확인 필요.
+- 기존 브라우저 저장 키 `workshop.progress`, `workshop.favorites`, `workshop.lang`을 유지한다. 다른 사이트는 변경하지 않는다.
+
+---
+
 # v0.15 경쟁 작품 비교를 설계 전 필수로 적용
 
 - 분류별 기존 인기 작품의 사용 목적과 제작 방식·완성도·놀이 성능을 조사한다. `benchmarks.json`에 출처 및 비교 시험 방법을 저장한다.
