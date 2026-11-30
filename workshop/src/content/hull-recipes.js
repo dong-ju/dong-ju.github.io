@@ -7,4 +7,4 @@ export function makeHullRecipe({bx=.6,bz=1,h=.35}={}){
 }
 export const hullRecipe=makeHullRecipe();
 export const hullProfiles=hullRecipe.steps.map(s=>({kind:s.kind,view:"overhead-oblique",focus:s.kind==="gusset-hull"?"four walls and corner gussets":"moving edges",fixed:"bottom",target:"open hull",cameraRange:{az:[.4,.65,.9,1.15],el:[.45,.65,.85]}}));
-export const hullVisual={hiddenCreases:[{normal:[1,0,0],offset:.6,beforeStep:0,atStart:true},{normal:[1,0,0],offset:-.6,beforeStep:0,atStart:true},{normal:[0,0,1],offset:1,beforeStep:2,atStart:true},{normal:[0,0,1],offset:-1,beforeStep:2,atStart:true}]};
+export const hullVisual={hiddenCreases:[{normal:[1,0,0],offset:.6,beforeStep:0,atStart:true},{normal:[1,0,0],offset:-.6,beforeStep:0,atStart:true},{normal:[0,0,1],offset:1,beforeStep:2,atStart:true},{normal:[0,0,1],offset:-1,beforeStep:2,atStart:true},...[-1,1].flatMap(sx=>[-1,1].map(sz=>({normal:[-sx*sz,0,1],offset:sz*(1-.6),beforeStep:4,atStart:true})))]};
