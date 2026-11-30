@@ -1,5 +1,5 @@
 // Zero-thickness convex paper face contact classification; no collision response.
-import {sub,dot,cross,unit} from "./rigid-fold.js";
+import {sub,dot,cross,unit,angularTravel} from "./rigid-fold.js";
 const E=1e-8,add=(a,b)=>a.map((x,i)=>x+b[i]),mul=(a,s)=>a.map(x=>x*s),norm=a=>Math.hypot(...a);
 function bounds(v){return [0,1,2].map(i=>[Math.min(...v.map(p=>p[i])),Math.max(...v.map(p=>p[i]))])}
 function overlapBounds(a,b,e){return a.every(([lo,hi],i)=>hi>=b[i][0]-e&&b[i][1]>=lo-e)}
@@ -25,7 +25,7 @@ export function auditContacts(compiled,{samplesPerHalfTurn=72,maxExamples=16,eps
  if(!Number.isInteger(samplesPerHalfTurn)||samplesPerHalfTurn<8||samplesPerHalfTurn>720)throw Error("invalid contact resolution");
  const steps=[],examples=[];let frames=0,pairs=0,crossings=0,overlaps=0,boundaries=0;
  for(let k=0;k<compiled.records.length;k++){
-  const degrees=Math.max(...compiled.records[k].step.actions.map(a=>Math.abs(a.degrees)));
+  const degrees=Math.max(...compiled.records[k].step.actions.map(a=>angularTravel(a)));
   const divisions=Math.max(8,Math.ceil(degrees/180*samplesPerHalfTurn));let counts={step:k+1,kind:compiled.records[k].step.kind,frames:divisions+1,crossings:0,crossingFrames:0,coplanarOverlaps:0,boundaryContacts:0};
   for(let i=0;i<=divisions;i++){const u=i/divisions,f=compiled.sample(k,u);frames++;let hit=false;for(let a=0;a<f.length;a++)for(let b=a+1;b<f.length;b++){pairs++;const type=classifyFaces(f[a],f[b],epsilon);if(type==="interior-crossing"){hit=true;counts.crossings++;if(examples.length<maxExamples)examples.push({step:k+1,phase:u,faces:[a,b],sheets:[f[a].sheet,f[b].sheet],tags:[f[a].tags,f[b].tags]})}else if(type==="coplanar-overlap")counts.coplanarOverlaps++;else if(type==="boundary-contact")counts.boundaryContacts++}if(hit)counts.crossingFrames++}
   crossings+=counts.crossings;overlaps+=counts.coplanarOverlaps;boundaries+=counts.boundaryContacts;steps.push(counts)
