@@ -22,6 +22,7 @@ function cut(face,plane,sign){
 // Applying distal joints first and then their ancestors transports the hinge with the paper.
 function validateJoint(a){
  if(!Array.isArray(a.axis)||a.axis.length!==2||a.axis.some(v=>!Array.isArray(v)||v.length!==3||v.some(x=>!Number.isFinite(x)))||!Number.isFinite(a.degrees)||Math.abs(a.degrees)>360)throw Error("invalid hinge");
+ if(a.curve!==undefined){const c=a.curve;if(!Array.isArray(c)||c.length<2||c.length>1025||c.some((v,i)=>!Array.isArray(v)||v.length!==2||!v.every(Number.isFinite)||Math.abs(v[1])>360||(i>0&&v[0]<=c[i-1][0]))||c[0][0]!==0||Math.abs(c[0][1])>1e-9||c.at(-1)[0]!==1||Math.abs(c.at(-1)[1]-a.degrees)>1e-8)throw Error("invalid joint trajectory")}
  return {...a,o:a.axis[0],d:unit(sub(a.axis[1],a.axis[0]))}
 }
 function validateAction(a){
@@ -32,10 +33,13 @@ function validateAction(a){
  if(a.plane){if(a.plane.normal.length!==3||!Number.isFinite(a.plane.offset)||a.plane.normal.some(x=>!Number.isFinite(x))||Math.hypot(...a.plane.normal)<E)throw Error("invalid cut plane");if(Math.abs(dot(a.plane.normal,d))>1e-7||Math.abs(dot(a.plane.normal,o)-a.plane.offset)>1e-7)throw Error("hinge not on cut plane")}
  return {...a,o,d,joints}
 }
-export function angularTravel(a){return a.joints?a.joints.reduce((s,j)=>s+Math.abs(j.degrees),0):Math.abs(a.degrees)}
+const jointTravel=j=>j.curve?j.curve.slice(1).reduce((s,v,i)=>s+Math.abs(v[1]-j.curve[i][1]),0):Math.abs(j.degrees);
+export function angularTravel(a){return a.joints?a.joints.reduce((s,j)=>s+jointTravel(j),0):jointTravel(a)}
+export function jointAngle(j,t){if(!j.curve)return j.degrees*t;const c=j.curve;if(t<=0)return c[0][1];if(t>=1)return c.at(-1)[1];let lo=0,hi=c.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(c[m][0]<=t)lo=m;else hi=m}const [a,x]=c[lo],[b,y]=c[hi];return x+(y-x)*(t-a)/(b-a)}
+
 function pose(face,a,t){
  if(!a)return face;
- const transform=(p,vector=false)=>{let v=p;for(let i=a.joints.length-1;i>=0;i--){const j=a.joints[i];v=rotate(v,vector?[0,0,0]:j.o,j.d,j.degrees*PI/180*t)}return v};
+ const transform=(p,vector=false)=>{let v=p;for(let i=a.joints.length-1;i>=0;i--){const j=a.joints[i];v=rotate(v,vector?[0,0,0]:j.o,j.d,jointAngle(j,t)*PI/180)}return v};
  return {...face,vertices:face.vertices.map(v=>({uv:v.uv,p:transform(v.p)})),top:transform(face.top,true),stackNormal:a.rotateStackNormal?transform(face.stackNormal,true):face.stackNormal}
 }
 export function compileRecipe(recipe){
