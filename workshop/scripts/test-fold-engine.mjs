@@ -80,3 +80,9 @@ const draft=newDraft();assert.deepEqual(importDraft(JSON.stringify(draft)),norma
 const double=cloneSpec(draft);double.steps.push({ko:"아래쪽 접기",en:"Fold bottom",a:[-75,0],b:[75,0],side:1,angle:180});assert.ok(buildDraft(double).report.passed);
 for(const angle of [-180,70]){const x=cloneSpec(draft);x.steps[0].angle=angle;assert.ok(buildDraft(x).report.passed)}
 for(const mutate of [x=>x.steps[0].a[0]=x.steps[0].b[0]=1000,x=>x.front="<script>",x=>x.steps[0].b=x.steps[0].a,x=>{x.steps[0].angle=60;x.steps.push(newFold())},x=>x.width=1e5,x=>x.steps[0].side=0]){const x=cloneSpec(draft);mutate(x);assert.throws(()=>buildDraft(x))}
+
+import {templateSpecs,templateDraft,normalizeTemplate,importTemplate,buildTemplate,snapCreasePoint} from "../src/engine/template-authoring.js";
+for(const s of templateSpecs){const d=templateDraft(s.id),r=buildTemplate(d);assert.deepEqual(importTemplate(JSON.stringify(d)),normalizeTemplate(d));assert.ok(r.report.passed,s.id);const m=createRecipeModel(r.recipe,r.profiles,r.visual);for(let k=0;k<m.steps;k++)for(let j=0;j<=16;j++)assert.ok(!/NaN|Infinity|undefined/.test(m.scene(k,j/16,m.stepCameras[k])))}
+const shortGateDraft=templateDraft("retention");shortGateDraft.params.flap=.5;assert.ok(!buildTemplate(shortGateDraft).report.passed);
+const invalidTemplate=templateDraft("inside");invalidTemplate.params.slope=0;assert.throws(()=>buildTemplate(invalidTemplate));
+const snapFaces=[[[0,0],[100,0],[100,100],[0,100]]];for(const [p,k] of [[[.3,.4],"corner"],[[50,1],"midpoint"],[[25,1],"edge"],[[30,30],"free"]])assert.equal(snapCreasePoint(p,snapFaces,2).kind,k);
