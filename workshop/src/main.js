@@ -3,7 +3,8 @@ import {createRoot} from "react-dom/client";
 // Generated standalone runtime. Canonical UI source: main.tsx. Local modules embedded to prevent mixed cached versions.
 const {categories,recipes}=(()=>{
 // v0.17: all original recipes retained; decorative paper artwork hidden.
-// v0.27: linked hinge engine test stays in research lab.
+// v0.28: linked hinge engine test stays in research lab.
+// Research models remain excluded from finished craft counts.
 const categories=[
   {
     "id": "origami",
@@ -284,6 +285,46 @@ const categories=[
         "goalEn": "A common-engine test of two linked hinges; not a finished craft.",
         "materialsKo": "180×60mm 종이 한 장",
         "materialsEn": "One 180×60 mm sheet",
+        "quality": "unreviewed",
+        "physical": "not-tested",
+        "rights": "pending",
+        "functionStatus": "engine-test"
+      },
+      {
+        "id": "inside-reverse-test",
+        "category": "origami",
+        "group": "geometry",
+        "ko": "안쪽 역접기 엔진 실험",
+        "en": "Inside reverse fold experiment",
+        "level": 2,
+        "status": "trial",
+        "engineOnly": true,
+        "featured": false,
+        "steps": 3,
+        "goalKo": "한 장의 종이에서 접기 축을 연동해 끝부분의 겹침 위치를 바꾸는 엔진 시험. 완성 작품이 아닙니다.",
+        "goalEn": "Rigid-sheet reverse fold research, not a finished craft.",
+        "materialsKo": "직사각형 종이 한 장",
+        "materialsEn": "One rectangular sheet",
+        "quality": "unreviewed",
+        "physical": "not-tested",
+        "rights": "pending",
+        "functionStatus": "engine-test"
+      },
+      {
+        "id": "outside-reverse-test",
+        "category": "origami",
+        "group": "geometry",
+        "ko": "바깥쪽 역접기 엔진 실험",
+        "en": "Outside reverse fold experiment",
+        "level": 2,
+        "status": "trial",
+        "engineOnly": true,
+        "featured": false,
+        "steps": 3,
+        "goalKo": "한 장의 종이에서 접기 축을 연동해 끝부분의 겹침 위치를 바꾸는 엔진 시험. 완성 작품이 아닙니다.",
+        "goalEn": "Rigid-sheet reverse fold research, not a finished craft.",
+        "materialsKo": "직사각형 종이 한 장",
+        "materialsEn": "One rectangular sheet",
         "quality": "unreviewed",
         "physical": "not-tested",
         "rights": "pending",
@@ -1572,6 +1613,7 @@ function cut(face,plane,sign){
 // Applying distal joints first and then their ancestors transports the hinge with the paper.
 function validateJoint(a){
  if(!Array.isArray(a.axis)||a.axis.length!==2||a.axis.some(v=>!Array.isArray(v)||v.length!==3||v.some(x=>!Number.isFinite(x)))||!Number.isFinite(a.degrees)||Math.abs(a.degrees)>360)throw Error("invalid hinge");
+ if(a.law!==undefined){const l=a.law;if(a.curve!==undefined||l.kind!=="symmetric-reverse"||!Number.isFinite(l.cos)||Math.abs(l.cos)<.1||Math.abs(l.cos)>=1||![-1,1].includes(l.side)||Math.abs(a.degrees+l.side*Math.sign(l.cos)*180)>1e-8)throw Error("invalid reverse fold law")}
  if(a.curve!==undefined){const c=a.curve;if(!Array.isArray(c)||c.length<2||c.length>1025||c.some((v,i)=>!Array.isArray(v)||v.length!==2||!v.every(Number.isFinite)||Math.abs(v[1])>360||(i>0&&v[0]<=c[i-1][0]))||c[0][0]!==0||Math.abs(c[0][1])>1e-9||c.at(-1)[0]!==1||Math.abs(c.at(-1)[1]-a.degrees)>1e-8)throw Error("invalid joint trajectory")}
  return {...a,o:a.axis[0],d:unit(sub(a.axis[1],a.axis[0]))}
 }
@@ -1581,16 +1623,17 @@ function validateAction(a){
  const joints=chain?a.joints.map(validateJoint):[validateJoint(a)];
  const {o,d}=joints[0];
  if(a.plane){if(a.plane.normal.length!==3||!Number.isFinite(a.plane.offset)||a.plane.normal.some(x=>!Number.isFinite(x))||Math.hypot(...a.plane.normal)<E)throw Error("invalid cut plane");if(Math.abs(dot(a.plane.normal,d))>1e-7||Math.abs(dot(a.plane.normal,o)-a.plane.offset)>1e-7)throw Error("hinge not on cut plane")}
+ if(a.stackReference!==undefined&&(!Array.isArray(a.stackReference)||a.stackReference.length!==3||!a.stackReference.every(Number.isFinite)||Math.hypot(...a.stackReference)<E))throw Error("invalid stack reference");
  return {...a,o,d,joints}
 }
 const jointTravel=j=>j.curve?j.curve.slice(1).reduce((s,v,i)=>s+Math.abs(v[1]-j.curve[i][1]),0):Math.abs(j.degrees);
 function angularTravel(a){return a.joints?a.joints.reduce((s,j)=>s+jointTravel(j),0):jointTravel(a)}
-function jointAngle(j,t){if(!j.curve)return j.degrees*t;const c=j.curve;if(t<=0)return c[0][1];if(t>=1)return c.at(-1)[1];let lo=0,hi=c.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(c[m][0]<=t)lo=m;else hi=m}const [a,x]=c[lo],[b,y]=c[hi];return x+(y-x)*(t-a)/(b-a)}
+function jointAngle(j,t){if(j.law){const {cos,side}=j.law;return t>=1?j.degrees:t<=0?0:-side*2*Math.atan(Math.tan(Math.PI/2*t)/cos)*180/PI}if(!j.curve)return j.degrees*t;const c=j.curve;if(t<=0)return c[0][1];if(t>=1)return c.at(-1)[1];let lo=0,hi=c.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(c[m][0]<=t)lo=m;else hi=m}const [a,x]=c[lo],[b,y]=c[hi];return x+(y-x)*(t-a)/(b-a)}
 
 function pose(face,a,t){
  if(!a)return face;
  const transform=(p,vector=false)=>{let v=p;for(let i=a.joints.length-1;i>=0;i--){const j=a.joints[i];v=rotate(v,vector?[0,0,0]:j.o,j.d,jointAngle(j,t)*PI/180)}return v};
- return {...face,vertices:face.vertices.map(v=>({uv:v.uv,p:transform(v.p)})),top:transform(face.top,true),stackNormal:a.rotateStackNormal?transform(face.stackNormal,true):face.stackNormal}
+ return {...face,vertices:face.vertices.map(v=>({uv:v.uv,p:transform(v.p)})),top:transform(face.top,true),stackNormal:a.rotateStackNormal?transform(a.stackReference?unit(a.stackReference):face.stackNormal,true):face.stackNormal}
 }
 function compileRecipe(recipe){
  if(!recipe.sheets?.length||!recipe.steps?.length)throw Error("empty recipe");
@@ -1781,7 +1824,7 @@ function createRigidPresentation(compiled,profiles,options={}){
   }return depth(a)-depth(b)||a.layer-b.layer};
   let body="";
   for(const q of orderLayerFaces(m,u>=1-E?layers.snapshots[stage]:u<=E&&stage>0?layers.snapshots[stage-1]:null,eye,order)){const facing=dot(q.normal,eye),color=facing>=0?q.material.front:q.material.back,p=q.v.map(pr),shade=.035+.16*(1-Math.abs(facing));body+='<polygon points="'+pts(p)+'" fill="'+color+'" stroke="'+color+'" stroke-width=".36" stroke-linejoin="round"/><polygon points="'+pts(p)+'" fill="#142f3b" opacity="'+num(shade)+'"/>';
-   for(let j=0;j<q.v.length;j++){const k=(j+1)%q.v.length,A=q.vertices[j].uv,B=q.vertices[k].uv,c=options.initialCrease,crease=c&&Math.abs(A[c.axis]-c.value)<E&&Math.abs(B[c.axis]-c.value)<E;if(crease&&stage===c.firstStep&&u<.01)continue;body+='<path d="M'+p[j].map(num).join(",")+'L'+p[k].map(num).join(",")+'" fill="none" stroke="#344c55" stroke-opacity="'+(crease&&stage===c.unfoldStep?.38:.52)+'" stroke-width=".85" stroke-linecap="round"/>'}
+   for(let j=0;j<q.v.length;j++){const k=(j+1)%q.v.length,A=q.vertices[j].uv,B=q.vertices[k].uv,c=options.initialCrease,crease=c&&Math.abs(A[c.axis]-c.value)<E&&Math.abs(B[c.axis]-c.value)<E;if(crease&&stage===c.firstStep&&u<.01)continue;if(options.hiddenCreases?.some(h=>(stage<h.beforeStep||stage===h.beforeStep&&h.atStart&&u<1e-9)&&Math.abs(dot(h.normal,A)-h.offset)<1e-8&&Math.abs(dot(h.normal,B)-h.offset)<1e-8))continue;body+='<path d="M'+p[j].map(num).join(",")+'L'+p[k].map(num).join(",")+'" fill="none" stroke="#344c55" stroke-opacity="'+(crease&&stage===c.unfoldStep?.38:.52)+'" stroke-width=".85" stroke-linecap="round"/>'}
   }return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 310"><rect width="480" height="310" fill="#e4eceb"/>'+body+'</svg>'
  }
  return {stepCameras,scene,frameBounds,layerAudit:()=>layers,presentationAudit:k=>({kind:profiles[k].kind,camera:stepCameras[k],...quality(k,stepCameras[k])})}
@@ -2088,6 +2131,61 @@ const linkedProfiles=linkedPleatRecipe.steps.map(s=>({kind:s.kind,view:"side-obl
 
 return {linkedPleatRecipe,linkedProfiles,pleatTarget,pleatSolution,pleatPath,pleatTrajectory};
 })();
+const reverseEngine=(()=>{
+const {dot,sub}=rigid;
+// Exact symmetric reverse fold of one four-crease vertex. No cuts or deformation.
+function reverseFoldCommand({creaseSlope,sideTag="side",partTag="part"}){
+ if(!Number.isFinite(creaseSlope)||Math.abs(creaseSlope)<.2||Math.abs(creaseSlope)>5)throw Error("invalid reverse-fold geometry");
+ const cos=creaseSlope/Math.hypot(1,creaseSlope),mode=cos>0?"inside":"outside";
+ const axis=[[0,0,0],[0,0,1]],actions=[];
+ for(const side of [-1,1]){
+  const root={axis,degrees:side*90},diagonal={axis:[[0,0,0],[side,0,creaseSlope]],degrees:-side*Math.sign(cos)*180,law:{kind:"symmetric-reverse",cos,side}};
+  // All final layer references point in +X; they are not the paper face normals.
+  actions.push({select:{[sideTag]:side,[partTag]:"body"},joints:[root],rotateStackNormal:true,stackReference:[0,-side,0]},
+  {select:{[sideTag]:side,[partTag]:"tip"},joints:[root,diagonal],rotateStackNormal:true,stackReference:[0,side,0]})
+ }
+ const order=mode==="inside"?[0,1,3,2]:[1,0,2,3];
+ return {kind:mode+"-reverse-fold",actions:order.map(i=>actions[i]),mode,creaseSlope};
+}
+function auditReverseBranch(compiled,step,{mode,sideTag="side",partTag="part"}){
+ let minMargin=Infinity,maxCenterError=0,samples=0;
+ for(let i=1;i<128;i++){
+  const f=compiled.sample(step,i/128),tips=f.filter(q=>q.tags[partTag]==="tip"),body=f.filter(q=>q.tags[partTag]==="body");
+  if(tips.length!==2||body.length!==2)throw Error("reverse audit requires four panels");
+  const centers=tips.map(q=>q.vertices.reduce((a,b)=>b.uv[2]>a.uv[2]+1e-8||Math.abs(b.uv[2]-a.uv[2])<1e-8&&Math.abs(b.uv[0])<Math.abs(a.uv[0])?b:a));
+  maxCenterError=Math.max(maxCenterError,Math.hypot(...sub(centers[0].p,centers[1].p)));
+  for(const t of tips){const side=t.tags[sideTag],b=body.find(q=>q.tags[sideTag]===side),c=centers[tips.indexOf(t)].p,n=b.normal;const exterior=side*n[0]>=0?n:n.map(x=>-x);const d=dot(sub(c,b.v[0]),exterior);minMargin=Math.min(minMargin,mode==="inside"?-d:d)}
+  samples++
+ }
+ return {mode,samples,minMargin,maxCenterError,passed:minMargin> -1e-7&&maxCenterError<1e-7}
+}
+
+return {reverseFoldCommand,auditReverseBranch};
+})();
+const reverseData=(()=>{
+const {reverseFoldCommand}=reverseEngine;
+// Independent research models, one intact rectangular sheet per model.
+const axis=[[0,0,0],[0,0,1]],Z=1.5;
+const region=(side,part,v)=>({tags:{side,part},vertices:side===1?v:[...v].reverse().map(([x,y,z])=>[-x,y,z])});
+const center=degrees=>[-1,1].map(s=>({select:{side:s},axis,degrees:s*degrees,rotateStackNormal:true}));
+function makeReverseRecipe(slope){
+ if(Math.abs(slope)>=Z)throw Error("crease must meet the side edge");
+ const c=reverseFoldCommand({creaseSlope:slope}),id=c.mode+"-reverse-test";
+ return {id,sheets:[{material:{front:"#548CB3",back:"#F5E6CD",thicknessMm:.1,thicknessAssumed:true},regions:[-1,1].flatMap(s=>[
+ region(s,"body",[[0,0,-Z],[0,0,0],[1,0,slope],[1,0,-Z]]),
+ region(s,"tip",[[0,0,0],[0,0,Z],[1,0,Z],[1,0,slope]])
+ ])}],steps:[
+ {kind:"center-fold",ko:"가운데로 접기",en:"Fold the center",actions:center(90)},
+ {kind:"open-preparation",ko:"종이를 펼쳐 접을 공간 만들기",en:"Open the paper",actions:center(-90)},
+ {...c,ko:c.mode==="inside"?"끝부분을 안쪽으로 접기":"끝부분을 바깥쪽으로 감싸 접기",en:c.mode==="inside"?"Reverse the tip inside":"Wrap the tip outside"}
+ ]};
+}
+const reverseRecipes=[makeReverseRecipe(1),makeReverseRecipe(-1)];
+const reverseProfiles=recipe=>recipe.steps.map(s=>({kind:s.kind,view:"side-oblique",focus:s.kind.includes("reverse")?"tip panels":"center crease",fixed:"hinge vertex",target:"shared tip and layer relation",cameraRange:{az:[.55,.8,1.05,1.3],el:[.35,.55,.75]}}));
+const reverseVisual=recipe=>({hiddenCreases:[{normal:[1,0,0],offset:0,beforeStep:0,atStart:true},...[-1,1].map(s=>({normal:[-s*recipe.steps[2].creaseSlope,0,1],offset:0,beforeStep:2,atStart:true}))]});
+
+return {reverseRecipes,makeReverseRecipe,reverseProfiles,reverseVisual};
+})();
 const dart=(()=>{
 const {compileRecipe,auditRecipe}=rigid;const {createRigidPresentation}=rigidView;const {dartRecipe,dartPresentation,dartVisual}=recipeData;const {auditContacts}=contacts;const estimateThickness=layersEngine.thicknessEstimate;
 // Data-only dart recipe; common kinematics and visual engines drive the app.
@@ -2191,6 +2289,7 @@ return {scene,stages};
 const {models,thumbnail}=(()=>{
 const basicModel=d=>({steps:d.ops.length,camera:d.view,scene:(i,u,o)=>basic.scene(d,i,u,o),labels:d.ops.map(x=>[x.ko,x.en])});
 const models={
+...Object.fromEntries(reverseData.reverseRecipes.map(r=>[r.id,createRecipeModel(r,reverseData.reverseProfiles(r),reverseData.reverseVisual(r))])),
 "linked-pleat-test":createRecipeModel(linkedPleatRecipe,linkedProfiles),
 ...Object.fromEntries(basic.designs.map(d=>[d.id,basicModel(d)])),
 ...Object.fromEntries(flatRecipes.map(r=>[r.id,createRecipeModel(r)])),
@@ -2234,9 +2333,9 @@ function Plan({id,lang}){let c=byGroup(id),items=foldResearch.filter(r=>r.group=
 function Scene({model,step,animated=false}){const baseCamera=model.stepCameras?.[step]||model.camera;const [phase,setPhase]=useState(animated?0:1),[camera,setCamera]=useState(baseCamera),drag=useRef(null),[once,setOnce]=useState(0);useEffect(()=>{setCamera(baseCamera)},[model,step]);useEffect(()=>{if(!animated){setPhase(1);return}const mq=matchMedia("(prefers-reduced-motion: reduce)");let frame,start=performance.now(),last=-100;const tick=now=>{if(now-last>32){last=now;let q=mq.matches&&!once?1:Math.max(0,Math.min(1,((now-start)%5700-850)/2350));if(mq.matches&&once&&now-start>=5700){setPhase(1);return}setPhase(q*q*(3-2*q))}frame=requestAnimationFrame(tick)};frame=requestAnimationFrame(tick);return()=>cancelAnimationFrame(frame)},[model,step,animated,once]);
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));const move=(dx,dy)=>setCamera(c=>({az:clamp(c.az+dx*.003,baseCamera.az-.35,baseCamera.az+.35),el:clamp(c.el+dy*.003,baseCamera.el-.25,baseCamera.el+.25)}));const svg=model.scene(step,animated?phase:1,camera);return h("div",{className:"fold-stage",tabIndex:0,role:"img","aria-label":"Folded paper model",onPointerDown:e=>{if(!e.isPrimary)return;e.currentTarget.setPointerCapture(e.pointerId);drag.current={x:e.clientX,y:e.clientY,dist:0}},onPointerMove:e=>{if(!drag.current)return;const d=drag.current,dx=e.clientX-d.x,dy=e.clientY-d.y;move(dx,dy);drag.current={x:e.clientX,y:e.clientY,dist:d.dist+Math.abs(dx)+Math.abs(dy)}},onPointerUp:()=>{if(drag.current?.dist<4&&animated&&matchMedia("(prefers-reduced-motion: reduce)").matches)setOnce(x=>x+1);drag.current=null},onPointerCancel:()=>{drag.current=null},onKeyDown:e=>{const d={ArrowLeft:[-15,0],ArrowRight:[15,0],ArrowUp:[0,15],ArrowDown:[0,-15]}[e.key];if(d){e.preventDefault();move(...d)}},dangerouslySetInnerHTML:{__html:svg}})}
 function Detail({r,lang,progress,saved,toggle}){const m=models[r?.id];if(!r||!m)return h(Empty,null,tr(lang,"작품을 찾을 수 없어요.","Work not found."));let p=progress[r.id];return h(React.Fragment,null,h(Back,{to:r.category==="origami"&&!r.engineOnly?"origami/"+groupOf(r):"lab"},r.category==="origami"&&!r.engineOnly?name(byGroup(groupOf(r)),lang):tr(lang,"연구실","Lab")),h("div",{className:"detail"},h("div",null,h(Scene,{model:m,step:m.steps-1})),h("div",{className:"detail-copy"},h("span",{className:"tag"},r.engineOnly?tr(lang,"형태 연구 · 기능 미구현","Shape study"):tr(lang,"개발 체험 · 실물 검증 전","Development trial · untested")),h("h1",null,name(r,lang)),h("p",{className:"muted"},lang==="en"?r.goalEn:r.goalKo),h("div",{className:"facts"},h("div",null,h("span",null,tr(lang,"제작 단계","Steps")),h("strong",null,m.steps)),h("div",null,h("span",null,tr(lang,"준비물","Materials")),h("strong",null,(lang==="en"?r.materialsEn:r.materialsKo)||tr(lang,"A4 종이 한 장","One A4 sheet")))),r.functionNote?h("p",{className:"status-note"},lang==="en"?r.functionNoteEn||"Physical comparison pending":r.functionNote):null,h("div",{className:"detail-actions"},h(Link,{className:"primary",to:"make/"+r.id+(p&&!p.completed?"/resume":"")},p&&!p.completed?tr(lang,"이어서 만들기","Continue"):tr(lang,"만들기 시작","Start making")),h(Button,{className:"secondary",onClick:()=>toggle(r.id)},saved.includes(r.id)?tr(lang,"♥ 저장됨","♥ Saved"):tr(lang,"♡ 저장하기","♡ Save"))),r.print?h("a",{className:"secondary",href:r.print,target:"_blank",rel:"noopener"},tr(lang,"인쇄 도안","Print patterns")):null,h("p",{className:"muted"},tr(lang,"실물 제작과 기능 비교는 아직 검증 전입니다.","Physical function and comparison remain untested.")))))}
-function Player({r,lang,resume,progress,save}){const m=models[r?.id];const [step,setStep]=useState(()=>resume?Math.min(m.steps-1,Math.max(0,progress[r.id]?.step||0)):0),[done,setDone]=useState(false);useEffect(()=>{save(r.id,{step,completed:done,updated:Date.now()})},[r.id,step,done]);return h("div",{className:"player"},h(Back,{to:"craft/"+r.id},name(r,lang)),h("div",{className:"section-head"},h("h1",null,name(r,lang)),h("strong",null,done?tr(lang,"완성","Done"):(step+1)+" / "+m.steps)),h("div",{className:"step-progress",role:"progressbar","aria-valuenow":step+1,"aria-valuemin":0,"aria-valuemax":m.steps},h("i",{style:{width:100*(step+1)/m.steps+"%"}})),h(Scene,{key:step,model:m,step,animated:!done}),h("p",{className:"muted",style:{textAlign:"center",fontSize:11,margin:"0"}},"v0.27 · 공작 엔진"),h("p",{className:"muted step-caption"},done?tr(lang,"완성 형태를 비교해 보세요.","Compare your completed work."):m.labels[step]?.[lang==="en"?1:0]),h("div",{className:"player-controls"},h(Button,{className:"secondary",disabled:step===0&&!done,onClick:()=>{if(done)setDone(false);else setStep(s=>s-1)}},tr(lang,"이전","Previous")),h(Button,{className:"primary",onClick:()=>{if(done)go("craft/"+r.id);else if(step===m.steps-1)setDone(true);else setStep(s=>s+1)}},done?tr(lang,"작품으로","Back to work"):step===m.steps-1?tr(lang,"완료","Finish"):tr(lang,"다음 단계","Next step"))))}
+function Player({r,lang,resume,progress,save}){const m=models[r?.id];const [step,setStep]=useState(()=>resume?Math.min(m.steps-1,Math.max(0,progress[r.id]?.step||0)):0),[done,setDone]=useState(false);useEffect(()=>{save(r.id,{step,completed:done,updated:Date.now()})},[r.id,step,done]);return h("div",{className:"player"},h(Back,{to:"craft/"+r.id},name(r,lang)),h("div",{className:"section-head"},h("h1",null,name(r,lang)),h("strong",null,done?tr(lang,"완성","Done"):(step+1)+" / "+m.steps)),h("div",{className:"step-progress",role:"progressbar","aria-valuenow":step+1,"aria-valuemin":0,"aria-valuemax":m.steps},h("i",{style:{width:100*(step+1)/m.steps+"%"}})),h(Scene,{key:step,model:m,step,animated:!done}),h("p",{className:"muted",style:{textAlign:"center",fontSize:11,margin:"0"}},"v0.28 · 공작 엔진"),h("p",{className:"muted step-caption"},done?tr(lang,"완성 형태를 비교해 보세요.","Compare your completed work."):m.labels[step]?.[lang==="en"?1:0]),h("div",{className:"player-controls"},h(Button,{className:"secondary",disabled:step===0&&!done,onClick:()=>{if(done)setDone(false);else setStep(s=>s-1)}},tr(lang,"이전","Previous")),h(Button,{className:"primary",onClick:()=>{if(done)go("craft/"+r.id);else if(step===m.steps-1)setDone(true);else setStep(s=>s+1)}},done?tr(lang,"작품으로","Back to work"):step===m.steps-1?tr(lang,"완료","Finish"):tr(lang,"다음 단계","Next step"))))}
 function My({lang,progress,saved}){const all=recipes.filter(r=>models[r.id]);return h(React.Fragment,null,h("h1",null,tr(lang,"내 작품","My crafts")),...[[tr(lang,"만드는 중","In progress"),all.filter(r=>progress[r.id]&&!progress[r.id].completed)],[tr(lang,"완성한 작품","Completed"),all.filter(r=>progress[r.id]?.completed)],[tr(lang,"저장한 작품","Saved"),all.filter(r=>saved.includes(r.id))]].map(([title,items])=>h(Section,{key:title,title},items.length?h(Cards,{items,lang,progress}):h(Empty,null,tr(lang,"아직 작품이 없어요.","No works yet.")))))}
-function Settings({lang,setLang}){return h(React.Fragment,null,h("h1",null,tr(lang,"설정","Settings")),h("div",{className:"settings"},h("div",{className:"line"},h("strong",null,tr(lang,"언어","Language")),h("select",{value:lang,onChange:e=>setLang(e.target.value),className:"control"},h("option",{value:"ko"},"한국어"),h("option",{value:"en"},"English"))),h("div",{className:"line"},h("strong",null,"Workshop"),h("span",null,"React SPA · v0.27")),h("div",{className:"line"},h(Link,{to:"lab",className:"textlink"},tr(lang,"공작 연구실","Research lab")))))}
-function App(){const [parts,setParts]=useState(route),[lang,setLangState]=useState(()=>{try{return localStorage.getItem("workshop.lang")==="en"?"en":"ko"}catch{return "ko"}}),[progress,setProgress]=useState(()=>read("workshop.progress",{})),[saved,setSaved]=useState(()=>read("workshop.favorites",[]));const [page="home",id,mode]=parts;useEffect(()=>{const fn=()=>{setParts(route());window.scrollTo(0,0)};window.addEventListener("hashchange",fn);return()=>window.removeEventListener("hashchange",fn)},[]);const setLang=v=>{setLangState(v);try{localStorage.setItem("workshop.lang",v)}catch{}};useEffect(()=>{document.documentElement.lang=lang},[lang]);const save=(id,p)=>setProgress(old=>{const next={...old,[id]:p};write("workshop.progress",next);return next});const toggle=id=>setSaved(old=>{const next=old.includes(id)?old.filter(x=>x!==id):[...old,id];write("workshop.favorites",next);return next});const nav=[["home","⌂","홈","Home"],["browse","▦","전체 공작","Explore"],["my","♡","내 작품","My crafts"],["settings","⚙","설정","Settings"]];const active=["category","origami","craft","make","origami-plan","fold-plan","lab"].includes(page)?"browse":page;const links=()=>nav.map(([p,s,k,e])=>h(Link,{key:p,to:p,"aria-current":active===p?"page":undefined},h("span",{className:"nav-symbol","aria-hidden":true},s),h("span",null,tr(lang,k,e))));let view;const shared={lang,progress};if(page==="make"&&models[id]&&byId(id))return h("main",{className:"player-shell"},h(Player,{key:id+"/"+mode,r:byId(id),resume:mode==="resume",...shared,save}));switch(page){case "browse":view=h(Browse,{...shared});break;case "category":view=id==="origami"?h(Origami,{lang}):h(Browse,{...shared});break;case "origami":view=h(Group,{id,...shared});break;case "origami-plan":case "fold-plan":view=h(Plan,{id,lang});break;case "craft":view=h(Detail,{key:id,r:byId(id),...shared,saved,toggle});break;case "my":view=h(My,{...shared,saved});break;case "settings":view=h(Settings,{lang,setLang});break;case "lab":view=h(React.Fragment,null,h("h1",null,tr(lang,"공작 연구실","Studio lab")),h("p",{className:"muted"},tr(lang,"검증 전 연구 모형","Unverified research models")),h(Cards,{items:lab,...shared}));break;default:view=h(Home,{...shared})}const brand=()=>h(Link,{to:"home",className:"brand"},h("img",{className:"logo",src:"assets/workshop-icon.svg",alt:"",width:40,height:40}),tr(lang,"워크숍","Workshop"));return h(React.Fragment,null,h("div",{className:"layout"},h("aside",null,brand(),h("nav",{className:"nav","aria-label":"Main navigation"},links()),h("p",{className:"aside-note"},h(Link,{to:"lab",className:"textlink"},tr(lang,"공작 연구실","Studio lab")))),h("main",null,h("header",{className:"top"},brand(),h("span",{className:"eyebrow"},"THE WORKSHOP"),h("select",{value:lang,onChange:e=>setLang(e.target.value),"aria-label":"Language"},h("option",{value:"ko"},"한국어"),h("option",{value:"en"},"English"))),h("div",{key:page+"/"+(id||""),id:"content"},view),h("p",{className:"build-label"},"Workshop v0.27 · 양면 단색 · React · "+origami.length+tr(lang,"개 제작 체험"," trials")))),h("nav",{className:"bottom","aria-label":"Main navigation"},links()))}
+function Settings({lang,setLang}){return h(React.Fragment,null,h("h1",null,tr(lang,"설정","Settings")),h("div",{className:"settings"},h("div",{className:"line"},h("strong",null,tr(lang,"언어","Language")),h("select",{value:lang,onChange:e=>setLang(e.target.value),className:"control"},h("option",{value:"ko"},"한국어"),h("option",{value:"en"},"English"))),h("div",{className:"line"},h("strong",null,"Workshop"),h("span",null,"React SPA · v0.28")),h("div",{className:"line"},h(Link,{to:"lab",className:"textlink"},tr(lang,"공작 연구실","Research lab")))))}
+function App(){const [parts,setParts]=useState(route),[lang,setLangState]=useState(()=>{try{return localStorage.getItem("workshop.lang")==="en"?"en":"ko"}catch{return "ko"}}),[progress,setProgress]=useState(()=>read("workshop.progress",{})),[saved,setSaved]=useState(()=>read("workshop.favorites",[]));const [page="home",id,mode]=parts;useEffect(()=>{const fn=()=>{setParts(route());window.scrollTo(0,0)};window.addEventListener("hashchange",fn);return()=>window.removeEventListener("hashchange",fn)},[]);const setLang=v=>{setLangState(v);try{localStorage.setItem("workshop.lang",v)}catch{}};useEffect(()=>{document.documentElement.lang=lang},[lang]);const save=(id,p)=>setProgress(old=>{const next={...old,[id]:p};write("workshop.progress",next);return next});const toggle=id=>setSaved(old=>{const next=old.includes(id)?old.filter(x=>x!==id):[...old,id];write("workshop.favorites",next);return next});const nav=[["home","⌂","홈","Home"],["browse","▦","전체 공작","Explore"],["my","♡","내 작품","My crafts"],["settings","⚙","설정","Settings"]];const active=["category","origami","craft","make","origami-plan","fold-plan","lab"].includes(page)?"browse":page;const links=()=>nav.map(([p,s,k,e])=>h(Link,{key:p,to:p,"aria-current":active===p?"page":undefined},h("span",{className:"nav-symbol","aria-hidden":true},s),h("span",null,tr(lang,k,e))));let view;const shared={lang,progress};if(page==="make"&&models[id]&&byId(id))return h("main",{className:"player-shell"},h(Player,{key:id+"/"+mode,r:byId(id),resume:mode==="resume",...shared,save}));switch(page){case "browse":view=h(Browse,{...shared});break;case "category":view=id==="origami"?h(Origami,{lang}):h(Browse,{...shared});break;case "origami":view=h(Group,{id,...shared});break;case "origami-plan":case "fold-plan":view=h(Plan,{id,lang});break;case "craft":view=h(Detail,{key:id,r:byId(id),...shared,saved,toggle});break;case "my":view=h(My,{...shared,saved});break;case "settings":view=h(Settings,{lang,setLang});break;case "lab":view=h(React.Fragment,null,h("h1",null,tr(lang,"공작 연구실","Studio lab")),h("p",{className:"muted"},tr(lang,"검증 전 연구 모형","Unverified research models")),h(Cards,{items:lab,...shared}));break;default:view=h(Home,{...shared})}const brand=()=>h(Link,{to:"home",className:"brand"},h("img",{className:"logo",src:"assets/workshop-icon.svg",alt:"",width:40,height:40}),tr(lang,"워크숍","Workshop"));return h(React.Fragment,null,h("div",{className:"layout"},h("aside",null,brand(),h("nav",{className:"nav","aria-label":"Main navigation"},links()),h("p",{className:"aside-note"},h(Link,{to:"lab",className:"textlink"},tr(lang,"공작 연구실","Studio lab")))),h("main",null,h("header",{className:"top"},brand(),h("span",{className:"eyebrow"},"THE WORKSHOP"),h("select",{value:lang,onChange:e=>setLang(e.target.value),"aria-label":"Language"},h("option",{value:"ko"},"한국어"),h("option",{value:"en"},"English"))),h("div",{key:page+"/"+(id||""),id:"content"},view),h("p",{className:"build-label"},"Workshop v0.28 · 양면 단색 · React · "+origami.length+tr(lang,"개 제작 체험"," trials")))),h("nav",{className:"bottom","aria-label":"Main navigation"},links()))}
 class AppBoundary extends React.Component{constructor(p){super(p);this.state={error:null}}static getDerivedStateFromError(error){return {error}}render(){return this.state.error?h("main",null,h("h1",null,"앱 오류"),h("p",null,String(this.state.error.message)),h(Button,{onClick:()=>location.reload()},"다시 열기")):this.props.children}}
 createRoot(document.getElementById("root")).render(h(AppBoundary,null,h(App)));
