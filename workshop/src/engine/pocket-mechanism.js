@@ -6,11 +6,12 @@ export function pocketRay(i,phase,size=1){
  return z?[size*x,size*s,size*z*c]:[size*x*(1-s*s)/(1+s*s),size*2*s/(1+s*s),0]
 }
 export function validatePocketMechanism(m){
- if(!["waterbomb","preliminary"].includes(m?.kind)||!Number.isInteger(m.panel)||m.panel<0||m.panel>(m.kind==="preliminary"?7:5)||!Number.isFinite(m.size)||m.size<=0||![m.from,m.to].every(v=>Number.isFinite(v)&&v>=0&&v<=1)||m.from===m.to)throw Error("invalid pocket mechanism");
+ if(!["waterbomb","preliminary","squash"].includes(m?.kind)||!Number.isInteger(m.panel)||m.panel<0||m.panel>(m.kind==="preliminary"?7:m.kind==="squash"?3:5)||!Number.isFinite(m.size)||m.size<=0||![m.from,m.to].every(v=>Number.isFinite(v)&&v>=0&&v<=1)||m.from===m.to)throw Error("invalid pocket mechanism");
  return m
 }
 export function pocketPoint(uv,m,t){
  if(m.kind==="preliminary")return preliminaryPoint(uv,m,t);
+ if(m.kind==="squash")return squashPoint(uv,m,t);
  const i=m.panel,j=(i+1)%6,[a,b]=rays[i],[c,d]=rays[j],x=uv[0]/m.size,z=uv[2]/m.size,det=a*d-b*c;
  const u=(d*x-c*z)/det,v=(a*z-b*x)/det;
  if(Math.abs(uv[1])>1e-8||u< -1e-8||v< -1e-8||u+v>1+1e-8)throw Error("point outside pocket sector");
@@ -49,3 +50,13 @@ function preliminaryRegions(size=1){return squareRays.map(([x,z],i)=>({tags:{pan
 function preliminaryCommand({from=0,to=1,size=1}={}){return {kind:"collapse-preliminary",actions:[7,0,1,2,6,5,4,3].map(panel=>({select:{panel},mechanism:validatePocketMechanism({kind:"preliminary",panel,size,from,to})}))}}
 
 export {preliminaryRegions,preliminaryCommand,preliminaryRays};
+
+// Squash one folded triangular packet: four connected rigid sectors.
+// The two shared diagonal endpoints remain fixed while the free corner
+// travels from upright to the opposite fixed corner; the two halves spread.
+function squashPoint(uv,m,t){
+ const x=uv[0]/m.size,z=Math.abs(uv[2])/m.size,theta=(m.from+(m.to-m.from)*t)*Math.PI/2,si=Math.sin(theta),co=Math.cos(theta);
+ if(Math.abs(uv[1])>1e-8||x< -1e-8||x+z>1+1e-8||(m.panel<2?uv[2]<-1e-8:uv[2]>1e-8)||(m.panel%2===0?z>x+1e-8:x>z+1e-8))throw Error("point outside squash sector");
+ const A=[0,co,si],D=[0,0,1],M=[(m.panel<2?1:-1)*Math.sqrt(si/(2*(1+si))),co/(2*(1+si)),.5],W=m.panel%2===0?[2*z,x-z,0]:[2*x,0,z-x];
+ return [0,1,2].map(i=>m.size*(W[0]*M[i]+W[1]*A[i]+W[2]*D[i]))
+}
