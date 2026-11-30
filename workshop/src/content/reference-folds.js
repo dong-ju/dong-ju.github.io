@@ -1,5 +1,5 @@
 import {reverseRecipes} from "./reverse-recipes.js";
-import {pocketRegions,pocketCommand} from "../engine/pocket-mechanism.js";
+import {pocketRegions,pocketCommand,preliminaryRegions,preliminaryCommand} from "../engine/pocket-mechanism.js";
 // Traditional folding techniques. Internal fixtures only.
 const material={front:"#719DA5",back:"#F2E5C9",widthMm:150,heightMm:150,thicknessMm:.1,thicknessAssumed:true};
 const sheet={material,regions:[{tags:{},vertices:[[-1,0,0],[0,0,1],[1,0,0],[0,0,-1]]}]};
@@ -151,4 +151,16 @@ const a=c.sample(0,1),b=c.sample(2,1);check(a.every(q=>b.some(p=>p.tags.side===q
 
 referenceFoldModels.push(...reverseReferenceFolds);
 referenceFoldCatalog.push(...[{"id":"reference-inside-reverse","category":"origami","group":"geometry","ko":"안쪽 뒤집어 접기","en":"Inside reverse fold","level":2,"status":"trial","engineOnly":true,"featured":false,"steps":5,"goalKo":"끝을 두 겹 사이에 넣어 접습니다. 90° 준비 동작 연구이며 완전한 눌러 접기 선 만들기는 미검증입니다.","goalEn":"Reverse tip inside. 90-degree preparation; fully flattened precrease not verified.","materialsKo":"양면 단색 직사각형 종이 1장 (2:3)","materialsEn":"One two-color rectangular sheet (2:3)","quality":"geometry-tested","physical":"not-tested","rights":"traditional-technique","functionStatus":"engine-test"},{"id":"reference-outside-reverse","category":"origami","group":"geometry","ko":"바깥쪽 뒤집어 접기","en":"Outside reverse fold","level":2,"status":"trial","engineOnly":true,"featured":false,"steps":5,"goalKo":"끝을 바깥쪽으로 감싸 접습니다. 90° 준비 동작 연구이며 완전한 눌러 접기 선 만들기는 미검증입니다.","goalEn":"Reverse tip outside. 90-degree preparation; fully flattened precrease not verified.","materialsKo":"양면 단색 직사각형 종이 1장 (2:3)","materialsEn":"One two-color rectangular sheet (2:3)","quality":"geometry-tested","physical":"not-tested","rights":"traditional-technique","functionStatus":"engine-test"}]);
-export {referenceFolds,verifyReferenceFold,referenceFoldCatalog,referenceFoldModels,complexReferenceFolds,verifyComplexReference,reverseReferenceFolds,verifyReverseReference};
+
+// The traditional square base uses all four crease lines.
+const squareBase={id:"reference-square-base",sheets:[{material:complexMaterial,regions:preliminaryRegions()}],steps:[
+...precrease("sqDiagA",[1,0,-1],[[-1,0,-1],[1,0,1]],180,"top","첫 번째 대각선 접기","Valley fold first diagonal"),
+...precrease("sqDiagB",[1,0,1],[[-1,0,1],[1,0,-1]],-180,"top","두 번째 대각선 접기","Valley fold second diagonal"),
+...precrease("sqMidA",[0,0,1],[[-1,0,0],[1,0,0]],180,"bottom","가운데를 반대 방향으로 접기","Mountain fold first midline"),
+...precrease("sqMidB",[1,0,0],[[0,0,-1],[0,0,1]],-180,"bottom","나머지 가운데도 반대 방향으로 접기","Mountain fold second midline"),
+{...preliminaryCommand(),ko:"네 꼭짓점을 모아 작은 정사각형 만들기",en:"Collapse all four corners into a square"}]};
+function verifySquareBase(r,c,check){const f=c.sample(8,1),near=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i]))<1e-7;check(f.length===8,"eight intact sectors");check(f.every(q=>q.v.every(v=>Math.abs(v[2])<1e-7)),"flat final packet");for(const u of [[1,0,1],[-1,0,1],[-1,0,-1],[1,0,-1]]){const v=f.flatMap(q=>q.vertices).filter(v=>near(v.uv,u));check(v.length>0&&v.every(w=>near(w.p,[0,Math.SQRT2,0])),"original corner reaches common open tip");}for(const i of [1,3,5,7])check(c.sample(i,1).every(q=>q.vertices.every(v=>near(v.p,v.uv))),"unfold restores square");const mid=f.flatMap(q=>q.v);for(const u of [[Math.SQRT1_2,Math.SQRT1_2,0],[-Math.SQRT1_2,Math.SQRT1_2,0]])check(mid.some(v=>near(v,u)),"square side landmark");}
+
+referenceFoldModels.push(squareBase);
+referenceFoldCatalog.push({"id":"reference-square-base","category":"origami","group":"geometry","ko":"사각 기본형","en":"Preliminary square base","level":2,"status":"trial","engineOnly":true,"featured":false,"steps":9,"goalKo":"대각선 두 줄과 가운데 두 줄을 접었다 펼친 뒤 네 꼭짓점을 모아 작은 정사각형을 만듭니다.","goalEn":"Precrease both diagonals and both midlines, then bring the four corners together.","materialsKo":"15×15cm 양면 단색 색종이 한 장","materialsEn":"One 15 cm square sheet","quality":"geometry-tested","physical":"not-tested","rights":"traditional-technique","functionStatus":"engine-test"});
+export {referenceFolds,verifyReferenceFold,referenceFoldCatalog,referenceFoldModels,complexReferenceFolds,verifyComplexReference,reverseReferenceFolds,verifyReverseReference,squareBase,verifySquareBase};
