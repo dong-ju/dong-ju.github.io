@@ -75,3 +75,32 @@
   }
 ]
 ```
+
+## 2차 — 주름 및 물폭탄 기본형
+- 참고: https://origami.me/beginners-guide/ 및 https://origamidiagrams.com/learn/waterbomb-base/
+- Z자 주름: 세 겹의 연결 및 끝 변 위치 검증.
+- 물폭탄: 필수 세 접기 선을 실제 접었다 펴고 삼각형으로 모으는 일곱 단계. 참고 자료의 추가 수직 중간선은 생략(이 모델의 붕괴에는 불필요). 층 순서 오류 수정.
+- 기존 pocket 예제는 실제 squash fold(한 플랩을 벌려 다른 형태로 평탄화)가 아니라 같은 물폭탄 모양으로 복귀하는 모델이므로 squash 검증 완료 아님. 뒤집어 접기는 실제 도해와 접는 준비 과정이 달라 검증 완료 아님.
+- 전체 npm/실물/브라우저 검사 미수행.
+```json
+[
+  {
+    "id": "reference-pleat",
+    "steps": 2,
+    "checks": 3,
+    "frames": 34,
+    "contactFrames": 146,
+    "crossings": 0,
+    "layers": true
+  },
+  {
+    "id": "reference-waterbomb-base",
+    "steps": 7,
+    "checks": 8,
+    "frames": 119,
+    "contactFrames": 583,
+    "crossings": 0,
+    "layers": true
+  }
+]
+```
