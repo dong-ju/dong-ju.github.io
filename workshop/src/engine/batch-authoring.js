@@ -31,22 +31,48 @@ export function batchCandidate(raw){
 }
 // Evaluate independently so one malformed item never aborts remaining items.
 // Keep variants as candidates, but only one representative per signature.
-export function runBatch(items){
+// Checkpoint data contains input and completed rows. Restore replays input, not
+// untrusted rendered HTML. An optional trusted local signature index is explicit.
+export function createBatchQueue(items,known=[]){
  if(!Array.isArray(items)||!items.length||items.length>MAX)throw Error("Batch must contain 1–24 drafts");
- const rows=[],ids=new Set(),groups=new Map();
- for(let i=0;i<items.length;i++){
-  const raw=items[i];let row;
-  try{
-   const d=normalizeCandidate(raw);
-   if(ids.has(d.id))throw Error("Duplicate candidate ID");
-   ids.add(d.id);row=batchCandidate(d);
-   if(row.status==="passed"){const prev=groups.get(row.signature);if(prev){row.status="variant";row.variantOf=prev}else groups.set(row.signature,row.id)}
-  }catch(e){row={id:typeof raw?.id==="string"?raw.id.slice(0,60):"item-"+(i+1),ko:typeof raw?.ko==="string"?raw.ko.slice(0,100):"",status:"error",error:String(e.message)}}
-  rows.push({...row,index:i});
- }
- const count=status=>rows.filter(r=>r.status===status).length;
- return {schema:1,rows,summary:{total:rows.length,representatives:count("passed"),variants:count("variant"),failed:count("failed"),errors:count("error"),published:0,physicalVerified:0}}
+ if(!Array.isArray(known)||known.length>10000||known.some(v=>typeof v?.id!=="string"||!(/^[a-z0-9-]{1,60}$/).test(v.id)||typeof v.signature!=="string"||v.signature.length>4096))throw Error("Invalid candidate index");
+ return {items:copy(items),known:copy(known),rows:[],cursor:0,ids:new Set(known.map(v=>v.id)),groups:new Map(known.map(v=>[v.signature,v.id]))}
 }
+export function diagnoseRow(row){
+ if(row.status==="error"){const e=row.error||"";return /Duplicate/.test(e)?["duplicate-id"]: /Crease must divide/.test(e)?["crease-outside"]: /Only the final/.test(e)?["nonflat-prefix"]: /color/i.test(e)?["invalid-color"]:["invalid-input"]}
+ if(row.status!=="failed")return [];
+ const r=row.report;return [...(!r.geometry?["geometry"]:[]),...(!r.contact?["crossing"]:[]),...(!r.layers?["layer-order"]:[]),...r.extra.filter(v=>!v.passed).map(v=>v.kind==="retention"?"retention":"insertion")].filter((v,i,a)=>a.indexOf(v)===i)
+}
+export function advanceBatch(q){
+ if(q.cursor>=q.items.length)return false;
+ const i=q.cursor,raw=q.items[i];let row;
+ try{
+  const d=normalizeCandidate(raw);
+  if(q.ids.has(d.id))throw Error("Duplicate candidate ID");
+  q.ids.add(d.id);row=batchCandidate(d);
+  if(row.status==="passed"){const prev=q.groups.get(row.signature);if(prev){row.status="variant";row.variantOf=prev}else q.groups.set(row.signature,row.id)}
+ }catch(e){row={id:typeof raw?.id==="string"?raw.id.slice(0,60):"item-"+(i+1),ko:typeof raw?.ko==="string"?raw.ko.slice(0,100):"",status:"error",error:String(e.message)}}
+ q.rows.push({...row,index:i,diagnostics:diagnoseRow(row)});q.cursor++;return true
+}
+export function batchSnapshot(q){
+ const rows=q.rows.slice(),count=status=>rows.filter(r=>r.status===status).length;
+ return {schema:1,rows,summary:{total:q.items.length,representatives:count("passed"),variants:count("variant"),failed:count("failed"),errors:count("error"),published:0,physicalVerified:0},processed:q.cursor,complete:q.cursor===q.items.length}
+}
+export function checkpointBatch(q){return {schema:1,kind:"workshop-batch-checkpoint",items:copy(q.items),known:copy(q.known),processed:q.cursor}}
+export function restoreBatch(checkpoint){
+ if(checkpoint?.schema!==1||checkpoint.kind!=="workshop-batch-checkpoint"||!Number.isInteger(checkpoint.processed))throw Error("Invalid checkpoint");
+ const q=createBatchQueue(checkpoint.items,checkpoint.known);
+ if(checkpoint.processed<0||checkpoint.processed>q.items.length)throw Error("Invalid checkpoint position");
+ while(q.cursor<checkpoint.processed)advanceBatch(q);
+ return q
+}
+export function mergeCandidateIndex(known,result){
+ const next=new Map(known.map(v=>[v.id,v]));
+ for(const r of result.rows)if(r.status==="passed"||r.status==="variant")next.set(r.id,{id:r.id,signature:r.signature});
+ if(next.size>10000)throw Error("Candidate index limit exceeded");
+ return [...next.values()]
+}
+export function runBatch(items){const q=createBatchQueue(items);while(advanceBatch(q)){}return batchSnapshot(q)}
 export function exportBatch(result,{includeVariants=false}={}){
  const selected=result.rows.filter(r=>r.status==="passed"||includeVariants&&r.status==="variant");
  return {schema:1,kind:"workshop-candidate-batch",summary:result.summary,candidates:selected.map(r=>({...r.content,signature:r.signature,variantOf:r.variantOf||null})),report:result.rows.map(({content,...row})=>row)};
