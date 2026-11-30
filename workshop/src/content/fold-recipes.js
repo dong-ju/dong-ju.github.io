@@ -5,7 +5,7 @@ const zaxis=[[0,0,0],[0,0,1]];
 const corner=(s,k)=>action({side:s},[[0,0,0],[s*k,0,1]],s*180,{plane:{normal:[s,0,-k],offset:0},stack:"top",reverseOrder:true});
 const wing=s=>action({side:s},[[0,B,0],[0,B,1]],-s*85,{plane:{normal:[0,1,0],offset:B},tag:{wing:true},stack:"top",rotateStackNormal:true});
 const step=(kind,ko,en,actions)=>({kind,ko,en,actions});
-export const dartRecipe={id:"parallel-dart",sheets:[{material:{front:"#528EB5",back:"#F5E6CD",widthMm:210,heightMm:297},regions:[
+export const dartRecipe={id:"parallel-dart",sheets:[{material:{front:"#528EB5",back:"#F5E6CD",widthMm:210,heightMm:297,thicknessMm:.1,thicknessAssumed:true},regions:[
 {tags:{side:-1},vertices:[[-W,0,0],[-W,0,2],[0,0,2],[0,0,0]]},
 {tags:{side:1},vertices:[[0,0,0],[0,0,2],[W,0,2],[W,0,0]]}
 ]}],steps:[
@@ -21,7 +21,7 @@ step("open-wing","오른쪽 날개 펼치기","Open right wing",[wing(1)])
 ]};
 // Independent data-only recipe to test reuse: traditional triangular corner fold.
 // Not a new released craft.
-export const creaseRecipe={id:"engine-crease-test",sheets:[{material:{front:"#91B4A0",back:"#F5E6CD"},regions:[{tags:{},vertices:[[-1,0,-1],[-1,0,1],[1,0,1],[1,0,-1]]}]}],steps:[
+export const creaseRecipe={id:"engine-crease-test",sheets:[{material:{front:"#91B4A0",back:"#F5E6CD",thicknessMm:.1,thicknessAssumed:true},regions:[{tags:{},vertices:[[-1,0,-1],[-1,0,1],[1,0,1],[1,0,-1]]}]}],steps:[
 step("align-corner","모서리 접기","Fold corner",[action({},[[0,0,-1],[1,0,0]],180,{plane:{normal:[1,0,-1],offset:1},tag:{flap:true},reverseOrder:true})]),
 step("unfold","펼치기","Unfold",[action({flap:true},[[0,0,-1],[1,0,0]],-180,{reverseOrder:true})])
 ]};
@@ -41,7 +41,7 @@ export const dartPresentation=[
 export const dartVisual={initialCrease:{axis:0,value:0,firstStep:0,unfoldStep:1},stackGroup:{tag:"side",fromStep:6,axis:0}};
 
 // Authoring shorthand for flat corner folds. Converts paper-local 2D crease data to world hinge commands.
-const flatRecipe=spec=>({id:spec.id,sheets:[{material:spec.material,regions:[{tags:{},vertices:[...spec.paper].reverse().map(([x,z])=>[x,0,z])}]}],steps:spec.steps.map(o=>{const [x,z]=o.a,[X,Z]=o.b,normal=[-o.side*(Z-z),0,o.side*(X-x)];return step("align-corner",o.ko,o.en,[action({},[[x,0,z],[X,0,Z]],-o.side*180,{plane:{normal,offset:normal[0]*x+normal[2]*z},reverseOrder:true})])})});
+const flatRecipe=spec=>({id:spec.id,sheets:[{material:{...spec.material,thicknessMm:.1,thicknessAssumed:true},regions:[{tags:{},vertices:[...spec.paper].reverse().map(([x,z])=>[x,0,z])}]}],steps:spec.steps.map(o=>{const [x,z]=o.a,[X,Z]=o.b,normal=[-o.side*(Z-z),0,o.side*(X-x)];return step("align-corner",o.ko,o.en,[action({},[[x,0,z],[X,0,Z]],-o.side*180,{plane:{normal,offset:normal[0]*x+normal[2]*z},reverseOrder:true})])})});
 export const flatRecipes=[
   {
     "id": "tulip-basic",
