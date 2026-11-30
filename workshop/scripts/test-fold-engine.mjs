@@ -27,3 +27,17 @@ assert.ok(auditLayers(linked).passed);
 for(const f of linked.sample(1,1))for(const v of f.vertices)assert.ok(Math.hypot(...sub(v.p,v.uv))<1e-7);
 const broken=structuredClone(linkedPleatRecipe);broken.steps[0].actions[1].joints.shift();assert.throws(()=>compileRecipe(broken),/linked hinge constraint failed/);
 const linkedModel=createRecipeModel(linkedPleatRecipe,linkedProfiles);for(let k=0;k<linkedModel.steps;k++)for(let j=0;j<=16;j++)assert.ok(!/NaN|Infinity|undefined/.test(linkedModel.scene(k,j/16,linkedModel.stepCameras[k])));
+
+import {solveHingeTargets,resolveHingeTargets} from "../src/engine/hinge-solver.js";
+import {pleatTarget,pleatSolution} from "../src/content/linked-pleat.js";
+const cloneSpec=s=>JSON.parse(JSON.stringify(s));
+const multiSpec=cloneSpec(pleatTarget);
+multiSpec.targets.push({point:[1,0,0],target:[.5,Math.sqrt(3)/2,0],joints:[multiSpec.targets[0].joints[0]]});
+const multi=resolveHingeTargets(multiSpec);
+const mirror=cloneSpec(pleatTarget);mirror.variables=mirror.variables.map(v=>({min:-v.max,max:-v.min,initial:-v.initial}));const mirrored=resolveHingeTargets(mirror);
+const impossible=cloneSpec(pleatTarget);impossible.targets[0].target=[4,0,0];const noSolution=solveHingeTargets(impossible);
+const conflicting=cloneSpec(multiSpec);conflicting.targets.push({...conflicting.targets[0],target:[1.5,0,0]});const conflict=solveHingeTargets(conflicting);
+const invalid=cloneSpec(pleatTarget);invalid.targets[0].joints[0].variable=99;
+
+assert.ok(pleatSolution.converged);assert.ok(Math.abs(pleatSolution.angles[0]-60)<1e-5);assert.ok(Math.abs(pleatSolution.angles[1]+120)<1e-5);
+assert.ok(multi.converged);assert.ok(Math.abs(mirrored.angles[0]+60)<1e-5);assert.ok(Math.abs(mirrored.angles[1]-120)<1e-5);assert.ok(!noSolution.converged);assert.ok(!conflict.converged);assert.throws(()=>solveHingeTargets(invalid));assert.throws(()=>resolveHingeTargets(impossible));
