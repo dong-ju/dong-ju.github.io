@@ -1,3 +1,4 @@
+import {assemblyRecipe,assemblyProfiles,assemblyVisual} from "./content/assembly-recipes.js";
 import {pocketRecipe,pocketProfiles,pocketVisual} from "./content/pocket-recipes.js";
 import {reverseRecipes,reverseProfiles,reverseVisual} from "./content/reverse-recipes.js";
 import {linkedPleatRecipe,linkedProfiles} from "./content/linked-pleat.js";
@@ -10,6 +11,7 @@ import * as plane from "./plane-engine.js";
 import * as moon from "./moon-engine.js";
 const basicModel=d=>({steps:d.ops.length,camera:d.view,scene:(i,u,o)=>basic.scene(d,i,u,o),labels:d.ops.map(x=>[x.ko,x.en])});
 export const models={
+"paper-insert-test":createRecipeModel(assemblyRecipe,assemblyProfiles,assemblyVisual),
 "waterbomb-pocket-test":createRecipeModel(pocketRecipe,pocketProfiles,pocketVisual),
 ...Object.fromEntries(reverseRecipes.map(r=>[r.id,createRecipeModel(r,reverseProfiles(r),reverseVisual(r))])),
 "linked-pleat-test":createRecipeModel(linkedPleatRecipe,linkedProfiles),
