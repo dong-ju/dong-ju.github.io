@@ -86,3 +86,8 @@ for(const s of templateSpecs){const d=templateDraft(s.id),r=buildTemplate(d);ass
 const shortGateDraft=templateDraft("retention");shortGateDraft.params.flap=.5;assert.ok(!buildTemplate(shortGateDraft).report.passed);
 const invalidTemplate=templateDraft("inside");invalidTemplate.params.slope=0;assert.throws(()=>buildTemplate(invalidTemplate));
 const snapFaces=[[[0,0],[100,0],[100,100],[0,100]]];for(const [p,k] of [[[.3,.4],"corner"],[[50,1],"midpoint"],[[25,1],"edge"],[[30,30],"free"]])assert.equal(snapCreasePoint(p,snapFaces,2).kind,k);
+
+import {candidateSignature,exampleBatch,parseBatch,runBatch,exportBatch} from "../src/engine/batch-authoring.js";
+const batchItems=exampleBatch(),batchVariant=JSON.parse(JSON.stringify(batchItems[0]));batchVariant.id="color-variant";batchVariant.front="#FFDD11";batchVariant.width*=2;batchVariant.height*=2;batchVariant.steps=batchVariant.steps.map(s=>({...s,a:s.a.map(x=>x*2),b:s.b.map(x=>x*2)}));assert.equal(candidateSignature(batchVariant),candidateSignature(batchItems[0]));
+const batchGate=templateDraft("retention");batchGate.id="bad-gate";batchGate.params.flap=.5;
+const batchResult=runBatch(parseBatch(JSON.stringify([...batchItems,batchVariant,batchGate,{schema:99},batchItems[0]])));assert.deepEqual(batchResult.summary,{total:11,representatives:7,variants:1,failed:1,errors:2,published:0,physicalVerified:0});assert.equal(exportBatch(batchResult).candidates.length,7);assert.equal(exportBatch(batchResult,{includeVariants:true}).candidates.length,8);assert.throws(()=>runBatch(Array(25).fill(batchItems[0])));
