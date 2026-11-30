@@ -1,0 +1,170 @@
+{
+  "version": "0.28",
+  "frames": 408,
+  "results": [
+    {
+      "id": "parallel-dart",
+      "steps": 9,
+      "contactFrames": 545,
+      "crossings": 0,
+      "layerPairs": 125
+    },
+    {
+      "id": "tulip-basic",
+      "steps": 3,
+      "contactFrames": 219,
+      "crossings": 0,
+      "layerPairs": 18
+    },
+    {
+      "id": "envelope-pocket",
+      "steps": 4,
+      "contactFrames": 292,
+      "crossings": 0,
+      "layerPairs": 38
+    },
+    {
+      "id": "linked-pleat-test",
+      "steps": 2,
+      "contactFrames": 146,
+      "crossings": 0,
+      "layerPairs": 0
+    },
+    {
+      "id": "inside-reverse-test",
+      "steps": 3,
+      "contactFrames": 183,
+      "crossings": 0,
+      "layerPairs": 8
+    },
+    {
+      "id": "outside-reverse-test",
+      "steps": 3,
+      "contactFrames": 183,
+      "crossings": 0,
+      "layerPairs": 8
+    }
+  ],
+  "branches": [
+    {
+      "id": "inside-reverse-test",
+      "slope": 1,
+      "geometry": {
+        "frames": 771,
+        "maxAreaError": 3.552713678800501e-15,
+        "maxEdgeError": 1.1102230246251565e-15,
+        "maxTransitionError": 0,
+        "maxSeamError": 1.6653345369377348e-15,
+        "sharedPoints": 30840,
+        "missing": 0,
+        "passed": true
+      },
+      "contact": {
+        "frames": 183,
+        "crossings": 0
+      },
+      "layers": {
+        "pairs": 8,
+        "passed": true
+      },
+      "branch": {
+        "mode": "inside",
+        "samples": 127,
+        "minMargin": 0.018407307376393046,
+        "maxCenterError": 1.6653345369377348e-15,
+        "passed": true
+      },
+      "wrongBranchRejected": true
+    },
+    {
+      "id": "outside-reverse-test",
+      "slope": -1,
+      "geometry": {
+        "frames": 771,
+        "maxAreaError": 5.329070518200751e-15,
+        "maxEdgeError": 1.7763568394002505e-15,
+        "maxTransitionError": 0,
+        "maxSeamError": 1.6653345369377348e-15,
+        "sharedPoints": 30840,
+        "missing": 0,
+        "passed": true
+      },
+      "contact": {
+        "frames": 183,
+        "crossings": 0
+      },
+      "layers": {
+        "pairs": 8,
+        "passed": true
+      },
+      "branch": {
+        "mode": "outside",
+        "samples": 127,
+        "minMargin": 0.018407307376393046,
+        "maxCenterError": 1.6653345369377348e-15,
+        "passed": true
+      },
+      "wrongBranchRejected": true
+    },
+    {
+      "id": "inside-reverse-test",
+      "slope": 0.5,
+      "geometry": {
+        "frames": 771,
+        "maxAreaError": 3.552713678800501e-15,
+        "maxEdgeError": 8.881784197001252e-16,
+        "maxTransitionError": 0,
+        "maxSeamError": 2.1094237467877974e-15,
+        "sharedPoints": 30840,
+        "missing": 0,
+        "passed": true
+      },
+      "contact": {
+        "frames": 183,
+        "crossings": 0
+      },
+      "layers": {
+        "pairs": 8,
+        "passed": true
+      },
+      "branch": {
+        "mode": "inside",
+        "samples": 127,
+        "minMargin": 0.014726511253690809,
+        "maxCenterError": 2.1094237467877974e-15,
+        "passed": true
+      },
+      "wrongBranchRejected": true
+    },
+    {
+      "id": "outside-reverse-test",
+      "slope": -0.5,
+      "geometry": {
+        "frames": 771,
+        "maxAreaError": 3.552713678800501e-15,
+        "maxEdgeError": 8.881784197001252e-16,
+        "maxTransitionError": 0,
+        "maxSeamError": 2.1094237467877974e-15,
+        "sharedPoints": 30840,
+        "missing": 0,
+        "passed": true
+      },
+      "contact": {
+        "frames": 183,
+        "crossings": 0
+      },
+      "layers": {
+        "pairs": 8,
+        "passed": true
+      },
+      "branch": {
+        "mode": "outside",
+        "samples": 127,
+        "minMargin": 0.014726511253690814,
+        "maxCenterError": 2.1094237467877974e-15,
+        "passed": true
+      },
+      "wrongBranchRejected": true
+    }
+  ]
+}
