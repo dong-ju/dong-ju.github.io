@@ -137,3 +137,19 @@
   }
 ]
 ```
+
+## 4차 — 사각 기본형
+- 참고 https://origamidiagrams.com/learn/preliminary-base/ , https://www.origami-instructions.com/origami-square-base.html
+- 네 접기 선 준비, 여덟 섹터 연동, 네 꼭짓점 일치, 1/4 크기의 정사각형 및 최종 네 겹 검사. 각 단계별 면적과 경계 보존 검사.
+- 180° 역접기 준비 및 실제 눌러 접기는 미해결. 전체 npm 및 브라우저, 실물 미검증.
+```json
+{
+  "steps": 9,
+  "geometryFrames": 1161,
+  "contacts": 729,
+  "crossings": 0,
+  "layerDepth": 4,
+  "targetChecks": 12,
+  "renderFrames": 153
+}
+```
