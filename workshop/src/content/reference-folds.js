@@ -1,3 +1,4 @@
+import {reverseRecipes} from "./reverse-recipes.js";
 import {pocketRegions,pocketCommand} from "../engine/pocket-mechanism.js";
 // Traditional folding techniques. Internal fixtures only.
 const material={front:"#719DA5",back:"#F2E5C9",widthMm:150,heightMm:150,thicknessMm:.1,thicknessAssumed:true};
@@ -136,4 +137,18 @@ function verifyComplexReference(r,c,check){const f=c.sample(r.steps.length-1,1);
 
 referenceFoldModels.push(...complexReferenceFolds);
 referenceFoldCatalog.push(...[{"id":"reference-pleat","category":"origami","group":"geometry","ko":"주름 접기 (Z자)","en":"Pleat fold","level":2,"status":"trial","engineOnly":true,"featured":false,"steps":2,"goalKo":"한 방향으로 접고 반대 방향으로 되접어 세 겹의 주름을 만듭니다.","goalEn":"Fold and reverse direction into three connected layers.","materialsKo":"15×15cm 양면 단색 색종이 한 장","materialsEn":"One 15 cm square sheet","quality":"geometry-tested","physical":"not-tested","rights":"traditional-technique","functionStatus":"engine-test"},{"id":"reference-waterbomb-base","category":"origami","group":"geometry","ko":"물폭탄 기본형","en":"Waterbomb base","level":2,"status":"trial","engineOnly":true,"featured":false,"steps":7,"goalKo":"대각선 두 줄과 가운데 접기 선을 만든 뒤 삼각 기본형으로 모읍니다.","goalEn":"Precrease both diagonals and one midline, then collapse to a triangle.","materialsKo":"15×15cm 양면 단색 색종이 한 장","materialsEn":"One 15 cm square sheet","quality":"geometry-tested","physical":"not-tested","rights":"traditional-technique","functionStatus":"engine-test"}]);
-export {referenceFolds,verifyReferenceFold,referenceFoldCatalog,referenceFoldModels,complexReferenceFolds,verifyComplexReference};
+// Reverse-fold practice: a 90-degree preparatory bend, not a fully flattened precrease.
+function referenceReverse(r){const mode=r.steps[2].mode,axis=[[0,0,0],[0,1,r.steps[2].creaseSlope]];
+const bend=(d,ko,en)=>({kind:"tip-precrease",ko,en,actions:[{select:{part:"tip"},axis,degrees:d,reverseOrder:true,stack:"top",rotateStackNormal:true}]});
+return {...r,id:"reference-"+mode+"-reverse",steps:[r.steps[0],bend(90,"두 겹의 끝부분을 접어 방향 잡기","Bend both tip layers to set the crease direction"),bend(-90,"끝부분을 되돌리기","Return the tip"),{...r.steps[1],ko:"가운데를 벌려 접을 공간 만들기",en:"Open the center to prepare the reverse"},{...r.steps[2],ko:mode==="inside"?"끝부분을 두 겹 사이로 밀어 넣기":"끝부분을 두 겹 바깥으로 감싸기",en:mode==="inside"?"Reverse the tip between the layers":"Reverse the tip around the exterior"}]};}
+const reverseReferenceFolds=reverseRecipes.map(referenceReverse);
+function verifyReverseReference(r,c,check){const mode=r.steps[4].mode;const final=c.sample(4,1),tips=final.filter(q=>q.tags.part==="tip"),body=final.filter(q=>q.tags.part==="body"),near=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i]))<1e-7;
+const tipTarget=[0,mode==="inside"?1.5:-1.5,0];check(tips.length===2&&body.length===2,"four continuous faces");for(const t of tips)check(t.v.some(v=>near(v,tipTarget)),"both center tip vertices reach target");
+const tr=tips.map(q=>q.layer),br=body.map(q=>q.layer);
+check(mode==="inside"?Math.min(...tr)>Math.min(...br)&&Math.max(...tr)<Math.max(...br):Math.min(...br)>Math.min(...tr)&&Math.max(...br)<Math.max(...tr),"inside/outside layer order");
+const a=c.sample(0,1),b=c.sample(2,1);check(a.every(q=>b.some(p=>p.tags.side===q.tags.side&&p.tags.part===q.tags.part&&q.vertices.every(v=>p.vertices.some(w=>near(w.uv,v.uv)&&near(w.p,v.p))))),"preparation returns to folded packet");
+}
+
+referenceFoldModels.push(...reverseReferenceFolds);
+referenceFoldCatalog.push(...[{"id":"reference-inside-reverse","category":"origami","group":"geometry","ko":"안쪽 뒤집어 접기","en":"Inside reverse fold","level":2,"status":"trial","engineOnly":true,"featured":false,"steps":5,"goalKo":"끝을 두 겹 사이에 넣어 접습니다. 90° 준비 동작 연구이며 완전한 눌러 접기 선 만들기는 미검증입니다.","goalEn":"Reverse tip inside. 90-degree preparation; fully flattened precrease not verified.","materialsKo":"양면 단색 직사각형 종이 1장 (2:3)","materialsEn":"One two-color rectangular sheet (2:3)","quality":"geometry-tested","physical":"not-tested","rights":"traditional-technique","functionStatus":"engine-test"},{"id":"reference-outside-reverse","category":"origami","group":"geometry","ko":"바깥쪽 뒤집어 접기","en":"Outside reverse fold","level":2,"status":"trial","engineOnly":true,"featured":false,"steps":5,"goalKo":"끝을 바깥쪽으로 감싸 접습니다. 90° 준비 동작 연구이며 완전한 눌러 접기 선 만들기는 미검증입니다.","goalEn":"Reverse tip outside. 90-degree preparation; fully flattened precrease not verified.","materialsKo":"양면 단색 직사각형 종이 1장 (2:3)","materialsEn":"One two-color rectangular sheet (2:3)","quality":"geometry-tested","physical":"not-tested","rights":"traditional-technique","functionStatus":"engine-test"}]);
+export {referenceFolds,verifyReferenceFold,referenceFoldCatalog,referenceFoldModels,complexReferenceFolds,verifyComplexReference,reverseReferenceFolds,verifyReverseReference};
