@@ -74,3 +74,9 @@ import {retentionRecipe,makeRetentionRecipe,retentionProbe,retentionProfiles,ret
 for(const r of [retentionRecipe,makeRetentionRecipe({angle:65,flapLength:.6})]){const c=compileRecipe(r);assert.ok(auditRecipe(c,Array.from({length:129},(_,i)=>i/128)).passed);assert.ok(auditContacts(c).passed);assert.ok(auditLayers(c).passed);for(const [i,k] of [2,3,4].entries())assert.ok(auditRetention(c,k,{...retentionProbe,expectedBlocked:i===1}).passed);const m=createRecipeModel(r,retentionProfiles,retentionVisual);for(let k=0;k<m.steps;k++)for(let j=0;j<=16;j++)assert.ok(!/NaN|Infinity|undefined/.test(m.scene(k,j/16,m.stepCameras[k])))}
 assert.ok(!auditRetention(compileRecipe(makeRetentionRecipe({flapLength:.01})),3,retentionProbe).passed);
 assert.throws(()=>gateCommand({select:{gate:true},axis:[[0,0,0],[0,0,0]],degrees:90}));
+
+import {newDraft,newFold,normalizeDraft,importDraft,buildDraft} from "../src/engine/authoring.js";
+const draft=newDraft();assert.deepEqual(importDraft(JSON.stringify(draft)),normalizeDraft(draft));assert.ok(buildDraft(draft).report.passed);
+const double=cloneSpec(draft);double.steps.push({ko:"아래쪽 접기",en:"Fold bottom",a:[-75,0],b:[75,0],side:1,angle:180});assert.ok(buildDraft(double).report.passed);
+for(const angle of [-180,70]){const x=cloneSpec(draft);x.steps[0].angle=angle;assert.ok(buildDraft(x).report.passed)}
+for(const mutate of [x=>x.steps[0].a[0]=x.steps[0].b[0]=1000,x=>x.front="<script>",x=>x.steps[0].b=x.steps[0].a,x=>{x.steps[0].angle=60;x.steps.push(newFold())},x=>x.width=1e5,x=>x.steps[0].side=0]){const x=cloneSpec(draft);mutate(x);assert.throws(()=>buildDraft(x))}
