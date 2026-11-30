@@ -1,4 +1,4 @@
-// v0.14: shape-only experiments excluded from developed works.
+// v0.15: functional comparison and engineering candidates.
 export const categories=[
   {
     "id": "origami",
@@ -7,6 +7,32 @@ export const categories=[
     "icon": "paper",
     "color": "#DCE9D9",
     "recipes": [
+      {
+        "id": "parallel-dart",
+        "category": "origami",
+        "group": "planes",
+        "ko": "평행 날개 다트 비행기",
+        "en": "Parallel-wing dart",
+        "level": 2,
+        "status": "trial",
+        "featured": true,
+        "goalKo": "두꺼운 앞부분과 평행 날개 접기선, 약 5° 상반각을 적용한 비행 후보. 기본 다트와 실측 비교 예정.",
+        "goalEn": "A flight candidate with a reinforced nose, parallel wing hinges and about 5° dihedral; comparison against a basic dart is pending.",
+        "functionStatus": "not-tested",
+        "functionNote": "기본 다트와 비행거리·체공시간·직진성을 비교",
+        "functionNoteEn": "Compare flight distance, time aloft and straightness against the basic dart.",
+        "quality": "unreviewed",
+        "rights": "pending",
+        "physical": "not-tested",
+        "artStatus": "model-derived",
+        "image": "assets/parallel-dart.svg",
+        "player": "parallel-dart-make.html",
+        "steps": 9,
+        "materialsKo": "A4 80g/㎡ 종이 한 장",
+        "materialsEn": "One A4 80 gsm sheet",
+        "paperFront": "assets/parallel-dart-front.svg",
+        "paperBack": "assets/parallel-dart-back.svg"
+      },
       {
         "id": "sailboat-basic",
         "category": "origami",
