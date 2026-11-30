@@ -68,3 +68,9 @@ assert.ok(!auditContacts(compileRecipe(makeAssemblyRecipe({lower:0,offset:.1})))
 assert.ok(!auditInsertion(compileRecipe(makeAssemblyRecipe({travel:3})),2,assemblyFrame).passed);
 const detached=cloneSpec(assemblyRecipe);detached.steps[2].actions[0].select={part:"receiver",side:1};assert.throws(()=>compileRecipe(detached),/translation must move whole sheet/);
 assert.throws(()=>insertCommand({select:{part:"insert"},direction:[0,0,0],depth:1}));
+
+import {auditRetention,gateCommand} from "../src/engine/retention.js";
+import {retentionRecipe,makeRetentionRecipe,retentionProbe,retentionProfiles,retentionVisual} from "../src/content/retention-recipes.js";
+for(const r of [retentionRecipe,makeRetentionRecipe({angle:65,flapLength:.6})]){const c=compileRecipe(r);assert.ok(auditRecipe(c,Array.from({length:129},(_,i)=>i/128)).passed);assert.ok(auditContacts(c).passed);assert.ok(auditLayers(c).passed);for(const [i,k] of [2,3,4].entries())assert.ok(auditRetention(c,k,{...retentionProbe,expectedBlocked:i===1}).passed);const m=createRecipeModel(r,retentionProfiles,retentionVisual);for(let k=0;k<m.steps;k++)for(let j=0;j<=16;j++)assert.ok(!/NaN|Infinity|undefined/.test(m.scene(k,j/16,m.stepCameras[k])))}
+assert.ok(!auditRetention(compileRecipe(makeRetentionRecipe({flapLength:.01})),3,retentionProbe).passed);
+assert.throws(()=>gateCommand({select:{gate:true},axis:[[0,0,0],[0,0,0]],degrees:90}));
