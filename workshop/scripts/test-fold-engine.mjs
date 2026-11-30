@@ -135,3 +135,7 @@ const {squashFold,verifySquashFold}=await import("../src/content/reference-folds
 
 const {petalFold,birdBase,verifyPetalBase}=await import("../src/content/reference-folds.js");
 for(const r of [petalFold,birdBase]){const c=compileRecipe(r);assert.ok(auditRecipe(c,Array.from({length:129},(_,i)=>i/128)).passed);assert.ok(auditContacts(c).passed);assert.ok(auditLayers(c).passed);verifyPetalBase(r,c,(ok,msg)=>assert.ok(ok,msg));}
+
+// Visual regression: internal mesh edges must not look like pre-existing creases.
+const {referenceFoldModels}=await import("../src/content/reference-folds.js");
+for(const r of referenceFoldModels){const m=createRecipeModel(r),first=m.scene(0,0,m.stepCameras[0]);assert.ok(!/data-edge="(?:fold|crease)"/.test(first),r.id+" initial mesh lines");assert.ok(/data-edge="boundary"/.test(first),r.id);assert.ok(/data-edge="fold"/.test(m.scene(0,.5,m.stepCameras[0])),r.id+" active crease");if(/valley|mountain|kite|cupboard|waterbomb|square|petal|bird/.test(r.id))assert.ok(/data-edge="crease"/.test(m.scene(1,1,m.stepCameras[1])),r.id+" unfolded crease memory");}
