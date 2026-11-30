@@ -1,0 +1,13 @@
+import {layers,stages,moonDisc} from "../moonlit.js";
+export {stages};
+export function scene(i,u,{az=.2,el=.12}={}){
+const rect=(x,y,w,h)=>"M"+x+" "+y+"H"+(x+w)+"V"+(y+h)+"H"+x+"Z",edges=[[0,0,160,9],[151,9,9,142],[0,151,160,9],[0,9,9,142]];
+function projected(z,x=0,y=0){return "matrix("+Math.cos(az)+" "+(Math.sin(el)*Math.sin(az))+" 0 "+Math.cos(el)+" "+(155+x-z*Math.sin(az))+" "+(45+y+z*Math.sin(el))+")"}
+const paper=(d,fill,z,x=0,y=0,op=1)=>'<g transform="'+projected(z,x,y)+'" opacity="'+op+'"><path d="'+d+'" fill="#172f36" fill-rule="evenodd" transform="translate(0 1)" opacity=".25"/><path d="'+d+'" fill="'+fill+'" fill-rule="evenodd" stroke="#244c3e" stroke-opacity=".2" stroke-width=".25"/></g>';
+function disc(z,x=0,y=0){return '<g transform="'+projected(z,x,y)+'"><circle cx="'+moonDisc.x+'" cy="'+moonDisc.y+'" r="'+moonDisc.r+'" fill="'+moonDisc.fill+'"/></g>'}
+function spacer(edge,z,offset=0){let [x,y,w,h]=edges[edge],body="";for(let k=0;k<=10;k+=2)body+=paper(rect(x,y,w,h),"#b6ad98",z-10+k+offset);return body}
+const st=stages[i];let body="";
+if(i<5){let l=st.type==="cut"?layers[st.index]:null;if(l){let q=Math.max(0,(u-.6)/.4);body+=paper(l.path,l.color,0);if(q<1)body+=paper(l.hole,l.color,0,65*q,-28*q,1-q);body+='<g transform="'+projected(0)+'"><path d="'+l.hole+'" fill="none" stroke="#f3e0af" stroke-width=".65" pathLength="1" stroke-dasharray="'+Math.min(1,u/.60)+' 1" opacity="'+(u<.75?1:0)+'"/></g>'}else{let q=Math.max(0,(u-.6)/.4);body+=paper(rect(64,9,80,80)+" M106 32a16 16 0 1 0 0 32a16 16 0 1 0 0-32Z",moonDisc.fill,0);body+=disc(0,45*q,-20*q);body+='<g transform="'+projected(0)+'"><circle cx="106" cy="48" r="16" fill="none" stroke="#997b4e" pathLength="1" stroke-dasharray="'+Math.min(1,u/.6)+' 1" opacity="'+(u<.75?1:0)+'"/></g>'}}
+else{let base=false,moon=false,added=new Set(),spacers=[];for(let j=5;j<i;j++){let s=stages[j];if(s.type==="base")base=true;if(s.type==="moon")moon=true;if(s.type==="layer")added.add(s.index);if(s.type==="spacer")spacers.push(s)}if(base||st.type==="base")body+=paper(layers[0].path,layers[0].color,0,0,st.type==="base"?-28*(1-u):0);if(moon||st.type==="moon")body+=disc(0,st.type==="moon"?40*(1-u):0,st.type==="moon"?-42*(1-u):0);for(let l=1;l<5;l++){let z=l*10;for(const s of spacers.filter(s=>s.index===l))body+=spacer(s.edge,z);if(st.type==="spacer"&&st.index===l)body+=spacer(st.edge,z,55*(1-u));if(added.has(l)||st.type==="layer"&&st.index===l)body+=paper(layers[l].path,layers[l].color,z+(st.type==="layer"&&st.index===l?75*(1-u):0));}}
+return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 270"><ellipse cx="235" cy="238" rx="105" ry="9" fill="#263e37" opacity=".09"/>'+body+'</svg>'}
+
