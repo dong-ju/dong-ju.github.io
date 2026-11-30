@@ -41,3 +41,10 @@ const invalid=cloneSpec(pleatTarget);invalid.targets[0].joints[0].variable=99;
 
 assert.ok(pleatSolution.converged);assert.ok(Math.abs(pleatSolution.angles[0]-60)<1e-5);assert.ok(Math.abs(pleatSolution.angles[1]+120)<1e-5);
 assert.ok(multi.converged);assert.ok(Math.abs(mirrored.angles[0]+60)<1e-5);assert.ok(Math.abs(mirrored.angles[1]-120)<1e-5);assert.ok(!noSolution.converged);assert.ok(!conflict.converged);assert.throws(()=>solveHingeTargets(invalid));assert.throws(()=>resolveHingeTargets(impossible));
+
+import {solveHingeTrajectory,targetAtPhase} from "../src/engine/hinge-solver.js";
+import {pleatPath,pleatTrajectory} from "../src/content/linked-pleat.js";
+assert.ok(pleatTrajectory.converged);assert.ok(pleatTrajectory.maxProbeError<=1e-4);
+for(let i=0;i<=256;i++){const u=i/256,faces=linked.sample(0,u),f=faces.find(f=>f.tags.panel===2),v=f.vertices.find(v=>Math.abs(v.uv[0]-2)<1e-8&&Math.abs(v.uv[2])<1e-8);assert.ok(Math.hypot(...sub(v.p,targetAtPhase(pleatPath.targets[0],u)))<=1e-4);const rev=linked.sample(1,1-u);for(const a of faces){const b=rev.find(f=>f.tags.panel===a.tags.panel);for(let j=0;j<a.v.length;j++)assert.ok(Math.hypot(...sub(a.v[j],b.v[j]))<1e-7)}}
+const unreachablePath=cloneSpec(pleatPath);unreachablePath.targets[0].target=[4,0,0];assert.ok(!solveHingeTrajectory(unreachablePath,{minSegments:8,maxSegments:16}).converged);
+const malformedCurve=cloneSpec(linkedPleatRecipe);malformedCurve.steps[0].actions[0].joints[0].curve[0][1]=4;assert.throws(()=>compileRecipe(malformedCurve),/invalid joint trajectory/);
