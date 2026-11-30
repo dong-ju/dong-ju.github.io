@@ -6,12 +6,14 @@ export function pocketRay(i,phase,size=1){
  return z?[size*x,size*s,size*z*c]:[size*x*(1-s*s)/(1+s*s),size*2*s/(1+s*s),0]
 }
 export function validatePocketMechanism(m){
- if(!["waterbomb","preliminary","squash"].includes(m?.kind)||!Number.isInteger(m.panel)||m.panel<0||m.panel>(m.kind==="preliminary"?7:m.kind==="squash"?3:5)||!Number.isFinite(m.size)||m.size<=0||![m.from,m.to].every(v=>Number.isFinite(v)&&v>=0&&v<=1)||m.from===m.to)throw Error("invalid pocket mechanism");
+ if(!["waterbomb","preliminary","squash","petal"].includes(m?.kind)||!Number.isInteger(m.panel)||m.panel<0||m.panel>(["preliminary","petal"].includes(m.kind)?7:m.kind==="squash"?3:5)||!Number.isFinite(m.size)||m.size<=0||![m.from,m.to].every(v=>Number.isFinite(v)&&v>=0&&v<=1)||m.from===m.to)throw Error("invalid pocket mechanism");
+ if(m.kind==="petal"&&(!["center","side"].includes(m.piece)||typeof m.front!=="boolean"||typeof m.back!=="boolean"||(m.piece==="center"&&!m.front)))throw Error("invalid petal mechanism");
  return m
 }
 export function pocketPoint(uv,m,t){
  if(m.kind==="preliminary")return preliminaryPoint(uv,m,t);
  if(m.kind==="squash")return squashPoint(uv,m,t);
+ if(m.kind==="petal")return petalPoint(uv,m,t);
  const i=m.panel,j=(i+1)%6,[a,b]=rays[i],[c,d]=rays[j],x=uv[0]/m.size,z=uv[2]/m.size,det=a*d-b*c;
  const u=(d*x-c*z)/det,v=(a*z-b*x)/det;
  if(Math.abs(uv[1])>1e-8||u< -1e-8||v< -1e-8||u+v>1+1e-8)throw Error("point outside pocket sector");
@@ -60,3 +62,18 @@ function squashPoint(uv,m,t){
  const A=[0,co,si],D=[0,0,1],M=[(m.panel<2?1:-1)*Math.sqrt(si/(2*(1+si))),co/(2*(1+si)),.5],W=m.panel%2===0?[2*z,x-z,0]:[2*x,0,z-x];
  return [0,1,2].map(i=>m.size*(W[0]*M[i]+W[1]*A[i]+W[2]*D[i]))
 }
+
+// Petal fold: six rigid moving sectors, exact side-vertex edge constraints.
+const petalK=2-Math.SQRT2,petalScale=Math.SQRT1_2;
+function petalMaterial(panel){const a=squareRays[panel],b=squareRays[(panel+1)%8],r=panel%2===0?a:b,d=panel%2===0?b:a;return {r,d,sign:[0,1,2,7].includes(panel)?1:-1};}
+function petalUV(panel,x,y){const {r,d}=petalMaterial(panel),v=Math.abs(x),w=(y-v)/2;return [v*r[0]+w*d[0],0,v*r[1]+w*d[1]];}
+function petalRegions(){return Array.from({length:8},(_,panel)=>{const {sign}=petalMaterial(panel),k=petalK,guide=([1,2,3,4].includes(panel)?"front":"back")+(sign===1?"-right":"-left");return [["top",[[0,0],[sign*k,k],[0,k]]],["center",[[0,k],[sign*k,k],[0,2]]],["side",[[sign*k,k],[sign,1],[0,2]]]].map(([piece,p])=>{let vertices=p.map(([x,y])=>petalUV(panel,x,y));const [a,b,c]=vertices;if((b[2]-a[2])*(c[0]-a[0])-(b[0]-a[0])*(c[2]-a[2])<0)vertices.reverse();return {tags:{panel,piece,guide},vertices}})}).flat();}
+function petalPoint(uv,m,t){const {r,d,sign}=petalMaterial(m.panel),k=petalK,det=r[0]*d[1]-r[1]*d[0],x=(uv[0]*d[1]-uv[2]*d[0])/det/m.size,y=x+2*(r[0]*uv[2]-r[1]*uv[0])/det/m.size;
+ const theta=(m.from+(m.to-m.from)*t)*Math.PI,h=theta/2,c=Math.cos(h),si=Math.sin(h),q=Math.SQRT2*c/k,u=2*k*q/(1+q*q),zSign=m.back?-1:1;
+ const A=[sign*k,k,0],R=[sign*q*u,k+u*c,zSign*u*si],D=m.front?[0,k+Math.SQRT2*Math.cos(theta),zSign*Math.SQRT2*Math.sin(theta)]:[0,2,0];
+ let out;if(m.piece==="center"){out=[sign*x,k+(y-k)*Math.cos(theta),zSign*(y-k)*Math.sin(theta)];}else{const ax=k,ay=k,bx=1,by=1,cx=0,cy=2,den=(by-cy)*(ax-cx)+(cx-bx)*(ay-cy),a=((by-cy)*(x-cx)+(cx-bx)*(y-cy))/den,b=((cy-ay)*(x-cx)+(ax-cx)*(y-cy))/den;out=A.map((v,i)=>a*v+b*R[i]+(1-a-b)*D[i]);}
+ return out.map(v=>v*m.size*petalScale);
+}
+function petalCommand(back=false){const triples=back?[[7,"side",true],[7,"center",true],[0,"side",false],[6,"side",true],[6,"center",true],[5,"side",false]]:[[1,"side",false],[2,"center",true],[2,"side",true],[4,"side",false],[3,"center",true],[3,"side",true]];return {kind:"petal",actions:triples.map(([panel,piece,front])=>({select:{panel,piece},stack:back?"bottom":"top",mechanism:{kind:"petal",panel,piece,front,back,size:1,from:0,to:1}}))}}
+
+export {petalRegions,petalCommand};
