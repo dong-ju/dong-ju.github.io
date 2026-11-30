@@ -104,3 +104,36 @@
   }
 ]
 ```
+
+## 3차 — 안/밖 뒤집기
+- 공개 참고: https://origamidiagrams.com/learn/inside-reverse-fold/ , https://origamidiagrams.com/learn/outside-reverse-fold/ , https://www.origami-instructions.com/origami-inside-and-outside-reverse-folds.html
+- 기존 직사각형 4면 역접기 예제에 90° 두 겹 준비 접기 및 복원 추가. 끝점 좌표, 안/밖 층 배치, 준비 동작 복원 및 역접기 연속 분기 검증.
+- 180° 완전 사전 접기는 층 순서 충돌이 발생하여 미해결. 90° 준비는 완전 사전 접기의 대체 완료로 판정하지 않는다. 기존 모델 전체 펼침 준비도 실제 손접기 방식과 차이가 있음.
+- 눌러 접기는 새 평탄 형태 및 올바른 층 배치가 필요하므로 기존 물폭탄의 개폐를 눌러 접기로 인정하지 않는다. 이번에 구현하지 못함.
+- 전체 npm/브라우저/실물 미검증.
+```json
+[
+  {
+    "id": "reference-inside-reverse",
+    "steps": 5,
+    "checks": 5,
+    "frames": 85,
+    "contactFrames": 257,
+    "crossings": 0,
+    "branchSamples": 127,
+    "branchPassed": true,
+    "layers": true
+  },
+  {
+    "id": "reference-outside-reverse",
+    "steps": 5,
+    "checks": 5,
+    "frames": 85,
+    "contactFrames": 257,
+    "crossings": 0,
+    "branchSamples": 127,
+    "branchPassed": true,
+    "layers": true
+  }
+]
+```
