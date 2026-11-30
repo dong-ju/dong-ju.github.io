@@ -9,6 +9,26 @@ export const categories=[
     "color": "#DCE9D9",
     "recipes": [
 {
+  "id": "dog-face",
+  "category": "origami",
+  "group": "animals",
+  "ko": "강아지 얼굴",
+  "en": "Dog face",
+  "level": 1,
+  "status": "trial",
+  "featured": true,
+  "steps": 4,
+  "goalKo": "정사각형 색종이 한 장으로 귀와 턱이 있는 강아지 얼굴을 접어요.",
+  "goalEn": "Fold a square sheet into a dog face with ears and a chin.",
+  "materialsKo": "양면 단색 정사각형 색종이 한 장 (15×15cm)",
+  "materialsEn": "One two-sided square sheet (15×15cm)",
+  "quality": "unreviewed",
+  "physical": "not-tested",
+  "rights": "pending",
+  "artStatus": "model-derived",
+  "functionStatus": "not-tested"
+},
+{
   "id": "gusset-paper-boat",
   "category": "origami",
   "group": "boats",
