@@ -310,3 +310,19 @@
   }
 ]
 ```
+
+## 8차 — 종이학 준비
+- 실제 공개 접기 순서: https://orikatado.com/crane/ (15~19단계), https://origamipenguin.com/crane-tutorial (17~19단계).
+- 새 기본형에서 양쪽 면의 네 아래 변을 각각 중앙으로 좁힘. 연결된 면을 함께 이동, 접기 선은 실제 동작에서 생성. 목표 변/꼭짓점 및 층 순서 검사.
+- 목·꼬리의 안쪽 뒤집어 접기, 머리와 날개는 미구현. 정식 작품 아님. 실제 브라우저 및 실물/전체 npm 미검증.
+```json
+{
+  "steps": 25,
+  "newSteps": 4,
+  "geometryFrames": 3225,
+  "contactFrames": 2041,
+  "crossings": 0,
+  "targetChecks": 14,
+  "renderFrames": 425
+}
+```
