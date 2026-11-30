@@ -1,27 +1,1558 @@
-// Workshop catalog. Planned recipes are not published instructions.
+// Curated catalog v0.7. Stable recipe IDs; excluded practice items are not published.
 export const categories=[
-["origami","종이접기","Origami","paper","#DCE9D9",["종이비행기","종이배","종이 상자"],["Paper airplane","Paper boat","Paper box"]],
-["papercraft","종이 모형","Paper models","cube","#DDE9EF",["정육면체","작은 집","자동차"],["Cube","Little house","Car"]],
-["cutting","종이 오리기","Paper cutting","cut","#F4E3D6",["하트","나뭇잎","눈꽃"],["Heart","Leaf","Snowflake"]],
-["paperdecor","종이 꾸미기","Paper art","flower","#EEDDE7",["종이 고리","입체 꽃","팝업 카드"],["Paper chain","Paper flower","Pop-up card"]],
-["clay","점토 공작","Clay","clay","#F0DDC6",["나뭇잎","거북이","공룡"],["Leaf","Turtle","Dinosaur"]],
-["blocks","블록 조립","Building blocks","blocks","#E1E7F4",["색상 탑","트럭","다리"],["Color tower","Truck","Bridge"]],
-["wood","나무 공작","Woodcraft","wood","#E9DFC9",["그림틀","자동차","풍차"],["Picture frame","Car","Windmill"]],
-["beads","비즈 공작","Beads","beads","#E5DEF4",["팔찌","꽃 장식","입체 동물"],["Bracelet","Flower ornament","3D animal"]],
-["knots","실과 매듭","Thread & knots","thread","#DFE9E5",["기본 매듭","책갈피","매듭 가방"],["Basic knot","Bookmark","Knotted bag"]],
-["knitting","뜨개질","Knitting & crochet","thread","#F0E0DC",["사슬 뜨기","뜨개 꽃","동물 인형"],["Chain stitch","Crochet flower","Animal doll"]],
-["fabric","천 공작","Fabric crafts","fabric","#E6E0EF",["펠트 꽃","작은 인형","가방"],["Felt flower","Small doll","Bag"]],
-["recycle","재활용 공작","Recycled crafts","cube","#DEE8D8",["연필꽂이","자동차","작은 무대"],["Pencil holder","Car","Small stage"]],
-["science","과학 공작","Science crafts","science","#E1E8F3",["바람개비","고무줄 자동차","움직이는 장난감"],["Pinwheel","Rubber-band car","Moving toy"]],
-["electronics","전자 공작","Electronics","science","#E0EAE4",["LED 조명","모터 모형","조명 도시"],["LED light","Motor model","Light-up city"]],
-["miniature","미니어처","Miniatures","house","#EEE2D4",["작은 책","작은 의자","골목 모형"],["Mini book","Tiny chair","Street model"]],
-["nature","자연물 공작","Nature crafts","leaf","#DDE9D2",["잎 찍기","압화 카드","입체 정원"],["Leaf print","Pressed flower card","Mini garden"]],
-["balloon","풍선 공작","Balloon crafts","balloon","#F4DFE1",["풍선 고리","꽃","복합 장식"],["Balloon ring","Flower","Balloon sculpture"]],
-["drawing","그림 그리기","Drawing","draw","#F1E8D1",["사과","물고기","원근 풍경"],["Apple","Fish","Perspective landscape"]]
-].map(([id,ko,en,icon,color,k,e])=>({id,ko,en,icon,color,recipes:k.map((ko,i)=>({id:id==="origami"&&i===0?"plane":id+"-"+(i+1),category:id,ko,en:e[i],level:i+1,status:id==="origami"&&i===0?"trial":"planned"}))}));
-
-const curriculum=[["origami",["강아지 얼굴","고양이 얼굴","종이 모자","여우","돛단배","종이컵","전통 상자","뛰는 개구리","전통 학","전통 백합"],["Dog face","Cat face","Paper hat","Fox","Sailboat","Paper cup","Traditional box","Jumping frog","Traditional crane","Traditional lily"]],["papercraft",["정육면체","삼각기둥","사각뿔","원기둥","작은 집","버스","기차","등대","우주기지","공룡 모형"],["Cube","Triangular prism","Square pyramid","Cylinder","Little house","Bus","Train","Lighthouse","Space station","Dinosaur model"]],["cutting",["하트","잎사귀","나비","별 장식","4방향 눈꽃","인형 연결 띠","6방향 눈꽃","꽃무늬 띠","겹친 숲 실루엣","대칭 창 장식"],["Heart","Leaf","Butterfly","Star ornament","Fourfold snowflake","Paper doll chain","Sixfold snowflake","Flower garland","Layered forest silhouette","Symmetric window decoration"]],["paperdecor",["색종이 고리","모자이크 카드","종이 부채","말아서 만드는 꽃","종이 엮기 매트","입체 꽃 카드","팝업 계단 카드","겹꽃 장식","팝업 정원","종이 띠 입체 그림"],["Paper chain","Mosaic card","Paper fan","Rolled flower","Woven paper mat","3D flower card","Pop-up stairs card","Layered flower","Pop-up garden","Paper strip relief"]],["clay",["작은 공","납작한 잎","달팽이","사과","버섯","거북이","고양이","작은 케이크","정원 미니어처","공룡 조형"],["Small ball","Flat leaf","Snail","Apple","Mushroom","Turtle","Cat","Mini cake","Mini garden","Dinosaur sculpture"]],["blocks",["색 탑","계단","작은 의자","아치 다리","트럭","작은 집","로봇","기차","도시 블록","가동 다리"],["Color tower","Stairs","Tiny chair","Arch bridge","Truck","Little house","Robot","Train","City blocks","Moving bridge"]],["wood",["막대 그림틀","받침대","나무 책갈피","연필꽂이","작은 다리","자동차","끼움 집","수납함","조립 풍차","작은 목조 가구"],["Stick frame","Stand","Wooden bookmark","Pencil holder","Small bridge","Car","Slot-fit house","Storage box","Windmill","Mini wooden furniture"]],["beads",["색 순서 줄","큰 비즈 팔찌","꽃 배열","별 배열","동물 픽셀판","두 줄 팔찌","입체 꽃 장식","기하 목걸이 장식","입체 동물","복합 기하 장식"],["Color sequence","Large bead bracelet","Flower pattern","Star pattern","Animal pixel board","Two-strand bracelet","3D flower ornament","Geometric pendant","3D animal","Geometric sculpture"]],["knots",["기본 매듭 장식","두 색 감기","세 줄 땋기","고리 장식","평매듭 팔찌","직조 책갈피","마크라메 장식","실 그림판","작은 매듭 가방","복합 직조 장식"],["Basic knot ornament","Two-color wrapping","Three-strand braid","Loop ornament","Square-knot bracelet","Woven bookmark","Macrame ornament","String art board","Small knotted bag","Woven decoration"]],["knitting",["손가락 뜨기 띠","사슬 뜨기 띠","작은 뜨개 사각","기초 컵받침","줄무늬 받침","뜨개 꽃","작은 파우치","원형 바구니","입체 공","동물 인형"],["Finger-knit strip","Chain stitch strip","Knitted square","Basic coaster","Striped coaster","Crochet flower","Mini pouch","Round basket","3D ball","Animal doll"]],["fabric",["붙이는 펠트 꽃","천 책갈피","간단한 주머니","바느질 카드","납작 인형","작은 쿠션","파우치","천 가랜드","입체 동물 인형","천 가방"],["Glued felt flower","Fabric bookmark","Simple pocket","Sewing card","Flat doll","Mini cushion","Pouch","Fabric garland","3D animal doll","Fabric bag"]],["recycle",["휴지심 꽃","상자 연필꽂이","종이 상자 집","종이관 동물","골판지 자동차","책상 정리함","상자 기차","인형 극장","재활용 도시","골판지 가동 무대"],["Cardboard tube flower","Box pencil holder","Box house","Tube animal","Cardboard car","Desk organizer","Box train","Puppet theater","Recycled city","Moving cardboard stage"]],["science",["균형 새","종이 바람개비","축으로 구르는 차","종이 낙하산","고무줄 구동 차","종이 글라이더","캠으로 움직이는 꽃","고무줄 진동 악기","기어 전달 모형","연결식 자동 장난감"],["Balancing bird","Paper pinwheel","Axle car","Paper parachute","Rubber-band car","Paper glider","Cam-driven flower","Rubber-band instrument","Gear model","Linked moving toy"]],["electronics",["LED 점등","스위치 점등","두 LED 분기","전구 그림판","모터 회전 모형","스위치 조명집","두 스위치 신호판","센서 조명","저전압 미니 도시","복합 조명 모형"],["LED light","Switch light","Two LED branches","Light picture board","Motor model","Switch-lit house","Two-switch signal board","Sensor light","Low-voltage mini city","Lighting model"]],["miniature",["작은 책","작은 상자","의자","테이블","침대","책장","작은 방","정원","가게 모형","골목 디오라마"],["Mini book","Mini box","Chair","Table","Bed","Bookshelf","Tiny room","Garden","Shop model","Street diorama"]],["nature",["잎 모양 찍기","돌 색칠","잎 모자이크","솔방울 장식","나뭇가지 액자","압화 카드","자연물 동물","작은 숲 그림","자연물 정원","계절 입체 풍경"],["Leaf print","Painted stone","Leaf mosaic","Pinecone ornament","Twig frame","Pressed flower card","Natural-material animal","Forest picture","Natural garden","Seasonal landscape"]],["balloon",["단순 고리","기초 꽃잎","기본 강아지","긴 목 동물","고리 꽃","나비","두 색 꽃","모자 장식","복합 꽃다발","다중 풍선 장식"],["Simple ring","Basic petal","Basic dog","Long-neck animal","Loop flower","Butterfly","Two-color flower","Hat decoration","Bouquet","Multiple-balloon decoration"]],["drawing",["사과","물고기","고양이 얼굴","꽃","자동차","집","숲의 동물","로봇","원근 거리 풍경","자체 캐릭터 장면"],["Apple","Fish","Cat face","Flower","Car","House","Forest animal","Robot","Perspective street","Original character scene"]]];
-for(const [id,ko,en] of curriculum){const cat=categories.find(c=>c.id===id);cat.recipes=ko.map((k,i)=>({id:id+"-"+String(i+1).padStart(3,"0"),category:id,ko:k,en:en[i],level:Math.floor(i/2)+1,status:"planned",rights:"pending",physical:"not-tested"}));if(id==="origami")cat.recipes.unshift({id:"plane",category:id,ko:"종이비행기",en:"Paper airplane",level:1,status:"trial",rights:"pending",physical:"not-tested"});}
+  {
+    "id": "origami",
+    "ko": "종이접기",
+    "en": "Origami",
+    "icon": "paper",
+    "color": "#DCE9D9",
+    "recipes": [
+      {
+        "id": "plane",
+        "category": "origami",
+        "ko": "종이비행기",
+        "en": "Paper airplane",
+        "level": 1,
+        "status": "trial",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "origami-003",
+        "category": "origami",
+        "ko": "종이 모자",
+        "en": "Paper hat",
+        "level": 2,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "origami-005",
+        "category": "origami",
+        "ko": "돛단배",
+        "en": "Sailboat",
+        "level": 3,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "origami-007",
+        "category": "origami",
+        "ko": "전통 상자",
+        "en": "Traditional box",
+        "level": 4,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "origami-008",
+        "category": "origami",
+        "ko": "뛰는 개구리",
+        "en": "Jumping frog",
+        "level": 4,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "origami-009",
+        "category": "origami",
+        "ko": "전통 학",
+        "en": "Traditional crane",
+        "level": 5,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "origami-010",
+        "category": "origami",
+        "ko": "전통 백합",
+        "en": "Traditional lily",
+        "level": 5,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      }
+    ]
+  },
+  {
+    "id": "papercraft",
+    "ko": "종이 모형",
+    "en": "Paper models",
+    "icon": "cube",
+    "color": "#DDE9EF",
+    "recipes": [
+      {
+        "id": "papercraft-005",
+        "category": "papercraft",
+        "ko": "작은 집",
+        "en": "Little house",
+        "level": 3,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "papercraft-006",
+        "category": "papercraft",
+        "ko": "버스",
+        "en": "Bus",
+        "level": 3,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "papercraft-007",
+        "category": "papercraft",
+        "ko": "기차",
+        "en": "Train",
+        "level": 4,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "papercraft-008",
+        "category": "papercraft",
+        "ko": "등대",
+        "en": "Lighthouse",
+        "level": 4,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "papercraft-009",
+        "category": "papercraft",
+        "ko": "우주기지",
+        "en": "Space station",
+        "level": 5,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "papercraft-010",
+        "category": "papercraft",
+        "ko": "공룡 모형",
+        "en": "Dinosaur model",
+        "level": 5,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      }
+    ]
+  },
+  {
+    "id": "cutting",
+    "ko": "종이 오리기",
+    "en": "Paper cutting",
+    "icon": "cut",
+    "color": "#F4E3D6",
+    "recipes": [
+      {
+        "id": "cutting-005",
+        "category": "cutting",
+        "ko": "4방향 눈꽃",
+        "en": "Fourfold snowflake",
+        "level": 3,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "cutting-006",
+        "category": "cutting",
+        "ko": "인형 연결 띠",
+        "en": "Paper doll chain",
+        "level": 3,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "cutting-007",
+        "category": "cutting",
+        "ko": "6방향 눈꽃",
+        "en": "Sixfold snowflake",
+        "level": 4,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "cutting-008",
+        "category": "cutting",
+        "ko": "꽃무늬 띠",
+        "en": "Flower garland",
+        "level": 4,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "cutting-009",
+        "category": "cutting",
+        "ko": "겹친 숲 실루엣",
+        "en": "Layered forest silhouette",
+        "level": 5,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "cutting-010",
+        "category": "cutting",
+        "ko": "대칭 창 장식",
+        "en": "Symmetric window decoration",
+        "level": 5,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      }
+    ]
+  },
+  {
+    "id": "paperdecor",
+    "ko": "종이 꾸미기",
+    "en": "Paper art",
+    "icon": "flower",
+    "color": "#EEDDE7",
+    "recipes": [
+      {
+        "id": "paperdecor-002",
+        "category": "paperdecor",
+        "ko": "모자이크 카드",
+        "en": "Mosaic card",
+        "level": 1,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "paperdecor-003",
+        "category": "paperdecor",
+        "ko": "종이 부채",
+        "en": "Paper fan",
+        "level": 2,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "paperdecor-004",
+        "category": "paperdecor",
+        "ko": "말아서 만드는 꽃",
+        "en": "Rolled flower",
+        "level": 2,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "paperdecor-005",
+        "category": "paperdecor",
+        "ko": "종이 엮기 매트",
+        "en": "Woven paper mat",
+        "level": 3,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "paperdecor-006",
+        "category": "paperdecor",
+        "ko": "입체 꽃 카드",
+        "en": "3D flower card",
+        "level": 3,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "paperdecor-007",
+        "category": "paperdecor",
+        "ko": "팝업 계단 카드",
+        "en": "Pop-up stairs card",
+        "level": 4,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "paperdecor-008",
+        "category": "paperdecor",
+        "ko": "겹꽃 장식",
+        "en": "Layered flower",
+        "level": 4,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "paperdecor-009",
+        "category": "paperdecor",
+        "ko": "팝업 정원",
+        "en": "Pop-up garden",
+        "level": 5,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "paperdecor-010",
+        "category": "paperdecor",
+        "ko": "종이 띠 입체 그림",
+        "en": "Paper strip relief",
+        "level": 5,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      }
+    ]
+  },
+  {
+    "id": "clay",
+    "ko": "점토 공작",
+    "en": "Clay",
+    "icon": "clay",
+    "color": "#F0DDC6",
+    "recipes": [
+      {
+        "id": "clay-003",
+        "category": "clay",
+        "ko": "달팽이",
+        "en": "Snail",
+        "level": 2,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "clay-004",
+        "category": "clay",
+        "ko": "사과",
+        "en": "Apple",
+        "level": 2,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "clay-005",
+        "category": "clay",
+        "ko": "버섯",
+        "en": "Mushroom",
+        "level": 3,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "clay-006",
+        "category": "clay",
+        "ko": "거북이",
+        "en": "Turtle",
+        "level": 3,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "clay-007",
+        "category": "clay",
+        "ko": "고양이",
+        "en": "Cat",
+        "level": 4,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "clay-008",
+        "category": "clay",
+        "ko": "작은 케이크",
+        "en": "Mini cake",
+        "level": 4,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "clay-009",
+        "category": "clay",
+        "ko": "정원 미니어처",
+        "en": "Mini garden",
+        "level": 5,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "clay-010",
+        "category": "clay",
+        "ko": "공룡 조형",
+        "en": "Dinosaur sculpture",
+        "level": 5,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      }
+    ]
+  },
+  {
+    "id": "blocks",
+    "ko": "블록 조립",
+    "en": "Building blocks",
+    "icon": "blocks",
+    "color": "#E1E7F4",
+    "recipes": [
+      {
+        "id": "blocks-003",
+        "category": "blocks",
+        "ko": "작은 의자",
+        "en": "Tiny chair",
+        "level": 2,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "blocks-004",
+        "category": "blocks",
+        "ko": "아치 다리",
+        "en": "Arch bridge",
+        "level": 2,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "blocks-005",
+        "category": "blocks",
+        "ko": "트럭",
+        "en": "Truck",
+        "level": 3,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "blocks-006",
+        "category": "blocks",
+        "ko": "작은 집",
+        "en": "Little house",
+        "level": 3,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "blocks-007",
+        "category": "blocks",
+        "ko": "로봇",
+        "en": "Robot",
+        "level": 4,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "blocks-008",
+        "category": "blocks",
+        "ko": "기차",
+        "en": "Train",
+        "level": 4,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "blocks-009",
+        "category": "blocks",
+        "ko": "도시 블록",
+        "en": "City blocks",
+        "level": 5,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "blocks-010",
+        "category": "blocks",
+        "ko": "가동 다리",
+        "en": "Moving bridge",
+        "level": 5,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      }
+    ]
+  },
+  {
+    "id": "wood",
+    "ko": "나무 공작",
+    "en": "Woodcraft",
+    "icon": "wood",
+    "color": "#E9DFC9",
+    "recipes": [
+      {
+        "id": "wood-001",
+        "category": "wood",
+        "ko": "막대 그림틀",
+        "en": "Stick frame",
+        "level": 1,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "wood-003",
+        "category": "wood",
+        "ko": "나무 책갈피",
+        "en": "Wooden bookmark",
+        "level": 2,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "wood-004",
+        "category": "wood",
+        "ko": "연필꽂이",
+        "en": "Pencil holder",
+        "level": 2,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "wood-005",
+        "category": "wood",
+        "ko": "작은 다리",
+        "en": "Small bridge",
+        "level": 3,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "wood-006",
+        "category": "wood",
+        "ko": "자동차",
+        "en": "Car",
+        "level": 3,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "wood-007",
+        "category": "wood",
+        "ko": "끼움 집",
+        "en": "Slot-fit house",
+        "level": 4,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "wood-008",
+        "category": "wood",
+        "ko": "수납함",
+        "en": "Storage box",
+        "level": 4,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "wood-009",
+        "category": "wood",
+        "ko": "조립 풍차",
+        "en": "Windmill",
+        "level": 5,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "wood-010",
+        "category": "wood",
+        "ko": "작은 목조 가구",
+        "en": "Mini wooden furniture",
+        "level": 5,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      }
+    ]
+  },
+  {
+    "id": "beads",
+    "ko": "비즈 공작",
+    "en": "Beads",
+    "icon": "beads",
+    "color": "#E5DEF4",
+    "recipes": [
+      {
+        "id": "beads-002",
+        "category": "beads",
+        "ko": "큰 비즈 팔찌",
+        "en": "Large bead bracelet",
+        "level": 1,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "beads-005",
+        "category": "beads",
+        "ko": "동물 픽셀판",
+        "en": "Animal pixel board",
+        "level": 3,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "beads-006",
+        "category": "beads",
+        "ko": "두 줄 팔찌",
+        "en": "Two-strand bracelet",
+        "level": 3,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "beads-007",
+        "category": "beads",
+        "ko": "입체 꽃 장식",
+        "en": "3D flower ornament",
+        "level": 4,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "beads-008",
+        "category": "beads",
+        "ko": "기하 목걸이 장식",
+        "en": "Geometric pendant",
+        "level": 4,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "beads-009",
+        "category": "beads",
+        "ko": "입체 동물",
+        "en": "3D animal",
+        "level": 5,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "beads-010",
+        "category": "beads",
+        "ko": "복합 기하 장식",
+        "en": "Geometric sculpture",
+        "level": 5,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      }
+    ]
+  },
+  {
+    "id": "knots",
+    "ko": "실과 매듭",
+    "en": "Thread & knots",
+    "icon": "thread",
+    "color": "#DFE9E5",
+    "recipes": [
+      {
+        "id": "knots-005",
+        "category": "knots",
+        "ko": "평매듭 팔찌",
+        "en": "Square-knot bracelet",
+        "level": 3,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "knots-006",
+        "category": "knots",
+        "ko": "직조 책갈피",
+        "en": "Woven bookmark",
+        "level": 3,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "knots-007",
+        "category": "knots",
+        "ko": "마크라메 장식",
+        "en": "Macrame ornament",
+        "level": 4,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "knots-008",
+        "category": "knots",
+        "ko": "실 그림판",
+        "en": "String art board",
+        "level": 4,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "knots-009",
+        "category": "knots",
+        "ko": "작은 매듭 가방",
+        "en": "Small knotted bag",
+        "level": 5,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "knots-010",
+        "category": "knots",
+        "ko": "복합 직조 장식",
+        "en": "Woven decoration",
+        "level": 5,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      }
+    ]
+  },
+  {
+    "id": "knitting",
+    "ko": "뜨개질",
+    "en": "Knitting & crochet",
+    "icon": "thread",
+    "color": "#F0E0DC",
+    "recipes": [
+      {
+        "id": "knitting-004",
+        "category": "knitting",
+        "ko": "기초 컵받침",
+        "en": "Basic coaster",
+        "level": 2,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "knitting-005",
+        "category": "knitting",
+        "ko": "줄무늬 받침",
+        "en": "Striped coaster",
+        "level": 3,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "knitting-006",
+        "category": "knitting",
+        "ko": "뜨개 꽃",
+        "en": "Crochet flower",
+        "level": 3,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "knitting-007",
+        "category": "knitting",
+        "ko": "작은 파우치",
+        "en": "Mini pouch",
+        "level": 4,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "knitting-008",
+        "category": "knitting",
+        "ko": "원형 바구니",
+        "en": "Round basket",
+        "level": 4,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "knitting-010",
+        "category": "knitting",
+        "ko": "동물 인형",
+        "en": "Animal doll",
+        "level": 5,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      }
+    ]
+  },
+  {
+    "id": "fabric",
+    "ko": "천 공작",
+    "en": "Fabric crafts",
+    "icon": "fabric",
+    "color": "#E6E0EF",
+    "recipes": [
+      {
+        "id": "fabric-001",
+        "category": "fabric",
+        "ko": "붙이는 펠트 꽃",
+        "en": "Glued felt flower",
+        "level": 1,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "fabric-002",
+        "category": "fabric",
+        "ko": "천 책갈피",
+        "en": "Fabric bookmark",
+        "level": 1,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "fabric-005",
+        "category": "fabric",
+        "ko": "납작 인형",
+        "en": "Flat doll",
+        "level": 3,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "fabric-006",
+        "category": "fabric",
+        "ko": "작은 쿠션",
+        "en": "Mini cushion",
+        "level": 3,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "fabric-007",
+        "category": "fabric",
+        "ko": "파우치",
+        "en": "Pouch",
+        "level": 4,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "fabric-008",
+        "category": "fabric",
+        "ko": "천 가랜드",
+        "en": "Fabric garland",
+        "level": 4,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "fabric-009",
+        "category": "fabric",
+        "ko": "입체 동물 인형",
+        "en": "3D animal doll",
+        "level": 5,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "fabric-010",
+        "category": "fabric",
+        "ko": "천 가방",
+        "en": "Fabric bag",
+        "level": 5,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      }
+    ]
+  },
+  {
+    "id": "recycle",
+    "ko": "재활용 공작",
+    "en": "Recycled crafts",
+    "icon": "cube",
+    "color": "#DEE8D8",
+    "recipes": [
+      {
+        "id": "recycle-001",
+        "category": "recycle",
+        "ko": "휴지심 꽃",
+        "en": "Cardboard tube flower",
+        "level": 1,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "recycle-002",
+        "category": "recycle",
+        "ko": "상자 연필꽂이",
+        "en": "Box pencil holder",
+        "level": 1,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "recycle-003",
+        "category": "recycle",
+        "ko": "종이 상자 집",
+        "en": "Box house",
+        "level": 2,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "recycle-004",
+        "category": "recycle",
+        "ko": "종이관 동물",
+        "en": "Tube animal",
+        "level": 2,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "recycle-005",
+        "category": "recycle",
+        "ko": "골판지 자동차",
+        "en": "Cardboard car",
+        "level": 3,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "recycle-006",
+        "category": "recycle",
+        "ko": "책상 정리함",
+        "en": "Desk organizer",
+        "level": 3,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "recycle-007",
+        "category": "recycle",
+        "ko": "상자 기차",
+        "en": "Box train",
+        "level": 4,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "recycle-008",
+        "category": "recycle",
+        "ko": "인형 극장",
+        "en": "Puppet theater",
+        "level": 4,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "recycle-009",
+        "category": "recycle",
+        "ko": "재활용 도시",
+        "en": "Recycled city",
+        "level": 5,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "recycle-010",
+        "category": "recycle",
+        "ko": "골판지 가동 무대",
+        "en": "Moving cardboard stage",
+        "level": 5,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      }
+    ]
+  },
+  {
+    "id": "science",
+    "ko": "과학 공작",
+    "en": "Science crafts",
+    "icon": "science",
+    "color": "#E1E8F3",
+    "recipes": [
+      {
+        "id": "science-001",
+        "category": "science",
+        "ko": "균형 새",
+        "en": "Balancing bird",
+        "level": 1,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "science-002",
+        "category": "science",
+        "ko": "종이 바람개비",
+        "en": "Paper pinwheel",
+        "level": 1,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "science-004",
+        "category": "science",
+        "ko": "종이 낙하산",
+        "en": "Paper parachute",
+        "level": 2,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "science-005",
+        "category": "science",
+        "ko": "고무줄 구동 차",
+        "en": "Rubber-band car",
+        "level": 3,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "science-006",
+        "category": "science",
+        "ko": "종이 글라이더",
+        "en": "Paper glider",
+        "level": 3,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "science-007",
+        "category": "science",
+        "ko": "캠으로 움직이는 꽃",
+        "en": "Cam-driven flower",
+        "level": 4,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "science-008",
+        "category": "science",
+        "ko": "고무줄 진동 악기",
+        "en": "Rubber-band instrument",
+        "level": 4,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "science-009",
+        "category": "science",
+        "ko": "기어 전달 모형",
+        "en": "Gear model",
+        "level": 5,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "science-010",
+        "category": "science",
+        "ko": "연결식 자동 장난감",
+        "en": "Linked moving toy",
+        "level": 5,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      }
+    ]
+  },
+  {
+    "id": "electronics",
+    "ko": "전자 공작",
+    "en": "Electronics",
+    "icon": "science",
+    "color": "#E0EAE4",
+    "recipes": [
+      {
+        "id": "electronics-004",
+        "category": "electronics",
+        "ko": "전구 그림판",
+        "en": "Light picture board",
+        "level": 2,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "electronics-006",
+        "category": "electronics",
+        "ko": "스위치 조명집",
+        "en": "Switch-lit house",
+        "level": 3,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "electronics-007",
+        "category": "electronics",
+        "ko": "두 스위치 신호판",
+        "en": "Two-switch signal board",
+        "level": 4,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "electronics-008",
+        "category": "electronics",
+        "ko": "센서 조명",
+        "en": "Sensor light",
+        "level": 4,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "electronics-009",
+        "category": "electronics",
+        "ko": "저전압 미니 도시",
+        "en": "Low-voltage mini city",
+        "level": 5,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "electronics-010",
+        "category": "electronics",
+        "ko": "복합 조명 모형",
+        "en": "Lighting model",
+        "level": 5,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      }
+    ]
+  },
+  {
+    "id": "miniature",
+    "ko": "미니어처",
+    "en": "Miniatures",
+    "icon": "house",
+    "color": "#EEE2D4",
+    "recipes": [
+      {
+        "id": "miniature-001",
+        "category": "miniature",
+        "ko": "작은 책",
+        "en": "Mini book",
+        "level": 1,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "miniature-002",
+        "category": "miniature",
+        "ko": "작은 상자",
+        "en": "Mini box",
+        "level": 1,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "miniature-003",
+        "category": "miniature",
+        "ko": "의자",
+        "en": "Chair",
+        "level": 2,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "miniature-004",
+        "category": "miniature",
+        "ko": "테이블",
+        "en": "Table",
+        "level": 2,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "miniature-005",
+        "category": "miniature",
+        "ko": "침대",
+        "en": "Bed",
+        "level": 3,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "miniature-006",
+        "category": "miniature",
+        "ko": "책장",
+        "en": "Bookshelf",
+        "level": 3,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "miniature-007",
+        "category": "miniature",
+        "ko": "작은 방",
+        "en": "Tiny room",
+        "level": 4,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "miniature-008",
+        "category": "miniature",
+        "ko": "정원",
+        "en": "Garden",
+        "level": 4,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "miniature-009",
+        "category": "miniature",
+        "ko": "가게 모형",
+        "en": "Shop model",
+        "level": 5,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "miniature-010",
+        "category": "miniature",
+        "ko": "골목 디오라마",
+        "en": "Street diorama",
+        "level": 5,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      }
+    ]
+  },
+  {
+    "id": "nature",
+    "ko": "자연물 공작",
+    "en": "Nature crafts",
+    "icon": "leaf",
+    "color": "#DDE9D2",
+    "recipes": [
+      {
+        "id": "nature-003",
+        "category": "nature",
+        "ko": "잎 모자이크",
+        "en": "Leaf mosaic",
+        "level": 2,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "nature-004",
+        "category": "nature",
+        "ko": "솔방울 장식",
+        "en": "Pinecone ornament",
+        "level": 2,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "nature-005",
+        "category": "nature",
+        "ko": "나뭇가지 액자",
+        "en": "Twig frame",
+        "level": 3,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "nature-006",
+        "category": "nature",
+        "ko": "압화 카드",
+        "en": "Pressed flower card",
+        "level": 3,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "nature-007",
+        "category": "nature",
+        "ko": "자연물 동물",
+        "en": "Natural-material animal",
+        "level": 4,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "nature-008",
+        "category": "nature",
+        "ko": "작은 숲 그림",
+        "en": "Forest picture",
+        "level": 4,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "nature-009",
+        "category": "nature",
+        "ko": "자연물 정원",
+        "en": "Natural garden",
+        "level": 5,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "nature-010",
+        "category": "nature",
+        "ko": "계절 입체 풍경",
+        "en": "Seasonal landscape",
+        "level": 5,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      }
+    ]
+  },
+  {
+    "id": "balloon",
+    "ko": "풍선 공작",
+    "en": "Balloon crafts",
+    "icon": "balloon",
+    "color": "#F4DFE1",
+    "recipes": [
+      {
+        "id": "balloon-003",
+        "category": "balloon",
+        "ko": "기본 강아지",
+        "en": "Basic dog",
+        "level": 2,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "balloon-004",
+        "category": "balloon",
+        "ko": "긴 목 동물",
+        "en": "Long-neck animal",
+        "level": 2,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "balloon-005",
+        "category": "balloon",
+        "ko": "고리 꽃",
+        "en": "Loop flower",
+        "level": 3,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "balloon-006",
+        "category": "balloon",
+        "ko": "나비",
+        "en": "Butterfly",
+        "level": 3,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "balloon-007",
+        "category": "balloon",
+        "ko": "두 색 꽃",
+        "en": "Two-color flower",
+        "level": 4,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "balloon-008",
+        "category": "balloon",
+        "ko": "모자 장식",
+        "en": "Hat decoration",
+        "level": 4,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "balloon-009",
+        "category": "balloon",
+        "ko": "복합 꽃다발",
+        "en": "Bouquet",
+        "level": 5,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "balloon-010",
+        "category": "balloon",
+        "ko": "다중 풍선 장식",
+        "en": "Multiple-balloon decoration",
+        "level": 5,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      }
+    ]
+  },
+  {
+    "id": "drawing",
+    "ko": "그림 그리기",
+    "en": "Drawing",
+    "icon": "draw",
+    "color": "#F1E8D1",
+    "recipes": [
+      {
+        "id": "drawing-002",
+        "category": "drawing",
+        "ko": "물고기",
+        "en": "Fish",
+        "level": 1,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "drawing-004",
+        "category": "drawing",
+        "ko": "꽃",
+        "en": "Flower",
+        "level": 2,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "drawing-005",
+        "category": "drawing",
+        "ko": "자동차",
+        "en": "Car",
+        "level": 3,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "drawing-006",
+        "category": "drawing",
+        "ko": "집",
+        "en": "House",
+        "level": 3,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "drawing-007",
+        "category": "drawing",
+        "ko": "숲의 동물",
+        "en": "Forest animal",
+        "level": 4,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "drawing-008",
+        "category": "drawing",
+        "ko": "로봇",
+        "en": "Robot",
+        "level": 4,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "drawing-009",
+        "category": "drawing",
+        "ko": "원근 거리 풍경",
+        "en": "Perspective street",
+        "level": 5,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      },
+      {
+        "id": "drawing-010",
+        "category": "drawing",
+        "ko": "자체 캐릭터 장면",
+        "en": "Original character scene",
+        "level": 5,
+        "status": "planned",
+        "rights": "pending",
+        "physical": "not-tested"
+      }
+    ]
+  }
+];
 export const recipes=categories.flatMap(c=>c.recipes);
 export const findRecipe=id=>recipes.find(r=>r.id===id);
 export const findCategory=id=>categories.find(c=>c.id===id);
