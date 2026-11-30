@@ -1,5 +1,5 @@
 import {reverseRecipes} from "./reverse-recipes.js";
-import {pocketRegions,pocketCommand,preliminaryRegions,preliminaryCommand} from "../engine/pocket-mechanism.js";
+import {pocketRegions,pocketCommand,preliminaryRegions,preliminaryCommand,petalRegions,petalCommand} from "../engine/pocket-mechanism.js";
 // Traditional folding techniques. Internal fixtures only.
 const material={front:"#719DA5",back:"#F2E5C9",widthMm:150,heightMm:150,thicknessMm:.1,thicknessAssumed:true};
 const sheet={material,regions:[{tags:{},vertices:[[-1,0,0],[0,0,1],[1,0,0],[0,0,-1]]}]};
@@ -188,4 +188,31 @@ function verifySquashFold(r,c,check){
 
 referenceFoldModels.push(squashFold);
 referenceFoldCatalog.push({"id":"reference-squash-fold","category":"origami","group":"geometry","ko":"눌러 접기 (삼각형 → 사각형)","en":"Squash fold (triangle to square)","level":2,"status":"trial","engineOnly":true,"featured":false,"steps":4,"goalKo":"삼각형을 반 접고 위쪽 두 겹을 세운 뒤 벌려 새로운 사각형으로 눌러 접습니다.","goalEn":"Lift a two-layer triangular flap, open it and flatten into a square.","materialsKo":"15×15cm 양면 단색 색종이 한 장","materialsEn":"One 15 cm square sheet","quality":"geometry-tested","physical":"not-tested","rights":"traditional-technique","functionStatus":"engine-test"});
-export {referenceFolds,verifyReferenceFold,referenceFoldCatalog,referenceFoldModels,complexReferenceFolds,verifyComplexReference,reverseReferenceFolds,verifyReverseReference,squareBase,verifySquareBase,squashFold,verifySquashFold};
+
+const petalGuideK=(2-Math.SQRT2)*Math.SQRT1_2,petalGuideD=Math.SQRT2;
+function petalSideGuide(back,sign){
+ const axis=[[sign*petalGuideK,petalGuideK,0],[0,petalGuideD,0]],degrees=-sign*(back?-1:1)*180,stack=back?"bottom":"top";
+ const fold={kind:"petal-guide-side",ko:(sign===1?"오른쪽":"왼쪽")+" 아래 변을 가운데에 맞추기",en:"Fold "+(sign===1?"right":"left")+" lower edge to center",actions:[{select:{guide:(back?"back":"front")+(sign===1?"-right":"-left"),piece:"side"},axis,degrees,reverseOrder:true,stack}]};
+ return [fold,{kind:"petal-guide-unfold",ko:"다시 펼치기",en:"Unfold guide crease",actions:[{...fold.actions[0],degrees:-degrees}]}];
+}
+function petalTipGuide(){const axis=[[-1,petalGuideK,0],[1,petalGuideK,0]],fold={kind:"petal-guide-top",ko:"닫힌 꼭짓점을 아래로 접어 가로 접기 선 만들기",en:"Fold the closed corner down to form the hinge crease",actions:[{select:{piece:"top"},axis,degrees:-180,reverseOrder:true,stack:"top"}]};return [fold,{kind:"petal-guide-unfold",ko:"다시 펼치기",en:"Unfold",actions:[{...fold.actions[0],degrees:180}]}];}
+const petalStep=back=>({...petalCommand(back),ko:back?"반대쪽도 꽃잎 모양으로 접기":"앞쪽 한 겹의 끝을 들어 양옆을 모으기",en:back?"Petal fold the reverse side":"Lift the front tip while bringing both sides inward"});
+const petalSeed={id:"reference-petal-fold",sheets:[{material:squareBase.sheets[0].material,regions:petalRegions()}],steps:squareBase.steps};
+const frontGuide=[...petalSideGuide(false,1),...petalSideGuide(false,-1),...petalTipGuide()];
+const backGuide=[...petalSideGuide(true,1),...petalSideGuide(true,-1)];
+const petalFold={...petalSeed,steps:[...petalSeed.steps,...frontGuide,petalStep(false)]};
+const birdBase={...petalFold,id:"reference-bird-base",steps:[...petalFold.steps,...backGuide,petalStep(true)]};
+function verifyPetalBase(r,c,check){
+ const near=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i]))<1e-7,final=c.sample(r.steps.length-1,1),tip=[0,2*(2-Math.SQRT2)*Math.SQRT1_2-Math.SQRT2,0];
+ check(final.every(f=>f.v.every(v=>Math.abs(v[2])<1e-7)),"flat packet");
+ const corner=(panel,uv)=>final.filter(f=>f.tags.panel===panel).flatMap(f=>f.vertices).filter(v=>near(v.uv,uv));
+ for(const panel of [2,3]){const v=corner(panel,[-1,0,1]);check(v.length>0&&v.every(w=>near(w.p,tip)),"front free corner reaches long tip");}
+ for(const panel of [7,6]){const v=corner(panel,[1,0,-1]);check(v.length>0&&v.every(w=>near(w.p,r.id==="reference-bird-base"?tip:[0,Math.SQRT2,0])),"rear corner position");}
+ check(final.every(f=>f.vertices.every(v=>Math.abs(v.p[0])<=(r.id==="reference-bird-base"?(2-Math.SQRT2)*Math.SQRT1_2:Math.SQRT1_2)+1e-7)),"correct packet width");
+ const i=r.steps.findIndex(s=>s.kind==="petal"),mid=c.sample(i,.5);check(mid.some(f=>f.tags.panel===2&&f.tags.piece==="center"&&f.v.some(v=>v[2]>.9)),"front rises during folding");
+ if(r.id==="reference-bird-base"){const mid=c.sample(r.steps.length-1,.5);check(mid.some(f=>f.tags.panel===7&&f.tags.piece==="center"&&f.v.some(v=>v[2]<-.9)),"rear rises in opposite direction");}
+}
+
+referenceFoldModels.push(petalFold,birdBase);
+referenceFoldCatalog.push(...[{"id":"reference-petal-fold","category":"origami","group":"geometry","ko":"꽃잎 접기","en":"Petal fold","level":3,"status":"trial","engineOnly":true,"featured":false,"steps":16,"goalKo":"사각 기본형에서 한 겹의 끝을 들어 올리며 좌우 면을 안으로 접습니다.","goalEn":"Petal fold one side.","materialsKo":"15×15cm 양면 단색 색종이 한 장","materialsEn":"One 15 cm square sheet","quality":"geometry-tested","physical":"not-tested","rights":"traditional-technique","functionStatus":"engine-test"},{"id":"reference-bird-base","category":"origami","group":"geometry","ko":"새 기본형","en":"Bird base","level":3,"status":"trial","engineOnly":true,"featured":false,"steps":21,"goalKo":"사각 기본형의 양쪽 끝을 각각 꽃잎 접기하여 길고 좁은 기본형을 만듭니다.","goalEn":"Petal fold both sides.","materialsKo":"15×15cm 양면 단색 색종이 한 장","materialsEn":"One 15 cm square sheet","quality":"geometry-tested","physical":"not-tested","rights":"traditional-technique","functionStatus":"engine-test"}]);
+export {referenceFolds,verifyReferenceFold,referenceFoldCatalog,referenceFoldModels,complexReferenceFolds,verifyComplexReference,reverseReferenceFolds,verifyReverseReference,squareBase,verifySquareBase,squashFold,verifySquashFold,petalFold,birdBase,verifyPetalBase};
