@@ -53,3 +53,9 @@ import {auditReverseBranch,reverseFoldCommand} from "../src/engine/reverse-fold.
 import {reverseRecipes,makeReverseRecipe,reverseProfiles,reverseVisual} from "../src/content/reverse-recipes.js";
 for(const recipe of [...reverseRecipes,makeReverseRecipe(.5),makeReverseRecipe(-.5)]){const c=compileRecipe(recipe),mode=recipe.steps[2].mode;assert.ok(auditRecipe(c,Array.from({length:257},(_,i)=>i/256)).passed);assert.ok(auditContacts(c).passed);assert.ok(auditLayers(c).passed);assert.ok(auditReverseBranch(c,2,{mode}).passed);assert.ok(!auditReverseBranch(c,2,{mode:mode==="inside"?"outside":"inside"}).passed);const m=createRecipeModel(recipe,reverseProfiles(recipe),reverseVisual(recipe));for(let k=0;k<m.steps;k++)for(let j=0;j<=16;j++)assert.ok(!/NaN|Infinity|undefined/.test(m.scene(k,j/16,m.stepCameras[k])))}
 assert.throws(()=>reverseFoldCommand({creaseSlope:0}));
+
+import {auditPocket,pocketCommand} from "../src/engine/pocket-mechanism.js";
+import {pocketRecipe,makePocketRecipe,pocketProfiles,pocketVisual} from "../src/content/pocket-recipes.js";
+for(const r of [pocketRecipe,makePocketRecipe(.75,.35),makePocketRecipe(1.25,.75)]){const c=compileRecipe(r);assert.ok(auditRecipe(c,Array.from({length:129},(_,i)=>i/128)).passed);assert.ok(auditContacts(c).passed);assert.ok(auditLayers(c).passed);for(let i=0;i<r.steps.length;i++)assert.ok(auditPocket(c,i,r.steps[i].actions[0].mechanism).passed);const m=createRecipeModel(r,pocketProfiles,pocketVisual);for(let k=0;k<m.steps;k++)for(let j=0;j<=16;j++)assert.ok(!/NaN|Infinity|undefined/.test(m.scene(k,j/16,m.stepCameras[k])))}
+assert.throws(()=>pocketCommand({from:1,to:1}));
+assert.throws(()=>makePocketRecipe(1,0));
