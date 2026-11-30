@@ -1,0 +1,243 @@
+{
+  "version": "0.26",
+  "solution": {
+    "converged": true,
+    "angles": [
+      60.00000000003878,
+      -120.00000000004113
+    ],
+    "maxError": 6.983161265609162e-13,
+    "iterations": 6,
+    "weightedSquaredError": 4.876454126150415e-25,
+    "method": "bounded-damped-least-squares"
+  },
+  "fixtures": {
+    "multi": {
+      "converged": true,
+      "angles": [
+        60.000000009860955,
+        -120.00000002338125
+      ],
+      "maxError": 3.548471146943127e-10,
+      "iterations": 5,
+      "weightedSquaredError": 1.555370263910867e-19,
+      "method": "bounded-damped-least-squares"
+    },
+    "mirrored": {
+      "converged": true,
+      "angles": [
+        -60.00000000003878,
+        120.00000000004113
+      ],
+      "maxError": 6.983161265609162e-13,
+      "iterations": 6,
+      "weightedSquaredError": 4.876454126150415e-25,
+      "method": "bounded-damped-least-squares"
+    },
+    "noSolution": {
+      "converged": false,
+      "angles": [
+        10,
+        -20
+      ],
+      "maxError": 2.0303844939755837,
+      "iterations": 20,
+      "weightedSquaredError": 4.122461193376488,
+      "method": "bounded-damped-least-squares"
+    },
+    "conflict": {
+      "converged": false,
+      "angles": [
+        54.33302100877856,
+        -104.94996057443751
+      ],
+      "maxError": 0.28517353809232526,
+      "iterations": 30,
+      "weightedSquaredError": 0.13999771930233082,
+      "method": "bounded-damped-least-squares"
+    },
+    "invalid": {
+      "variables": [
+        {
+          "min": 10,
+          "max": 85,
+          "initial": 35
+        },
+        {
+          "min": -160,
+          "max": -20,
+          "initial": -70
+        }
+      ],
+      "targets": [
+        {
+          "point": [
+            2,
+            0,
+            0
+          ],
+          "target": [
+            1,
+            0,
+            0
+          ],
+          "joints": [
+            {
+              "axis": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1
+                ]
+              ],
+              "variable": 99
+            },
+            {
+              "axis": [
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  1
+                ]
+              ],
+              "variable": 1
+            }
+          ]
+        }
+      ]
+    },
+    "invalidRejected": true
+  },
+  "reports": [
+    {
+      "id": "parallel-dart",
+      "geometry": {
+        "frames": 63,
+        "maxAreaError": 4.440892098500626e-16,
+        "maxEdgeError": 6.661338147750939e-16,
+        "maxTransitionError": 0,
+        "maxSeamError": 8.881784197001252e-16,
+        "sharedPoints": 6068,
+        "missing": 0,
+        "passed": true
+      },
+      "contact": {
+        "frames": 545,
+        "pairs": 11369,
+        "crossings": 0
+      },
+      "layers": {
+        "pairs": 125,
+        "passed": true
+      },
+      "renderFrames": 153
+    },
+    {
+      "id": "engine-crease-test",
+      "geometry": {
+        "frames": 14,
+        "maxAreaError": 4.440892098500626e-16,
+        "maxEdgeError": 1.3322676295501878e-15,
+        "maxTransitionError": 0,
+        "maxSeamError": 1.2560739669470201e-15,
+        "sharedPoints": 104,
+        "missing": 0,
+        "passed": true
+      },
+      "contact": {
+        "frames": 146,
+        "pairs": 145,
+        "crossings": 0
+      },
+      "layers": {
+        "pairs": 1,
+        "passed": true
+      },
+      "renderFrames": 34
+    },
+    {
+      "id": "tulip-basic",
+      "geometry": {
+        "frames": 21,
+        "maxAreaError": 0,
+        "maxEdgeError": 2.220446049250313e-16,
+        "maxTransitionError": 0,
+        "maxSeamError": 2.6703474716024767e-16,
+        "sharedPoints": 768,
+        "missing": 0,
+        "passed": true
+      },
+      "contact": {
+        "frames": 219,
+        "pairs": 1591,
+        "crossings": 0
+      },
+      "layers": {
+        "pairs": 18,
+        "passed": true
+      },
+      "renderFrames": 51
+    },
+    {
+      "id": "envelope-pocket",
+      "geometry": {
+        "frames": 28,
+        "maxAreaError": 0,
+        "maxEdgeError": 2.220446049250313e-16,
+        "maxTransitionError": 0,
+        "maxSeamError": 2.7755575615628914e-16,
+        "sharedPoints": 1440,
+        "missing": 0,
+        "passed": true
+      },
+      "contact": {
+        "frames": 292,
+        "pairs": 3979,
+        "crossings": 0
+      },
+      "layers": {
+        "pairs": 38,
+        "passed": true
+      },
+      "renderFrames": 68
+    },
+    {
+      "id": "linked-pleat-test",
+      "geometry": {
+        "frames": 258,
+        "maxAreaError": 4.440892098500626e-16,
+        "maxEdgeError": 4.440892098500626e-16,
+        "maxTransitionError": 0,
+        "maxSeamError": 2.220446049250313e-16,
+        "sharedPoints": 4128,
+        "missing": 0,
+        "passed": true
+      },
+      "contact": {
+        "frames": 148,
+        "pairs": 444,
+        "crossings": 0
+      },
+      "layers": {
+        "pairs": 0,
+        "passed": true
+      },
+      "renderFrames": 34
+    }
+  ],
+  "limitations": [
+    "Endpoint point constraints only; linear joint interpolation is independently sampled.",
+    "Explicit crease topology, branch bounds and initial seeds are required.",
+    "No global feasibility proof, automatic closed-loop trajectory solver, elasticity or contact response."
+  ]
+}
