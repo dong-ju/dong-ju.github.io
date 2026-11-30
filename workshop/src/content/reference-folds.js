@@ -19,4 +19,109 @@ if(r===valley||r===mountain){check(c.sample(0,.5).filter(f=>f.tags.creaseRight).
 else if(r===kite){for(const q of [-1,1])check(last.filter(f=>f.tags.kiteSide===q).flatMap(f=>f.v).some(v=>near(v,[0,0,-k])),"side tip reaches center");check(Math.abs(Math.max(...points.map(v=>v[0]))-(1-k))<1e-7,"width");check(Math.abs(Math.min(...points.map(v=>v[0]))+(1-k))<1e-7,"symmetry");}
 else if(r===blintz){for(const key of ["-1,0","1,0","0,-1","0,1"])check(last.filter(f=>f.tags.corner===key).flatMap(f=>f.v).some(v=>near(v,[0,0,0])),"corner reaches center");check(points.every(v=>Math.abs(v[0])<=.5000001&&Math.abs(v[2])<=.5000001),"square footprint");}
 else if(r===cupboard){for(const q of [-1,1])for(const z of [-1,1])check(last.filter(f=>f.tags.door===q).flatMap(f=>f.v).some(v=>near(v,[0,0,z])),"edge reaches center");check(points.every(v=>Math.abs(v[0])<=.5000001),"width");}}
-export {referenceFolds,verifyReferenceFold};
+
+const referenceFoldLabels=[[["오른쪽을 위로 접기","Fold right half up"],["펼치기","Unfold"]],[["오른쪽을 아래로 접기","Fold right half underneath"],["펼치기","Unfold"]],[["반 접기","Fold in half"],["펼치기","Unfold"],["왼쪽 변을 가운데로","Align left edge"],["오른쪽 변을 가운데로","Align right edge"]],[["왼쪽 꼭짓점 접기","Fold left corner"],["오른쪽 꼭짓점 접기","Fold right corner"],["위쪽 꼭짓점 접기","Fold top corner"],["아래쪽 꼭짓점 접기","Fold bottom corner"]],[["반 접기","Fold in half"],["펼치기","Unfold"],["왼쪽 변을 가운데로","Fold left edge to center"],["오른쪽 변을 가운데로","Fold right edge to center"]]];
+const referenceFoldCatalog=[
+  {
+    "id": "reference-valley-crease",
+    "category": "origami",
+    "group": "geometry",
+    "ko": "골 접기",
+    "en": "Valley fold",
+    "level": 1,
+    "status": "trial",
+    "engineOnly": true,
+    "featured": false,
+    "steps": 2,
+    "goalKo": "종이의 오른쪽 절반을 위로 접었다가 펼칩니다.",
+    "goalEn": "Fold the right half up and unfold.",
+    "materialsKo": "15×15cm 양면 단색 색종이 한 장",
+    "materialsEn": "One 15 cm square sheet",
+    "quality": "geometry-tested",
+    "physical": "not-tested",
+    "rights": "traditional-technique",
+    "functionStatus": "engine-test"
+  },
+  {
+    "id": "reference-mountain-crease",
+    "category": "origami",
+    "group": "geometry",
+    "ko": "산 접기",
+    "en": "Mountain fold",
+    "level": 1,
+    "status": "trial",
+    "engineOnly": true,
+    "featured": false,
+    "steps": 2,
+    "goalKo": "종이의 오른쪽 절반을 아래로 접었다가 펼칩니다.",
+    "goalEn": "Fold the right half underneath and unfold.",
+    "materialsKo": "15×15cm 양면 단색 색종이 한 장",
+    "materialsEn": "One 15 cm square sheet",
+    "quality": "geometry-tested",
+    "physical": "not-tested",
+    "rights": "traditional-technique",
+    "functionStatus": "engine-test"
+  },
+  {
+    "id": "reference-kite-base",
+    "category": "origami",
+    "group": "geometry",
+    "ko": "연 기본형",
+    "en": "Kite base",
+    "level": 1,
+    "status": "trial",
+    "engineOnly": true,
+    "featured": false,
+    "steps": 4,
+    "goalKo": "두 변을 가운데 접기 선에 맞춥니다.",
+    "goalEn": "Align two edges with the center crease.",
+    "materialsKo": "15×15cm 양면 단색 색종이 한 장",
+    "materialsEn": "One 15 cm square sheet",
+    "quality": "geometry-tested",
+    "physical": "not-tested",
+    "rights": "traditional-technique",
+    "functionStatus": "engine-test"
+  },
+  {
+    "id": "reference-blintz-base",
+    "category": "origami",
+    "group": "geometry",
+    "ko": "방석 접기",
+    "en": "Blintz base",
+    "level": 1,
+    "status": "trial",
+    "engineOnly": true,
+    "featured": false,
+    "steps": 4,
+    "goalKo": "네 꼭짓점을 종이의 중심에 맞춥니다.",
+    "goalEn": "Bring four corners to the center.",
+    "materialsKo": "15×15cm 양면 단색 색종이 한 장",
+    "materialsEn": "One 15 cm square sheet",
+    "quality": "geometry-tested",
+    "physical": "not-tested",
+    "rights": "traditional-technique",
+    "functionStatus": "engine-test"
+  },
+  {
+    "id": "reference-cupboard-base",
+    "category": "origami",
+    "group": "geometry",
+    "ko": "문 접기",
+    "en": "Cupboard base",
+    "level": 1,
+    "status": "trial",
+    "engineOnly": true,
+    "featured": false,
+    "steps": 4,
+    "goalKo": "양쪽 변을 가운데에 맞춥니다.",
+    "goalEn": "Bring opposite edges to the center.",
+    "materialsKo": "15×15cm 양면 단색 색종이 한 장",
+    "materialsEn": "One 15 cm square sheet",
+    "quality": "geometry-tested",
+    "physical": "not-tested",
+    "rights": "traditional-technique",
+    "functionStatus": "engine-test"
+  }
+];
+const referenceFoldModels=referenceFolds.map((r,i)=>({...r,steps:r.steps.map((s,j)=>({...s,ko:referenceFoldLabels[i][j][0],en:referenceFoldLabels[i][j][1]}))}));
+export {referenceFolds,verifyReferenceFold,referenceFoldCatalog,referenceFoldModels};
