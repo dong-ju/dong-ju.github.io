@@ -197,3 +197,116 @@
   }
 ]
 ```
+
+## 7차 — 접기 전 내부 선 노출 수정
+- 사용자 지적: 종이를 접기 전에도 내부 분할선이 줄무늬처럼 보임. 기하 엔진의 내부 메쉬와 실제 접기 선을 구분.
+- 같은 종이의 UV 경계 공유 여부로 외곽/내부를 판단하고, 실제로 각도가 변한 경계만 접기 선으로 표시. 지난 단계에서 생성된 접기 선을 물질 좌표로 저장해 펼쳐도 유지. 현재 단계 시작에는 미래 접기 선을 표시하지 않음.
+- 13개 학습 기법의 초기 내부 선 0, 첫 접기 활성 선, 펼친 단계의 이전 접기 선 유지 및 SVG 프레임 생성 검사. 실제 브라우저/실물 및 다른 렌더러(레거시 전용)는 미검증.
+```json
+[
+  {
+    "id": "reference-valley-crease",
+    "frames": 34,
+    "initialBoundary": 4,
+    "initialCreases": 0,
+    "activeFold": 2,
+    "unfoldedCreaseSegments": 2
+  },
+  {
+    "id": "reference-mountain-crease",
+    "frames": 34,
+    "initialBoundary": 4,
+    "initialCreases": 0,
+    "activeFold": 2,
+    "unfoldedCreaseSegments": 2
+  },
+  {
+    "id": "reference-kite-base",
+    "frames": 68,
+    "initialBoundary": 4,
+    "initialCreases": 0,
+    "activeFold": 2,
+    "unfoldedCreaseSegments": 2
+  },
+  {
+    "id": "reference-blintz-base",
+    "frames": 68,
+    "initialBoundary": 4,
+    "initialCreases": 0,
+    "activeFold": 2,
+    "unfoldedCreaseSegments": null
+  },
+  {
+    "id": "reference-cupboard-base",
+    "frames": 68,
+    "initialBoundary": 4,
+    "initialCreases": 0,
+    "activeFold": 2,
+    "unfoldedCreaseSegments": 2
+  },
+  {
+    "id": "reference-pleat",
+    "frames": 34,
+    "initialBoundary": 4,
+    "initialCreases": 0,
+    "activeFold": 2,
+    "unfoldedCreaseSegments": null
+  },
+  {
+    "id": "reference-waterbomb-base",
+    "frames": 119,
+    "initialBoundary": 6,
+    "initialCreases": 0,
+    "activeFold": 4,
+    "unfoldedCreaseSegments": 4
+  },
+  {
+    "id": "reference-inside-reverse",
+    "frames": 85,
+    "initialBoundary": 8,
+    "initialCreases": 0,
+    "activeFold": 4,
+    "unfoldedCreaseSegments": null
+  },
+  {
+    "id": "reference-outside-reverse",
+    "frames": 85,
+    "initialBoundary": 8,
+    "initialCreases": 0,
+    "activeFold": 4,
+    "unfoldedCreaseSegments": null
+  },
+  {
+    "id": "reference-square-base",
+    "frames": 153,
+    "initialBoundary": 8,
+    "initialCreases": 0,
+    "activeFold": 4,
+    "unfoldedCreaseSegments": 4
+  },
+  {
+    "id": "reference-squash-fold",
+    "frames": 68,
+    "initialBoundary": 6,
+    "initialCreases": 0,
+    "activeFold": 4,
+    "unfoldedCreaseSegments": null
+  },
+  {
+    "id": "reference-petal-fold",
+    "frames": 272,
+    "initialBoundary": 8,
+    "initialCreases": 0,
+    "activeFold": 8,
+    "unfoldedCreaseSegments": 8
+  },
+  {
+    "id": "reference-bird-base",
+    "frames": 357,
+    "initialBoundary": 8,
+    "initialCreases": 0,
+    "activeFold": 8,
+    "unfoldedCreaseSegments": 8
+  }
+]
+```
