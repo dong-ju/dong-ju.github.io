@@ -15,6 +15,27 @@ const categories=[
     "icon": "paper",
     "color": "#DCE9D9",
     "recipes": [
+{
+  "id": "gusset-paper-boat",
+  "category": "origami",
+  "group": "boats",
+  "ko": "모서리 주름 종이배",
+  "en": "Gusset-fold paper boat",
+  "level": 2,
+  "status": "trial",
+  "engineOnly": true,
+  "featured": false,
+  "steps": 5,
+  "goalKo": "종이 한 장의 네 벽과 바닥을 연결해 열린 입체 선체를 만드는 연구 후보. 모서리 고정과 실제 부유 시험이 필요합니다.",
+  "goalEn": "A one-sheet open hull with connected bottom and four walls. Corner retention and real flotation remain untested.",
+  "materialsKo": "95×135mm 직사각형 종이 한 장",
+  "materialsEn": "One 95 × 135 mm rectangular sheet",
+  "quality": "geometry-tested",
+  "physical": "not-tested",
+  "rights": "pending",
+  "functionStatus": "not-tested",
+  "functionNote": "젖은 종이의 형태 유지, 부유 시간, 누수, 전복 시험 필요"
+},
       {
         "id": "parallel-dart",
         "category": "origami",
@@ -1690,8 +1711,41 @@ function auditPocket(compiled,step,{from,to,size=1}){
 
 return {validatePocketMechanism,pocketPoint,pocketRegions,pocketCommand,auditPocket,pocketRay};
 })();
+const hullEngine=(()=>{
+
+// Exact symmetric corner-gusset mechanism for a rectangular open hull.
+const E=1e-8;
+function validateHullMechanism(m){
+ if(m?.kind!=="gusset-hull"||!["wall-x","wall-z","corner-x","corner-z"].includes(m.panel)||![-1,1].includes(m.sx)||![-1,1].includes(m.sz)||![m.bx,m.bz,m.h].every(v=>Number.isFinite(v)&&v>0)||![m.from,m.to].every(v=>Number.isFinite(v)&&v>=0&&v<=1)||m.from===m.to)throw Error("invalid hull mechanism");
+ return m
+}
+function hullPoint(uv,m,t){
+ const {panel,sx,sz,bx,bz,h}=m,b=(m.from+(m.to-m.from)*t)*Math.PI/2,c=Math.cos(b),s=Math.sin(b),x=(sx*uv[0]-bx)/h,z=(sz*uv[2]-bz)/h;
+ if(panel==="wall-x")return [sx*(bx+h*x*c),h*x*s,uv[2]];
+ if(panel==="wall-z")return [uv[0],h*z*s,sz*(bz+h*z*c)];
+ const u=(c+Math.SQRT2*s*s)/(1+s*s),v=s*(2-Math.SQRT2*c)/(1+s*s),a=panel==="corner-x"?x-z:z-x,d=panel==="corner-x"?z:x;
+ if(a< -E||d< -E||a+d>1+E)throw Error("invalid corner sector");
+ return [sx*(bx+h*(d*u+(panel==="corner-x"?a*c:0))),h*(a*s+d*v),sz*(bz+h*(d*u+(panel==="corner-z"?a*c:0)))]
+}
+function hullRegions(bx,bz,h){
+ const rect=(x0,z0,x1,z1)=>[[x0,0,z0],[x0,0,z1],[x1,0,z1],[x1,0,z0]];
+ const regions=[{tags:{panel:"base"},vertices:rect(-bx,-bz,bx,bz)}];
+ for(const sx of [-1,1])regions.push({tags:{panel:"wall-x",sx,sz:1,bandX:sx},vertices:rect(Math.min(sx*bx,sx*(bx+h)),-bz,Math.max(sx*bx,sx*(bx+h)),bz)});
+ for(const sz of [-1,1])regions.push({tags:{panel:"wall-z",sx:1,sz,bandZ:sz},vertices:rect(-bx,Math.min(sz*bz,sz*(bz+h)),bx,Math.max(sz*bz,sz*(bz+h)))});
+ for(const sx of [-1,1])for(const sz of [-1,1]){
+  const O=[sx*bx,0,sz*bz],A=[sx*(bx+h),0,sz*bz],B=[sx*bx,0,sz*(bz+h)],D=[sx*(bx+h),0,sz*(bz+h)];
+  for(const [panel,vs] of [["corner-x",[O,D,A]],["corner-z",[O,B,D]]])regions.push({tags:{panel,sx,sz,bandX:sx,bandZ:sz},vertices:sx*sz===1?vs:[...vs].reverse()})
+ }
+ return regions
+}
+function hullCommand({bx,bz,h,from=0,to=1}){
+ return {kind:"gusset-hull",actions:hullRegions(bx,bz,h).filter(r=>r.tags.panel!=="base").map(r=>({select:r.tags,mechanism:validateHullMechanism({kind:"gusset-hull",...r.tags,bx,bz,h,from,to})}))}
+}
+
+return {validateHullMechanism,hullPoint,hullRegions,hullCommand};
+})();
 const rigid=(()=>{
-const {validatePocketMechanism,pocketPoint}=pocketEngine;
+const {validatePocketMechanism,pocketPoint}=pocketEngine;const {validateHullMechanism,hullPoint}=hullEngine;
 // Deterministic rigid-sheet kinematics. Units are chosen by the recipe.
 // No rendering, UI, craft-specific names or external dependencies.
 // The world-space hinge is evaluated once at the beginning of each command.
@@ -1722,7 +1776,7 @@ function validateJoint(a){
 }
 function validateAction(a){
  if(a.translate!==undefined){if(a.axis||a.joints||a.plane||a.mechanism||a.degrees!==undefined||!Array.isArray(a.translate)||a.translate.length!==3||!a.translate.every(Number.isFinite)||Math.hypot(...a.translate)<E)throw Error("invalid translation");return a}
- if(a.mechanism){if(a.axis||a.joints||a.plane||a.degrees!==undefined)throw Error("mixed mechanism action");return {...a,mechanism:validatePocketMechanism(a.mechanism)}}
+ if(a.mechanism){if(a.axis||a.joints||a.plane||a.degrees!==undefined)throw Error("mixed mechanism action");return {...a,mechanism:a.mechanism.kind==="gusset-hull"?validateHullMechanism(a.mechanism):validatePocketMechanism(a.mechanism)}}
  const chain=a.joints!==undefined;
  if(chain&&(!Array.isArray(a.joints)||!a.joints.length||a.joints.length>16||a.plane||a.axis!==undefined||a.degrees!==undefined))throw Error("invalid linked hinge command");
  const joints=chain?a.joints.map(validateJoint):[validateJoint(a)];
@@ -1738,7 +1792,7 @@ function jointAngle(j,t){if(j.law){const {cos,side}=j.law;return t>=1?j.degrees:
 function pose(face,a,t){
  if(!a)return face;
  if(a.translate)return {...face,vertices:face.vertices.map(v=>({uv:v.uv,p:v.p.map((x,i)=>x+a.translate[i]*t)}))};
- if(a.mechanism){const m=a.mechanism,vertices=face.vertices.map(v=>({uv:v.uv,p:pocketPoint(v.uv,m,t)}));const n=normal(vertices.map(v=>v.p));return {...face,vertices,top:n,stackNormal:[0,0,1]}}
+ if(a.mechanism){const m=a.mechanism,vertices=face.vertices.map(v=>({uv:v.uv,p:m.kind==="gusset-hull"?hullPoint(v.uv,m,t):pocketPoint(v.uv,m,t)}));const n=normal(vertices.map(v=>v.p));return {...face,vertices,top:n,stackNormal:[0,0,1]}}
  const transform=(p,vector=false)=>{let v=p;for(let i=a.joints.length-1;i>=0;i--){const j=a.joints[i];v=rotate(v,vector?[0,0,0]:j.o,j.d,jointAngle(j,t)*PI/180)}return v};
  return {...face,vertices:face.vertices.map(v=>({uv:v.uv,p:transform(v.p)})),top:transform(face.top,true),stackNormal:a.rotateStackNormal?transform(a.stackReference?unit(a.stackReference):face.stackNormal,true):face.stackNormal}
 }
@@ -2413,6 +2467,40 @@ const retentionVisual={hiddenCreases:[{normal:[1,0,0],offset:0,beforeStep:0,atSt
 
 return {makeRetentionRecipe,retentionRecipe,retentionProbe,retentionProfiles,retentionVisual};
 })();
+const hullData=(()=>{
+const {hullRegions,hullCommand}=hullEngine;
+function makeHullRecipe({bx=.6,bz=1,h=.35}={}){
+ if(![bx,bz,h].every(x=>Number.isFinite(x)&&x>0)||h>=Math.min(bx,bz))throw Error("invalid hull size");
+ const regions=hullRegions(bx,bz,h),material={front:"#7396B2",back:"#F5E6CD",widthMm:(bx+h)*100,heightMm:(bz+h)*100,thicknessMm:.1,thicknessAssumed:true};
+ const crease=(axis,undo)=>({kind:undo?"unfold":"crease-fold",ko:axis==="x"?(undo?"긴 변의 종이를 다시 펼치기":"긴 변 양쪽에 접기선 만들기"):(undo?"짧은 변의 종이를 다시 펼치기":"짧은 변 양쪽에 접기선 만들기"),en:axis==="x"?(undo?"Unfold the long sides":"Precrease the long sides"):(undo?"Unfold the short sides":"Precrease the short sides"),actions:[-1,1].map(s=>({select:{[axis==="x"?"bandX":"bandZ"]:s},axis:axis==="x"?[[s*bx,0,0],[s*bx,0,1]]:[[0,0,s*bz],[1,0,s*bz]],degrees:(axis==="x"?s:-s)*(undo?-180:180),reverseOrder:true}))});
+ return {id:"gusset-paper-boat",unitsMm:50,sheets:[{material,regions}],steps:[crease("x",false),crease("x",true),crease("z",false),crease("z",true),{...hullCommand({bx,bz,h}),ko:"네 벽을 올리면서 모서리 주름을 바깥으로 모으기",en:"Raise the four walls and gather the corner folds"}]}
+}
+const hullRecipe=makeHullRecipe();
+const hullProfiles=hullRecipe.steps.map(s=>({kind:s.kind,view:"overhead-oblique",focus:s.kind==="gusset-hull"?"four walls and corner gussets":"moving edges",fixed:"bottom",target:"open hull",cameraRange:{az:[.4,.65,.9,1.15],el:[.45,.65,.85]}}));
+const hullVisual={hiddenCreases:[{normal:[1,0,0],offset:.6,beforeStep:0,atStart:true},{normal:[1,0,0],offset:-.6,beforeStep:0,atStart:true},{normal:[0,0,1],offset:1,beforeStep:2,atStart:true},{normal:[0,0,1],offset:-1,beforeStep:2,atStart:true},...[-1,1].flatMap(sx=>[-1,1].map(sz=>({normal:[-sx*sz,0,1],offset:sz*(1-.6),beforeStep:4,atStart:true})))]};
+
+return {makeHullRecipe,hullRecipe,hullProfiles,hullVisual};
+})();
+const hullAudit=(()=>{
+
+// Ideal rigid hull check. No water absorption, force, wet stiffness or flotation certification.
+const E=1e-7,pointKey=p=>p.map(x=>Math.round(x*1e8)).join(","),distance=(a,b)=>Math.hypot(...a.map((x,i)=>x-b[i]));
+function auditHull(compiled,{step=compiled.records.length-1,paperGsm=80}={}){
+ const r=compiled.recipe,m=r.steps[step].actions[0]?.mechanism;if(m?.kind!=="gusset-hull"||!Number.isFinite(r.unitsMm)||r.unitsMm<=0||!Number.isFinite(paperGsm)||paperGsm<=0)throw Error("Invalid hull audit inputs");
+ const {bx,bz,h}=m,faces=compiled.sample(step,1),edges=new Map(),problems=[];
+ for(const f of faces)for(let i=0;i<f.vertices.length;i++){const a=f.vertices[i],b=f.vertices[(i+1)%f.vertices.length],ka=pointKey(a.uv),kb=pointKey(b.uv),key=[ka,kb].sort().join("|"),edge=ka<kb?[a.p,b.p]:[b.p,a.p];if(!edges.has(key))edges.set(key,[]);edges.get(key).push(edge)}
+ let seamError=0,rim=Infinity,boundaryEdges=0,joinedEdges=0;
+ for(const group of edges.values()){if(group.length===1){boundaryEdges++;rim=Math.min(rim,...group[0].map(p=>p[1]))}else if(group.length===2){joinedEdges++;seamError=Math.max(seamError,distance(group[0][0],group[1][0]),distance(group[0][1],group[1][1]))}else problems.push("nonmanifold edge")}
+ if(seamError>E)problems.push("open seam");if(Math.abs(rim-h)>E)problems.push("rim below intended height");
+ const base=faces.filter(f=>f.tags.panel==="base"),walls=faces.filter(f=>f.tags.panel==="wall-x"||f.tags.panel==="wall-z");
+ if(base.length!==1||base[0].v.some(p=>Math.abs(p[1])>E)||walls.length!==4)problems.push("missing base or walls");
+ for(const f of walls){const k=f.tags.panel==="wall-x"?0:2,w=k===0?f.tags.sx*bx:f.tags.sz*bz;if(f.v.some(p=>Math.abs(p[k]-w)>E)||Math.abs(Math.max(...f.v.map(p=>p[1]))-h)>E)problems.push("wall not vertical")}
+ const u=r.unitsMm,width=2*bx*u,length=2*bz*u,depth=h*u,area=width*length,paperMassG=compiled.initialArea*u*u/1e6*paperGsm;
+ return {passed:!problems.length,problems,boundaryEdges,joinedEdges,seamError,rimMm:rim*u,baseMm:[width,length],depthMm:depth,paperMassG,idealDisplacementAtRimMl:area*depth/1000,idealEmptyDraftMm:paperMassG*1000/area,limitations:["Ideal geometry only; assumes vertical walls stay open, paper does not absorb water, and flat waterline.","No self-lock, wet strength, leakage, stability or real floating test."]}
+}
+
+return {auditHull};
+})();
 const dart=(()=>{
 const {compileRecipe,auditRecipe}=rigid;const {createRigidPresentation}=rigidView;const {dartRecipe,dartPresentation,dartVisual}=recipeData;const {auditContacts}=contacts;const estimateThickness=layersEngine.thicknessEstimate;
 // Data-only dart recipe; common kinematics and visual engines drive the app.
@@ -2516,6 +2604,7 @@ return {scene,stages};
 const {models,thumbnail}=(()=>{
 const basicModel=d=>({steps:d.ops.length,camera:d.view,scene:(i,u,o)=>basic.scene(d,i,u,o),labels:d.ops.map(x=>[x.ko,x.en])});
 const models={
+"gusset-paper-boat":createRecipeModel(hullData.hullRecipe,hullData.hullProfiles,hullData.hullVisual),
 ...Object.fromEntries(registeredCandidates.map(e=>[e.draft.id,createRecipeModel(e.recipe,e.profiles,e.visual)])),
 "paper-retention-test":createRecipeModel(retentionData.retentionRecipe,retentionData.retentionProfiles,retentionData.retentionVisual),
 "paper-insert-test":createRecipeModel(assemblyData.assemblyRecipe,assemblyData.assemblyProfiles,assemblyData.assemblyVisual),
@@ -2857,11 +2946,11 @@ function registrationCatalog(e){return {id:e.draft.id,category:"origami",group:e
 return {geometrySignature,compareRegistry,makeRegistration,rebuildRegistration,registrationCatalog};
 })();
 const registryEngine=(()=>{
-const {dartRecipe,flatRecipes}=recipeData;const {linkedPleatRecipe}=linkedData;const {reverseRecipes}=reverseData;const {pocketRecipe}=pocketData;const {assemblyRecipe}=assemblyData;const {retentionRecipe}=retentionData;const {geometrySignature}=registrationEngine;const {candidateSignature}=batchAuthoring;
+const {dartRecipe,flatRecipes}=recipeData;const {linkedPleatRecipe}=linkedData;const {reverseRecipes}=reverseData;const {pocketRecipe}=pocketData;const {assemblyRecipe}=assemblyData;const {retentionRecipe}=retentionData;const {hullRecipe}=hullData;const {geometrySignature}=registrationEngine;const {candidateSignature}=batchAuthoring;
 let cache;
 function registryInventory(){
  if(cache)return cache;
- const defs=[dartRecipe,...flatRecipes,linkedPleatRecipe,...reverseRecipes,pocketRecipe,assemblyRecipe,retentionRecipe],fam=["","","","pleat","inside","outside","pocket","insert","retention"];
+ const defs=[dartRecipe,...flatRecipes,linkedPleatRecipe,...reverseRecipes,pocketRecipe,assemblyRecipe,retentionRecipe,hullRecipe],fam=["","","","pleat","inside","outside","pocket","insert","retention"];
  const geometry=[...defs.map((r,i)=>({id:r.id,signature:geometrySignature(r),family:fam[i]?"template:"+fam[i]:null})),...registeredCandidates.map(e=>({id:e.draft.id,signature:geometrySignature(e.recipe),family:candidateSignature(e.draft)}))];
  const ids=[...new Set([...recipes,...foldResearch].map(r=>r.id))];
  return cache={ids,groups:foldCategories.map(r=>r.id),geometry,coverage:{reservedIds:ids.length,commonEngineModels:geometry.length,legacyAndResearch:"ID comparison only"}}
@@ -3016,9 +3105,9 @@ function Plan({id,lang}){let c=byGroup(id),items=foldResearch.filter(r=>r.group=
 function Scene({model,step,animated=false}){const baseCamera=model.stepCameras?.[step]||model.camera;const [phase,setPhase]=useState(animated?0:1),[camera,setCamera]=useState(baseCamera),drag=useRef(null),[once,setOnce]=useState(0);useEffect(()=>{setCamera(baseCamera)},[model,step]);useEffect(()=>{if(!animated){setPhase(1);return}const mq=matchMedia("(prefers-reduced-motion: reduce)");let frame,start=performance.now(),last=-100;const tick=now=>{if(now-last>32){last=now;let q=mq.matches&&!once?1:Math.max(0,Math.min(1,((now-start)%5700-850)/2350));if(mq.matches&&once&&now-start>=5700){setPhase(1);return}setPhase(q*q*(3-2*q))}frame=requestAnimationFrame(tick)};frame=requestAnimationFrame(tick);return()=>cancelAnimationFrame(frame)},[model,step,animated,once]);
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));const move=(dx,dy)=>setCamera(c=>({az:clamp(c.az+dx*.003,baseCamera.az-.35,baseCamera.az+.35),el:clamp(c.el+dy*.003,baseCamera.el-.25,baseCamera.el+.25)}));const svg=model.scene(step,animated?phase:1,camera);return h("div",{className:"fold-stage",tabIndex:0,role:"img","aria-label":"Folded paper model",onPointerDown:e=>{if(!e.isPrimary)return;e.currentTarget.setPointerCapture(e.pointerId);drag.current={x:e.clientX,y:e.clientY,dist:0}},onPointerMove:e=>{if(!drag.current)return;const d=drag.current,dx=e.clientX-d.x,dy=e.clientY-d.y;move(dx,dy);drag.current={x:e.clientX,y:e.clientY,dist:d.dist+Math.abs(dx)+Math.abs(dy)}},onPointerUp:()=>{if(drag.current?.dist<4&&animated&&matchMedia("(prefers-reduced-motion: reduce)").matches)setOnce(x=>x+1);drag.current=null},onPointerCancel:()=>{drag.current=null},onKeyDown:e=>{const d={ArrowLeft:[-15,0],ArrowRight:[15,0],ArrowUp:[0,15],ArrowDown:[0,-15]}[e.key];if(d){e.preventDefault();move(...d)}},dangerouslySetInnerHTML:{__html:svg}})}
 function Detail({r,lang,progress,saved,toggle}){const m=models[r?.id];if(!r||!m)return h(Empty,null,tr(lang,"작품을 찾을 수 없어요.","Work not found."));let p=progress[r.id];return h(React.Fragment,null,h(Back,{to:r.category==="origami"&&!r.engineOnly?"origami/"+groupOf(r):"lab"},r.category==="origami"&&!r.engineOnly?name(byGroup(groupOf(r)),lang):tr(lang,"연구실","Lab")),h("div",{className:"detail"},h("div",null,h(Scene,{model:m,step:m.steps-1})),h("div",{className:"detail-copy"},h("span",{className:"tag"},r.engineOnly?tr(lang,"형태 연구 · 기능 미구현","Shape study"):tr(lang,"개발 체험 · 실물 검증 전","Development trial · untested")),h("h1",null,name(r,lang)),h("p",{className:"muted"},lang==="en"?r.goalEn:r.goalKo),h("div",{className:"facts"},h("div",null,h("span",null,tr(lang,"제작 단계","Steps")),h("strong",null,m.steps)),h("div",null,h("span",null,tr(lang,"준비물","Materials")),h("strong",null,(lang==="en"?r.materialsEn:r.materialsKo)||tr(lang,"A4 종이 한 장","One A4 sheet")))),r.functionNote?h("p",{className:"status-note"},lang==="en"?r.functionNoteEn||"Physical comparison pending":r.functionNote):null,h("div",{className:"detail-actions"},h(Link,{className:"primary",to:"make/"+r.id+(p&&!p.completed?"/resume":"")},p&&!p.completed?tr(lang,"이어서 만들기","Continue"):tr(lang,"만들기 시작","Start making")),h(Button,{className:"secondary",onClick:()=>toggle(r.id)},saved.includes(r.id)?tr(lang,"♥ 저장됨","♥ Saved"):tr(lang,"♡ 저장하기","♡ Save"))),r.print?h("a",{className:"secondary",href:r.print,target:"_blank",rel:"noopener"},tr(lang,"인쇄 도안","Print patterns")):null,h("p",{className:"muted"},tr(lang,"실물 제작과 기능 비교는 아직 검증 전입니다.","Physical function and comparison remain untested.")))))}
-function Player({r,lang,resume,progress,save}){const m=models[r?.id];const [step,setStep]=useState(()=>resume?Math.min(m.steps-1,Math.max(0,progress[r.id]?.step||0)):0),[done,setDone]=useState(false);useEffect(()=>{save(r.id,{step,completed:done,updated:Date.now()})},[r.id,step,done]);return h("div",{className:"player"},h(Back,{to:"craft/"+r.id},name(r,lang)),h("div",{className:"section-head"},h("h1",null,name(r,lang)),h("strong",null,done?tr(lang,"완성","Done"):(step+1)+" / "+m.steps)),h("div",{className:"step-progress",role:"progressbar","aria-valuenow":step+1,"aria-valuemin":0,"aria-valuemax":m.steps},h("i",{style:{width:100*(step+1)/m.steps+"%"}})),h(Scene,{key:step,model:m,step,animated:!done}),h("p",{className:"muted",style:{textAlign:"center",fontSize:11,margin:"0"}},"v0.38 · 공작 엔진"),h("p",{className:"muted step-caption"},done?tr(lang,"완성 형태를 비교해 보세요.","Compare your completed work."):m.labels[step]?.[lang==="en"?1:0]),h("div",{className:"player-controls"},h(Button,{className:"secondary",disabled:step===0&&!done,onClick:()=>{if(done)setDone(false);else setStep(s=>s-1)}},tr(lang,"이전","Previous")),h(Button,{className:"primary",onClick:()=>{if(done)go("craft/"+r.id);else if(step===m.steps-1)setDone(true);else setStep(s=>s+1)}},done?tr(lang,"작품으로","Back to work"):step===m.steps-1?tr(lang,"완료","Finish"):tr(lang,"다음 단계","Next step"))))}
+function Player({r,lang,resume,progress,save}){const m=models[r?.id];const [step,setStep]=useState(()=>resume?Math.min(m.steps-1,Math.max(0,progress[r.id]?.step||0)):0),[done,setDone]=useState(false);useEffect(()=>{save(r.id,{step,completed:done,updated:Date.now()})},[r.id,step,done]);return h("div",{className:"player"},h(Back,{to:"craft/"+r.id},name(r,lang)),h("div",{className:"section-head"},h("h1",null,name(r,lang)),h("strong",null,done?tr(lang,"완성","Done"):(step+1)+" / "+m.steps)),h("div",{className:"step-progress",role:"progressbar","aria-valuenow":step+1,"aria-valuemin":0,"aria-valuemax":m.steps},h("i",{style:{width:100*(step+1)/m.steps+"%"}})),h(Scene,{key:step,model:m,step,animated:!done}),h("p",{className:"muted",style:{textAlign:"center",fontSize:11,margin:"0"}},"v0.39 · 공작 엔진"),h("p",{className:"muted step-caption"},done?tr(lang,"완성 형태를 비교해 보세요.","Compare your completed work."):m.labels[step]?.[lang==="en"?1:0]),h("div",{className:"player-controls"},h(Button,{className:"secondary",disabled:step===0&&!done,onClick:()=>{if(done)setDone(false);else setStep(s=>s-1)}},tr(lang,"이전","Previous")),h(Button,{className:"primary",onClick:()=>{if(done)go("craft/"+r.id);else if(step===m.steps-1)setDone(true);else setStep(s=>s+1)}},done?tr(lang,"작품으로","Back to work"):step===m.steps-1?tr(lang,"완료","Finish"):tr(lang,"다음 단계","Next step"))))}
 function My({lang,progress,saved}){const all=recipes.filter(r=>models[r.id]);return h(React.Fragment,null,h("h1",null,tr(lang,"내 작품","My crafts")),...[[tr(lang,"만드는 중","In progress"),all.filter(r=>progress[r.id]&&!progress[r.id].completed)],[tr(lang,"완성한 작품","Completed"),all.filter(r=>progress[r.id]?.completed)],[tr(lang,"저장한 작품","Saved"),all.filter(r=>saved.includes(r.id))]].map(([title,items])=>h(Section,{key:title,title},items.length?h(Cards,{items,lang,progress}):h(Empty,null,tr(lang,"아직 작품이 없어요.","No works yet.")))))}
-function Settings({lang,setLang}){return h(React.Fragment,null,h("h1",null,tr(lang,"설정","Settings")),h("div",{className:"settings"},h("div",{className:"line"},h("strong",null,tr(lang,"언어","Language")),h("select",{value:lang,onChange:e=>setLang(e.target.value),className:"control"},h("option",{value:"ko"},"한국어"),h("option",{value:"en"},"English"))),h("div",{className:"line"},h("strong",null,"Workshop"),h("span",null,"React SPA · v0.38")),h("div",{className:"line"},h(Link,{to:"lab",className:"textlink"},tr(lang,"공작 연구실","Research lab")))))}
-function App(){const [parts,setParts]=useState(route),[lang,setLangState]=useState(()=>{try{return localStorage.getItem("workshop.lang")==="en"?"en":"ko"}catch{return "ko"}}),[progress,setProgress]=useState(()=>read("workshop.progress",{})),[saved,setSaved]=useState(()=>read("workshop.favorites",[]));const [page="home",id,mode]=parts;useEffect(()=>{const fn=()=>{setParts(route());window.scrollTo(0,0)};window.addEventListener("hashchange",fn);return()=>window.removeEventListener("hashchange",fn)},[]);const setLang=v=>{setLangState(v);try{localStorage.setItem("workshop.lang",v)}catch{}};useEffect(()=>{document.documentElement.lang=lang},[lang]);const save=(id,p)=>setProgress(old=>{const next={...old,[id]:p};write("workshop.progress",next);return next});const toggle=id=>setSaved(old=>{const next=old.includes(id)?old.filter(x=>x!==id):[...old,id];write("workshop.favorites",next);return next});const nav=[["home","⌂","홈","Home"],["browse","▦","전체 공작","Explore"],["my","♡","내 작품","My crafts"],["settings","⚙","설정","Settings"]];const active=["category","origami","craft","make","origami-plan","fold-plan","lab","editor"].includes(page)?"browse":page;const links=()=>nav.map(([p,s,k,e])=>h(Link,{key:p,to:p,"aria-current":active===p?"page":undefined},h("span",{className:"nav-symbol","aria-hidden":true},s),h("span",null,tr(lang,k,e))));let view;const shared={lang,progress};if(page==="make"&&models[id]&&byId(id))return h("main",{className:"player-shell"},h(Player,{key:id+"/"+mode,r:byId(id),resume:mode==="resume",...shared,save}));switch(page){case "browse":view=h(Browse,{...shared});break;case "category":view=id==="origami"?h(Origami,{lang}):h(Browse,{...shared});break;case "origami":view=h(Group,{id,...shared});break;case "origami-plan":case "fold-plan":view=h(Plan,{id,lang});break;case "craft":view=h(Detail,{key:id,r:byId(id),...shared,saved,toggle});break;case "my":view=h(My,{...shared,saved});break;case "settings":view=h(Settings,{lang,setLang});break;case "editor":view=h(Editor,{lang,Scene});break;case "lab":view=h(React.Fragment,null,h("h1",null,tr(lang,"공작 연구실","Studio lab")),h(Link,{to:"editor",className:"primary"},tr(lang,"작품 제작 에디터","Craft authoring editor")),h("p",{className:"muted"},tr(lang,"검증 전 연구 모형","Unverified research models")),h(Cards,{items:lab,...shared}));break;default:view=h(Home,{...shared})}const brand=()=>h(Link,{to:"home",className:"brand"},h("img",{className:"logo",src:"assets/workshop-icon.svg",alt:"",width:40,height:40}),tr(lang,"워크숍","Workshop"));return h(React.Fragment,null,h("div",{className:"layout"},h("aside",null,brand(),h("nav",{className:"nav","aria-label":"Main navigation"},links()),h("p",{className:"aside-note"},h(Link,{to:"lab",className:"textlink"},tr(lang,"공작 연구실","Studio lab")))),h("main",null,h("header",{className:"top"},brand(),h("span",{className:"eyebrow"},"THE WORKSHOP"),h("select",{value:lang,onChange:e=>setLang(e.target.value),"aria-label":"Language"},h("option",{value:"ko"},"한국어"),h("option",{value:"en"},"English"))),h("div",{key:page+"/"+(id||""),id:"content"},view),h("p",{className:"build-label"},"Workshop v0.38 · 양면 단색 · React · "+origami.length+tr(lang,"개 제작 체험"," trials")))),h("nav",{className:"bottom","aria-label":"Main navigation"},links()))}
+function Settings({lang,setLang}){return h(React.Fragment,null,h("h1",null,tr(lang,"설정","Settings")),h("div",{className:"settings"},h("div",{className:"line"},h("strong",null,tr(lang,"언어","Language")),h("select",{value:lang,onChange:e=>setLang(e.target.value),className:"control"},h("option",{value:"ko"},"한국어"),h("option",{value:"en"},"English"))),h("div",{className:"line"},h("strong",null,"Workshop"),h("span",null,"React SPA · v0.39")),h("div",{className:"line"},h(Link,{to:"lab",className:"textlink"},tr(lang,"공작 연구실","Research lab")))))}
+function App(){const [parts,setParts]=useState(route),[lang,setLangState]=useState(()=>{try{return localStorage.getItem("workshop.lang")==="en"?"en":"ko"}catch{return "ko"}}),[progress,setProgress]=useState(()=>read("workshop.progress",{})),[saved,setSaved]=useState(()=>read("workshop.favorites",[]));const [page="home",id,mode]=parts;useEffect(()=>{const fn=()=>{setParts(route());window.scrollTo(0,0)};window.addEventListener("hashchange",fn);return()=>window.removeEventListener("hashchange",fn)},[]);const setLang=v=>{setLangState(v);try{localStorage.setItem("workshop.lang",v)}catch{}};useEffect(()=>{document.documentElement.lang=lang},[lang]);const save=(id,p)=>setProgress(old=>{const next={...old,[id]:p};write("workshop.progress",next);return next});const toggle=id=>setSaved(old=>{const next=old.includes(id)?old.filter(x=>x!==id):[...old,id];write("workshop.favorites",next);return next});const nav=[["home","⌂","홈","Home"],["browse","▦","전체 공작","Explore"],["my","♡","내 작품","My crafts"],["settings","⚙","설정","Settings"]];const active=["category","origami","craft","make","origami-plan","fold-plan","lab","editor"].includes(page)?"browse":page;const links=()=>nav.map(([p,s,k,e])=>h(Link,{key:p,to:p,"aria-current":active===p?"page":undefined},h("span",{className:"nav-symbol","aria-hidden":true},s),h("span",null,tr(lang,k,e))));let view;const shared={lang,progress};if(page==="make"&&models[id]&&byId(id))return h("main",{className:"player-shell"},h(Player,{key:id+"/"+mode,r:byId(id),resume:mode==="resume",...shared,save}));switch(page){case "browse":view=h(Browse,{...shared});break;case "category":view=id==="origami"?h(Origami,{lang}):h(Browse,{...shared});break;case "origami":view=h(Group,{id,...shared});break;case "origami-plan":case "fold-plan":view=h(Plan,{id,lang});break;case "craft":view=h(Detail,{key:id,r:byId(id),...shared,saved,toggle});break;case "my":view=h(My,{...shared,saved});break;case "settings":view=h(Settings,{lang,setLang});break;case "editor":view=h(Editor,{lang,Scene});break;case "lab":view=h(React.Fragment,null,h("h1",null,tr(lang,"공작 연구실","Studio lab")),h(Link,{to:"editor",className:"primary"},tr(lang,"작품 제작 에디터","Craft authoring editor")),h("p",{className:"muted"},tr(lang,"검증 전 연구 모형","Unverified research models")),h(Cards,{items:lab,...shared}));break;default:view=h(Home,{...shared})}const brand=()=>h(Link,{to:"home",className:"brand"},h("img",{className:"logo",src:"assets/workshop-icon.svg",alt:"",width:40,height:40}),tr(lang,"워크숍","Workshop"));return h(React.Fragment,null,h("div",{className:"layout"},h("aside",null,brand(),h("nav",{className:"nav","aria-label":"Main navigation"},links()),h("p",{className:"aside-note"},h(Link,{to:"lab",className:"textlink"},tr(lang,"공작 연구실","Studio lab")))),h("main",null,h("header",{className:"top"},brand(),h("span",{className:"eyebrow"},"THE WORKSHOP"),h("select",{value:lang,onChange:e=>setLang(e.target.value),"aria-label":"Language"},h("option",{value:"ko"},"한국어"),h("option",{value:"en"},"English"))),h("div",{key:page+"/"+(id||""),id:"content"},view),h("p",{className:"build-label"},"Workshop v0.39 · 양면 단색 · React · "+origami.length+tr(lang,"개 제작 체험"," trials")))),h("nav",{className:"bottom","aria-label":"Main navigation"},links()))}
 class AppBoundary extends React.Component{constructor(p){super(p);this.state={error:null}}static getDerivedStateFromError(error){return {error}}render(){return this.state.error?h("main",null,h("h1",null,"앱 오류"),h("p",null,String(this.state.error.message)),h(Button,{onClick:()=>location.reload()},"다시 열기")):this.props.children}}
 createRoot(document.getElementById("root")).render(h(AppBoundary,null,h(App)));
