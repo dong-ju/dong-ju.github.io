@@ -6,10 +6,11 @@ export function pocketRay(i,phase,size=1){
  return z?[size*x,size*s,size*z*c]:[size*x*(1-s*s)/(1+s*s),size*2*s/(1+s*s),0]
 }
 export function validatePocketMechanism(m){
- if(m?.kind!=="waterbomb"||!Number.isInteger(m.panel)||m.panel<0||m.panel>5||!Number.isFinite(m.size)||m.size<=0||![m.from,m.to].every(v=>Number.isFinite(v)&&v>=0&&v<=1)||m.from===m.to)throw Error("invalid pocket mechanism");
+ if(!["waterbomb","preliminary"].includes(m?.kind)||!Number.isInteger(m.panel)||m.panel<0||m.panel>(m.kind==="preliminary"?7:5)||!Number.isFinite(m.size)||m.size<=0||![m.from,m.to].every(v=>Number.isFinite(v)&&v>=0&&v<=1)||m.from===m.to)throw Error("invalid pocket mechanism");
  return m
 }
 export function pocketPoint(uv,m,t){
+ if(m.kind==="preliminary")return preliminaryPoint(uv,m,t);
  const i=m.panel,j=(i+1)%6,[a,b]=rays[i],[c,d]=rays[j],x=uv[0]/m.size,z=uv[2]/m.size,det=a*d-b*c;
  const u=(d*x-c*z)/det,v=(a*z-b*x)/det;
  if(Math.abs(uv[1])>1e-8||u< -1e-8||v< -1e-8||u+v>1+1e-8)throw Error("point outside pocket sector");
@@ -33,3 +34,18 @@ export function auditPocket(compiled,step,{from,to,size=1}){
  const startGap=2*size*Math.cos(from*Math.PI/2),endGap=2*size*Math.cos(to*Math.PI/2);
  return {samples,maxRayError,startGap,endGap,minGap,maxGap,passed:maxRayError<1e-7&&(to<from?endGap>startGap:endGap<startGap)}
 }
+
+// Eight-sector preliminary base: rigid ray lengths and adjacent dot products.
+// Each material sector is transformed by its two shared rays, never stretched.
+const squareRays=[[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1],[0,-1],[1,-1]];
+function preliminaryRays(t,size=1){
+ const b=t*Math.PI/4,c=Math.cos(b),s=Math.sin(b),phi=t>=1?0:Math.acos(Math.min(1,Math.tan(b)**2));
+ const A=q=>[q*c,s,0],B=q=>[q*c*Math.cos(phi),s,q*c*Math.sin(phi)];
+ const C=(q,r)=>{if(t>=1)return [0,Math.SQRT2,0];const a=A(q),b=B(r),d=Math.max(0,a.reduce((n,v,i)=>n+v*b[i],0)),base=a.map((v,i)=>(v+b[i])/(1+d));if(d<1e-14)return base;const n=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],k=Math.sign(n[1])*Math.sqrt(2*d/(1+d))/Math.hypot(...n);return base.map((v,i)=>v+k*n[i])};
+ return [A(1),C(1,1),B(1),C(-1,1),A(-1),C(-1,-1),B(-1),C(1,-1)].map(v=>v.map(x=>x*size))
+}
+function preliminaryPoint(uv,m,t){const i=m.panel,j=(i+1)%8,[a,b]=squareRays[i],[c,d]=squareRays[j],x=uv[0]/m.size,z=uv[2]/m.size,det=a*d-b*c,u=(d*x-c*z)/det,v=(a*z-b*x)/det;if(Math.abs(uv[1])>1e-8||u< -1e-8||v< -1e-8||u+v>1+1e-8)throw Error("point outside preliminary sector");const p=preliminaryRays(m.from+(m.to-m.from)*t,m.size);return p[i].map((x,k)=>u*x+v*p[j][k])}
+function preliminaryRegions(size=1){return squareRays.map(([x,z],i)=>({tags:{panel:i},vertices:[[0,0,0],[squareRays[(i+1)%8][0]*size,0,squareRays[(i+1)%8][1]*size],[x*size,0,z*size]]}))}
+function preliminaryCommand({from=0,to=1,size=1}={}){return {kind:"collapse-preliminary",actions:[7,0,1,2,6,5,4,3].map(panel=>({select:{panel},mechanism:validatePocketMechanism({kind:"preliminary",panel,size,from,to})}))}}
+
+export {preliminaryRegions,preliminaryCommand,preliminaryRays};
