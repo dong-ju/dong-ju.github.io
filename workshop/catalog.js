@@ -1,3 +1,4 @@
+import {registeredCatalog} from "./src/content/registered-candidates.js";
 // Research models remain excluded from finished craft counts.
 export const categories=[
   {
@@ -1331,6 +1332,7 @@ export const categories=[
     ]
   }
 ];
+categories.find(c=>c.id==="origami").recipes.push(...registeredCatalog);
 export const recipes=categories.flatMap(c=>c.recipes);
 export const findRecipe=id=>recipes.find(r=>r.id===id);
 export const findCategory=id=>categories.find(c=>c.id===id);
