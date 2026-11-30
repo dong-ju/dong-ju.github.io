@@ -363,6 +363,26 @@ export const categories=[
         "physical": "not-tested",
         "rights": "pending",
         "functionStatus": "engine-test"
+      },
+      {
+        "id": "paper-retention-test",
+        "category": "origami",
+        "group": "geometry",
+        "ko": "종이 삽입·이탈 방지 실험",
+        "en": "Paper insertion and directional retention",
+        "level": 2,
+        "status": "trial",
+        "engineOnly": true,
+        "featured": false,
+        "steps": 6,
+        "goalKo": "접힌 날개가 삽입된 종이의 직선 이탈 경로를 막고, 다시 열면 빠지는지 검증하는 연구 모델입니다. 모든 방향의 잠금이나 실제 유지력을 검증한 작품은 아닙니다.",
+        "goalEn": "A folded flap blocks the specified straight extraction path, not a proven physical lock.",
+        "materialsKo": "종이 두 장",
+        "materialsEn": "Two paper sheets",
+        "quality": "unreviewed",
+        "physical": "not-tested",
+        "rights": "pending",
+        "functionStatus": "engine-test"
       }
     ]
   },
