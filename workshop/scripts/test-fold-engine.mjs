@@ -126,3 +126,6 @@ for(const r of complexReferenceFolds){const c=compileRecipe(r);assert.ok(auditRe
 
 const {reverseReferenceFolds,verifyReverseReference}=await import("../src/content/reference-folds.js");
 for(const r of reverseReferenceFolds){const c=compileRecipe(r);assert.ok(auditRecipe(c).passed,r.id);assert.ok(auditContacts(c).passed,r.id);assert.ok(auditLayers(c).passed,r.id);verifyReverseReference(r,c,(ok,msg)=>assert.ok(ok,r.id+" "+msg));}
+
+const {squareBase,verifySquareBase}=await import("../src/content/reference-folds.js");
+{const c=compileRecipe(squareBase);assert.ok(auditRecipe(c,Array.from({length:129},(_,i)=>i/128)).passed);assert.ok(auditContacts(c).passed);assert.ok(auditLayers(c).passed);verifySquareBase(squareBase,c,(ok,msg)=>assert.ok(ok,msg));}
